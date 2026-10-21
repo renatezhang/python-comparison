@@ -7,7 +7,7 @@ https://sronpersonalpages.nl/~pault/data/colourschemes.pdf
 """
 
 DEFAULT = "#BBBBBB"     # default colour of all charts, and data outside the current selection
-HIGHLIGHT = "#CCBB44"   # data inside the current selection (yellow), and the selection rectangle
+HIGHLIGHT = "#FFEA4B"   # data inside the current selection (yellow), and the selection rectangle
 GRID_COLOR = "#E5E5E5"  # light grid lines behind the data
 
 SEX_COLORS = {"male": "#66CCEE", "female": "#AA3377"}
