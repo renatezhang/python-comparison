@@ -8,6 +8,7 @@ Bright qualitative colours by https://sronpersonalpages.nl/~pault/data/coloursch
 """
 
 DEFAULT = "#BBBBBB"  # data outside the current selection
+GRID_COLOR = "#E5E5E5"  # light grid lines behind the data
 HIGHLIGHT = "#CCBB44"   # data inside the current selection (orange)
 
 SEX_COLORS = {"male": "#66CCEE" , "female": "#AA3377"}
