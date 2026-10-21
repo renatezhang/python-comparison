@@ -10,7 +10,7 @@ Helvetica is not used: Matplotlib cannot render the version included with
 macOS at low resolutions (e.g. savefig with dpi=72) and stops with an error.
 """
 
-FONT_FAMILY = ["Helvetica", "Arial", "DejaVu Sans"]
+FONT_FAMILY = ["Arial", "DejaVu Sans"]
 FONT_FAMILY_CSS = ", ".join(FONT_FAMILY) + ", sans-serif"   # Plotly, Altair, Bokeh
 
 
