@@ -47,8 +47,8 @@ OCCUPATION_FIXES = {
     "other (space tourist)": "space tourist",
     "spaceflight participant": "space tourist",
     "other (journalist)": "journalist",
-    "msp": "MSP",  # mission specialist
-    "psp": "PSP",  # payload specialist
+    "msp": "mission specialist",  # mission specialist
+    "psp": "payload specialist",  # payload specialist
 }
 
 
