@@ -1,0 +1,91 @@
+# Project: comparing Python visualization libraries
+
+Teaching materials for a university course. Students download this repository and work through one Jupyter notebook per library. Every notebook builds the **same** interactive dashboard, so that differences between the notebooks come only from the library, never from the data or the design.
+
+## Notebooks and order
+
+1. `01_matplotlib.ipynb` (done, used as the reference for the others)
+2. `02_seaborn.ipynb`
+3. `03_plotly.ipynb`
+4. `04_altair.ipynb`
+5. `05_bokeh.ipynb`
+
+The order moves from static to interactive and from low-level to declarative. Bokeh comes last, as the library with the most detailed control.
+
+## The dashboard (identical in every notebook)
+
+Title "Human spaceflight missions, 1961–2019", then a legend strip, then four views in a 2 × 2 grid (scatter and line on top, bar and histogram below), figure size 13 × 9 inches:
+
+1. **Scatter plot:** `year_of_mission` against `mission_days` (log scale), coloured by `nationality_group`
+2. **Line chart:** missions per year, one line per `sex`, fixed y-axis maximum
+3. **Bar chart:** missions per `occupation`, horizontal, most frequent at the top, stacked by `nationality_group` (U.S., U.S.S.R/Russia, Other from the baseline); the number of missions at the end of each bar ("n", or "selected / total" during a selection)
+4. **Histogram:** `age_at_mission`, bins `np.arange(20, 83, 3)`, stacked by `nationality_group` in the same order
+
+Legends: no legends inside the charts. One strip between the title and the charts holds "Nationality:" (points) and "Sex:" (lines), starting at the left edge of the scatter plot frame. In the interactive version, the Reset button sits in the same strip, aligned with the right edge of the line chart frame.
+
+Interactions (all selections are combined with AND):
+
+- **Brushing:** a rectangle in the scatter plot selects missions; the other views update. A click without dragging removes the rectangle (all missions count again)
+- **Nationality selection:** clicking a nationality entry (dot or name) in the legend strip selects that group (click again to deselect, several possible); entries that are not selected turn grey
+- **Sex selection:** clicking a line in the line chart, or its entry in the legend strip, selects that sex (click again to deselect, both lines possible, click an empty area to clear); the line chart ignores its own selection, so both lines stay clickable, and the unselected line fades to `DEFAULT`
+- **Age selection:** clicking histogram bars selects age bins (click again to deselect, click above the bars to clear)
+- **Occupation selection:** clicking a bar or its whole row selects occupations (so the single journalist mission can be clicked); click in a gap between rows to clear
+- **Tooltips** on scatter points: name, mission title and year, occupation, age, duration in days
+- **Hand cursor** over everything that can be clicked
+- **Reset** clears every selection
+- Removed again from the Matplotlib notebook (do not re-add without asking): a list of the selected missions and search fields for name, country and sex (ipywidgets), occupation info icons, checkbox filters
+- Planned, not yet implemented: dropdown to change the colour encoding, year range slider, animation over time
+
+## Notebook structure (follow `01_matplotlib.ipynb`)
+
+1. Introduction: what the notebook shows
+2. Data preparation: load via `common.load_data.load_astronauts()`, remove the six missions with `mission_days == 0` (log scale), fixed category order and bins
+3. Drawing functions, one per view, plus the shared header (title and legend strip)
+4. Part 1: static dashboard, then observations and limits
+5. Part 2: linked views inside the notebook
+6. Things to try (questions for students)
+7. Sharing outside the notebook: how this library reaches a browser or a standalone web page
+8. Summary table for the comparison: each feature marked as native, workaround, or not possible
+
+Notebooks import shared code with `sys.path.append("..")`.
+
+## Shared code: always use it, never duplicate it
+
+- `common/load_data.py`: loads `data/astronauts.csv` and renames the CORGIS-style columns (`Profile.Name` etc.) to short snake_case names. Column names with dots break Altair, so never use the original names in notebooks. Also harmonises occupation labels (e.g. "mission specialist", "payload specialist", "space tourist") and creates `nationality_group`.
+- `common/colors.py`: the only place colours are defined, using Paul Tol's "bright" scheme. Each colour has exactly one meaning:
+  - `DEFAULT` (grey): data outside the current selection, and the full data drawn behind a selection
+  - `HIGHLIGHT` (yellow): the selection rectangle only
+  - `SEX_COLORS`: cyan (male), purple (female)
+  - `SEX_BACKGROUND_COLORS`: light tints of the sex colours (light blue-grey, light reddish-grey) for all missions behind the selection in the line chart
+  - `NATIONALITY_COLORS`: blue (U.S.), red (U.S.S.R/Russia), green (Other)
+  - `GRID_COLOR`: light grid behind the data in every chart
+- `common/fonts.py`: the only place the font is defined. `matplotlib_fonts()` for Matplotlib and Seaborn (leaves out fonts that are not installed, to avoid warnings), `FONT_FAMILY_CSS` for browser-based libraries and HTML. Do not put Helvetica first: the macOS version crashes Matplotlib when saving below 100 dpi.
+- `common/occupations.py`: short job descriptions per occupation. Currently not used (the info icons were removed from the Matplotlib notebook); keep for later notebooks unless told otherwise.
+
+Colour rules:
+
+- Bars and histogram are always stacked in `NATIONALITY_COLORS`. During a selection, the full data is drawn in `DEFAULT` behind, the selected missions stacked in front.
+- Scatter: unselected points fade to `DEFAULT`; selected points are drawn in a second layer on top, because crew members of the same mission share the same position (1,264 points on 643 positions).
+- Line chart: the lines of all missions are always drawn behind in `SEX_BACKGROUND_COLORS`; in front, the missions of all other selections (not its own sex selection) in `SEX_COLORS`; a line not selected by clicking fades to `DEFAULT`.
+- The palette was chosen for colour vision deficiencies. Do not replace it with a library's default palette.
+- Scatter points: white outline (`linewidths=0.5`), transparency `POINT_ALPHA = 0.5` (the author's choice; overlapping colours can blend, which is a known trade-off).
+- Every chart has a light grid behind the data; horizontal bar charts have vertical grid lines only.
+
+## Data
+
+- `data/astronauts.csv`: Kaggle `mexwell/astronauts-in-space-missions`, version 1, a copy of the CORGIS Astronauts dataset. 1,270 rows, one row per astronaut per mission (1,264 after removing the zero-duration missions).
+- Original source: Stavnichuk & Corlett (2020), Mendeley Data, https://doi.org/10.17632/86tsnnbv2w.1
+- Known data quirks, shown as they are: country names "Malysia" and "Netherland"; Dennis Tito's mission title is "-1".
+- `common/download_data.py` is meant to document the download (students never run it); it is not in the repository yet.
+
+## Other files
+
+- `apps/01_matplotlib_dashboard.ipynb`: browser version of the Matplotlib dashboard, served with Voilà (`voila apps/01_matplotlib_dashboard.ipynb`, http://localhost:8866), used in the "Sharing outside the notebook" section. It is a self-contained copy of the notebook's code cells (imports, data preparation, drawing functions, Part 2) without printed output. Voilà replaced WebAgg because WebAgg cannot show the ipywidgets (list, search fields). After changes to the dashboard, sync the copy only when the author says the visualization is finished.
+
+## Conventions
+
+- Writing in notebooks: precise, neutral, academic English. Avoid formulaic phrasing such as "delve into", "leverage", "unleash", "elevate", "tapestry", "embark".
+- Keep the notebook text (Part 2 bullets, Things to try, summary table) in sync with the code after every change.
+- Notebooks are committed without outputs (`nbstripout` is installed for this repository).
+- Environment: Python 3.15 in `.venv`; update `requirements.txt` with `pip freeze > requirements.txt` after installing packages. Avoid new packages for students where ipywidgets or the library itself suffices.
+- When a request is ambiguous, ask before making changes.
