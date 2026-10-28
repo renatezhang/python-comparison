@@ -1,4 +1,4 @@
-"""Short descriptions of the occupations, shown as info tooltips in the bar chart.
+"""Short descriptions of the occupations, for info tooltips in the bar chart (currently not used).
 
 The keys are the occupation labels produced by common/load_data.py.
 """

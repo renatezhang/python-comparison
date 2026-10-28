@@ -16,7 +16,7 @@ The order moves from static to interactive and from low-level to declarative. Bo
 
 Title "Human spaceflight missions, 1961–2019", then a legend strip, then four views in a 2 × 2 grid (scatter and line on top, bar and histogram below), figure size 13 × 9 inches:
 
-1. **Scatter plot:** `year_of_mission` against `mission_days` (log scale), coloured by `nationality_group`
+1. **Scatter plot:** `year_of_mission` against `mission_days` (log scale), coloured by `nationality_group`. In Matplotlib, plotted as `log10(mission_days)` on a linear axis with log-style tick labels, so the brushing rectangle keeps its size when moved
 2. **Line chart:** missions per year, one line per `sex`, fixed y-axis maximum
 3. **Bar chart:** missions per `occupation`, horizontal, most frequent at the top, stacked by `nationality_group` (U.S., U.S.S.R/Russia, Other from the baseline); the number of missions at the end of each bar ("n", or "selected / total" during a selection)
 4. **Histogram:** `age_at_mission`, bins `np.arange(20, 83, 3)`, stacked by `nationality_group` in the same order
@@ -25,7 +25,7 @@ Legends: no legends inside the charts. One strip between the title and the chart
 
 Interactions (all selections are combined with AND):
 
-- **Brushing:** a rectangle in the scatter plot selects missions; the other views update. A click without dragging removes the rectangle (all missions count again)
+- **Brushing:** a rectangle in the scatter plot selects missions; the other views update. Dragging inside the rectangle moves it (move cursor over it); a click outside it without dragging removes the rectangle (all missions count again)
 - **Nationality selection:** clicking a nationality entry (dot or name) in the legend strip selects that group (click again to deselect, several possible); entries that are not selected turn grey
 - **Sex selection:** clicking a line in the line chart, or its entry in the legend strip, selects that sex (click again to deselect, both lines possible, click an empty area to clear); the line chart ignores its own selection, so both lines stay clickable, and the unselected line fades to `DEFAULT`
 - **Age selection:** clicking histogram bars selects age bins (click again to deselect, click above the bars to clear)

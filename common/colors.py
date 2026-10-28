@@ -6,8 +6,8 @@ distinguishable for people with red-green colour vision deficiencies:
 https://sronpersonalpages.nl/~pault/data/colourschemes.pdf
 """
 
-DEFAULT = "#BBBBBB"     # default colour of all charts, and data outside the current selection
-HIGHLIGHT = "#EEDD88"   # data inside the current selection (yellow), and the selection rectangle
+DEFAULT = "#BBBBBB"     # data outside the current selection, and all data drawn behind a selection
+HIGHLIGHT = "#EEDD88"   # the selection rectangle only (yellow)
 GRID_COLOR = "#E5E5E5"  # light grid lines behind the data
 
 SEX_COLORS = {"male": "#99DDFF", "female": "#EE8866"}
