@@ -9,6 +9,7 @@ https://sronpersonalpages.nl/~pault/data/colourschemes.pdf
 DEFAULT = "#BBBBBB"     # data outside the current selection, and all data drawn behind a selection
 HIGHLIGHT = "#EEDD88"   # the selection rectangle only (yellow)
 GRID_COLOR = "#E5E5E5"  # light grid lines behind the data
+MEAN_COLOR = "#000000"  # the cross at the mean of the selected missions in the scatter plot
 
 SEX_COLORS = {"male": "#99DDFF", "female": "#EE8866"}
 # Light tints of SEX_COLORS (30 % colour, 70 % light grey) for all missions behind a selection

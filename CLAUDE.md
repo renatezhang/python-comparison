@@ -26,6 +26,7 @@ Legends: no legends inside the charts. One strip between the title and the chart
 Interactions (all selections are combined with AND):
 
 - **Brushing:** a rectangle in the scatter plot selects missions; the other views update. Dragging inside the rectangle moves it (move cursor over it); a click outside it without dragging removes the rectangle (all missions count again)
+- **Mean cross:** while a rectangle exists, a black cross (`MEAN_COLOR`, lines across the whole scatter plot) marks the mean year and the geometric mean duration (mean of log10 days) of the missions in all selections; it follows the rectangle live while dragging, the other views update on release
 - **Nationality selection:** clicking a nationality entry (dot or name) in the legend strip selects that group (click again to deselect, several possible); entries that are not selected turn grey
 - **Sex selection:** clicking a line in the line chart, or its entry in the legend strip, selects that sex (click again to deselect, both lines possible, click an empty area to clear); the line chart ignores its own selection, so both lines stay clickable, and the unselected line fades to `DEFAULT`
 - **Age selection:** clicking histogram bars selects age bins (click again to deselect, click above the bars to clear)
@@ -59,6 +60,7 @@ Notebooks import shared code with `sys.path.append("..")`.
   - `SEX_BACKGROUND_COLORS`: light tints of the sex colours (light blue-grey, light reddish-grey) for all missions behind the selection in the line chart
   - `NATIONALITY_COLORS`: blue (U.S.), red (U.S.S.R/Russia), green (Other)
   - `GRID_COLOR`: light grid behind the data in every chart
+  - `MEAN_COLOR` (black): the mean cross in the scatter plot
 - `common/fonts.py`: the only place the font is defined. `matplotlib_fonts()` for Matplotlib and Seaborn (leaves out fonts that are not installed, to avoid warnings), `FONT_FAMILY_CSS` for browser-based libraries and HTML. Do not put Helvetica first: the macOS version crashes Matplotlib when saving below 100 dpi.
 - `common/occupations.py`: short job descriptions per occupation. Currently not used (the info icons were removed from the Matplotlib notebook); keep for later notebooks unless told otherwise.
 
