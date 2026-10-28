@@ -26,7 +26,7 @@ Legends: no legends inside the charts. One strip between the title and the chart
 Interactions (all selections are combined with AND):
 
 - **Brushing:** a rectangle in the scatter plot selects missions; the other views update. Dragging inside the rectangle moves it (move cursor over it); a click outside it without dragging removes the rectangle (all missions count again)
-- **Mean cross:** while a rectangle exists, a black cross (`MEAN_COLOR`, lines across the whole scatter plot) marks the mean year and the geometric mean duration (mean of log10 days) of the missions in all selections; it follows the rectangle live while dragging, the other views update on release
+- **Median cross:** while a rectangle exists, a black cross (`MEDIAN_COLOR`, lines across the whole scatter plot) marks the median year and the median duration of the missions in all selections (median, not mean: the durations form two bands, and the mean falls in the gap between them); it follows the rectangle live while dragging, the other views update on release
 - **Nationality selection:** clicking a nationality entry (dot or name) in the legend strip selects that group (click again to deselect, several possible); entries that are not selected turn grey
 - **Sex selection:** clicking a line in the line chart, or its entry in the legend strip, selects that sex (click again to deselect, both lines possible, click an empty area to clear); the line chart ignores its own selection, so both lines stay clickable, and the unselected line fades to `DEFAULT`
 - **Age selection:** clicking histogram bars selects age bins (click again to deselect, click above the bars to clear)
@@ -41,7 +41,7 @@ Interactions (all selections are combined with AND):
 
 1. Introduction: what the notebook shows
 2. Data preparation: load via `common.load_data.load_astronauts()`, remove the six missions with `mission_days == 0` (log scale), fixed category order and bins
-3. Drawing functions, one per view, plus the shared header (title and legend strip)
+3. Drawing functions, one per view, plus the shared layout (`new_dashboard`: grid, title and free strip; `draw_legends`: legend strip)
 4. Part 1: static dashboard, then observations and limits
 5. Part 2: linked views inside the notebook
 6. Things to try (questions for students)
@@ -60,7 +60,7 @@ Notebooks import shared code with `sys.path.append("..")`.
   - `SEX_BACKGROUND_COLORS`: light tints of the sex colours (light blue-grey, light reddish-grey) for all missions behind the selection in the line chart
   - `NATIONALITY_COLORS`: blue (U.S.), red (U.S.S.R/Russia), green (Other)
   - `GRID_COLOR`: light grid behind the data in every chart
-  - `MEAN_COLOR` (black): the mean cross in the scatter plot
+  - `MEDIAN_COLOR` (black): the median cross in the scatter plot
 - `common/fonts.py`: the only place the font is defined. `matplotlib_fonts()` for Matplotlib and Seaborn (leaves out fonts that are not installed, to avoid warnings), `FONT_FAMILY_CSS` for browser-based libraries and HTML. Do not put Helvetica first: the macOS version crashes Matplotlib when saving below 100 dpi.
 - `common/occupations.py`: short job descriptions per occupation. Currently not used (the info icons were removed from the Matplotlib notebook); keep for later notebooks unless told otherwise.
 
@@ -82,7 +82,7 @@ Colour rules:
 
 ## Other files
 
-- `apps/01_matplotlib_dashboard.ipynb`: browser version of the Matplotlib dashboard, served with Voilà (`voila apps/01_matplotlib_dashboard.ipynb`, http://localhost:8866), used in the "Sharing outside the notebook" section. It is a self-contained copy of the notebook's code cells (imports, data preparation, drawing functions, Part 2) without printed output. Voilà replaced WebAgg because WebAgg cannot show the ipywidgets (list, search fields). After changes to the dashboard, sync the copy only when the author says the visualization is finished.
+- `apps/01_matplotlib_dashboard.py`: browser version of the Matplotlib dashboard with WebAgg, Matplotlib's own browser backend (`python apps/01_matplotlib_dashboard.py`, http://127.0.0.1:8988), used in the "Sharing outside the notebook" section. It is a self-contained copy of the notebook's code cells (imports, data preparation, drawing functions, Part 2) without printed output; only the backend line (`matplotlib.use("webagg")`) and the import path differ. Voilà was used before and removed, to avoid an extra package. After changes to the dashboard, sync the copy only when the author says the visualization is finished.
 
 ## Conventions
 
