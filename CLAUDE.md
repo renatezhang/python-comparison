@@ -1,3 +1,14 @@
+## Specification status: frozen (since 2026-11-01)
+
+The base dashboard described below is frozen while the prototypes in Plotly,
+Altair and Bokeh are built.
+
+- Do not add, remove or change features of the base dashboard.
+- Bug fixes and corrections to the notebook text are allowed.
+- New ideas go into the "Ideas for later" list below, not into the code.
+- If a feature cannot reasonably be built in another library, report it
+  instead of changing the specification. The author decides.
+
 # Project: comparing Python visualization libraries
 
 Teaching materials for a university course. Students download this repository and work through one Jupyter notebook per library. Every notebook builds the **same** interactive dashboard, so that differences between the notebooks come only from the library, never from the data or the design.
@@ -35,8 +46,7 @@ Interactions (all selections are combined with AND):
 - **Hand cursor** over everything that can be clicked
 - **Reset** clears every selection
 - Removed again from the Matplotlib notebook (do not re-add without asking): a list of the selected missions and search fields for name, country and sex (ipywidgets), occupation info icons, checkbox filters
-- Planned, not yet implemented: dropdown to change the colour encoding, year range slider, animation over time
-
+ 
 ## Notebook structure (follow `01_matplotlib.ipynb`)
 
 1. Introduction: what the notebook shows
