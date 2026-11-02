@@ -1,8 +1,8 @@
-# Findings: feasibility of the base dashboard in Plotly, Altair and Bokeh
+# Findings: feasibility of the base dashboard in Seaborn, Plotly, Altair and Bokeh
 
 Assessment of 2026-11-01, made before any prototype code was written. It covers every feature of the frozen base dashboard (see `CLAUDE.md` and `notebooks/01_matplotlib.ipynb`). Claims marked **(verify)** are not certain for the installed versions and should be tested in the first prototype of each library.
 
-For Plotly and Altair, the sections [Plotly prototype results](#plotly-prototype-results) and [Altair prototype results](#altair-prototype-results) below replace the corresponding columns of the feature table.
+The sections [Plotly prototype results](#plotly-prototype-results), [Altair prototype results](#altair-prototype-results) and [Bokeh prototype results](#bokeh-prototype-results) below replace the corresponding columns of the feature table. Seaborn was not part of the assessment, because it builds on Matplotlib; see [Seaborn prototype results](#seaborn-prototype-results).
 
 ## Environment
 
@@ -190,3 +190,97 @@ The workarounds use documented Vega-Lite features (`clear`/`on` event streams, s
 - Almost the whole dashboard is declarative, and Part 2 needs no event handling code at all; the same chart works in the notebook and as a standalone HTML file. This is the clearest contrast with Matplotlib and Plotly.
 - Corrections to the assessment above: **Reset is possible inside the chart** (as marks with `clear` events), the **median cross and all views update live**, but **Vega-Lite legends cannot be used** for toggling selections, and **tooltips inside the rectangle are not possible** without patching the compiled specification.
 - Open point for the author: the shared sex selection behaves differently from Matplotlib when the line and the strip are mixed (see above).
+
+## Bokeh prototype results
+
+Prototype: `prototypes/05_bokeh.ipynb` (2026-11-02), Parts 1 and 2, built as assumed above: Bokeh tools for the selections and `CustomJS` (JavaScript in the browser) for the linking; no Bokeh server and no additional package. Shown in the notebook with `output_notebook()` and `show()`.
+
+**How it was tested.** The notebook was executed with `nbconvert`. Two pages were driven in headless Firefox with real mouse events (Selenium in a temporary test environment): the notebook's own Part 2 output (its BokehJS loader and display scripts), and a standalone file made with `bokeh.embed.file_html` from the same function. Both gave the same results. For the tests, the figures, the rectangle and the selection sources have names (`name=...`). **Not tested:** the display inside VS Code or JupyterLab themselves.
+
+**Size:** the chart code (both parts) has about 250 lines, of which about 85 are JavaScript (one update callback of about 60 lines, plus short callbacks for line clicks, empty clicks, the scatter click, the hand cursor and Reset) and about 45 lines of Python set up the interactions.
+
+### The three risky features (built first)
+
+| Feature | Result | How |
+|---|---|---|
+| Grey full data behind stacked selections | **Works (N + JavaScript)** | A grey `hbar`/`vbar` with the totals behind `hbar_stack`/`vbar_stack`; the callback writes the selected counts into the stacked columns. Bokeh's selection styling had to be switched off for **every** glyph (see below), otherwise the grey totals of the bins that were not clicked faded almost to white. |
+| Row clicking in the bar chart (including the single journalist mission) | **Works (N)** | An invisible `hbar` (`alpha=0`) across the whole row with a `TapTool`; invisible glyphs are still hit. Mode `"xor"` adds or removes the clicked row; mode `"toggle"` deselects all other rows. A click in a gap clears the selection (workaround, see below). |
+| Median cross | **Works, live (N + JavaScript)** | Two `Span` annotations moved by the update callback. Because the callback runs on every change of the rectangle, the cross follows it **live while it is drawn and while it is moved**, and all other views update live as well. |
+
+### All other features
+
+| Feature | Result | Notes |
+|---|---|---|
+| 2 × 2 grid, title, size | N | `gridplot` of figures with fixed plot areas (`frame_width`/`frame_height` 470 × 290 px) and fixed borders (`min_border_left` etc.), so that all positions are known in advance. Title as a `Div`. |
+| Log scale, fixed category order, fixed y maximum, grid, font, palette, point style | N | The log axis is labelled with powers of ten, as in Matplotlib. Fonts of glyphs and labels must be wrapped in `value(...)`; a plain string is read as a column name. |
+| Count labels "n" / "selected / total" | N + JavaScript | `LabelSet`; the text is a column recomputed by the callback. |
+| Legend strip with "Nationality:" and "Sex:", starting at the scatter frame | W | A separate figure without axes, with the same left border as the charts; symbols, labels and invisible click areas are glyphs. Bokeh legends belong to one chart, and a click on them can only hide or mute a renderer. Text widths are estimated. |
+| Reset in the strip, aligned with the line chart | **N** | A Bokeh `Button` next to the strip; its right edge lies exactly on the right edge of the line chart frame (after removing the default left margin). |
+| Brushing, other views recompute, AND combination | N + JavaScript | `BoxSelectTool(persistent=True, continuous=True)` with its own `BoxAnnotation`; the selection is computed from the rectangle's coordinates in the callback. All views update **live while dragging**. |
+| Moving the rectangle, size on the log axis | **N** | With `editable=True`, the rectangle can be moved (and resized at its edges). Bokeh moves it in screen space: its height stayed exactly 188 px when it was moved down by a factor of 20 on the log axis. Note: Bokeh's default rectangle is editable, but a `BoxAnnotation` created by hand is not, until `editable=True` is set; without it, dragging inside the rectangle started a new one. |
+| Move cursor over the rectangle | N | Bokeh shows a "grab" cursor. |
+| A click without dragging removes the rectangle | W | Not native (the rectangle stayed); a `tap` event callback hides it if the click lies outside it. |
+| Clicks in other charts while a rectangle exists | N | Separate figures with separate tools; the rectangle stays. |
+| Click selections that toggle, several values | **N** | `TapTool(mode="xor")`; the selections are the sources' `selected.indices`. |
+| Click on empty space clears the chart's selection | W | A `tap` event callback clears the selection if no tap-tool selection changed within 100 ms of the click; the order in which the tap tool and the event run is not documented. |
+| Nationality via the strip; unselected entries grey | N + JavaScript | Tap tool on the strip; colours of symbols and labels set by the callback. |
+| Sex via clicking a line or the strip; line chart ignores its own selection; unselected line grey | W | The selection is stored in the strip only. A click on a line (tap tool on the line renderers) toggles that sex in the strip and clears the line's own selection, so both controls share **one** selection and undo each other's clicks, as in Matplotlib (unlike in Altair). |
+| Age via histogram bars; click above the bars clears | N + W | Tap tool on the grey totals (`xor`); clearing as for empty clicks. |
+| Tooltips | N, also inside the rectangle | `HoverTool` on both point layers. Unlike in Plotly and Altair, points inside the rectangle show tooltips. **Difference:** for crew members on the same position, Bokeh lists all of them in one tooltip (up to seven entries), where Matplotlib shows one. |
+| Hand cursor over everything that can be clicked | **W (fragile)** | Bokeh has no cursor setting per glyph. A `mousemove` callback hit-tests the click targets with BokehJS internals (`Bokeh.index`, `renderer_views`, `hit_test`) and sets the cursor just after Bokeh has set its own. The same callback removes a dotted focus frame that Firefox drew around a chart after a click; that element lies inside Bokeh's shadow DOM, where a stylesheet does not reach. |
+| Bokeh's selection styling | **W (unexpected problem)** | When a source has a selection, Bokeh fades every glyph that uses that source. This affected the grey histogram totals and the symbols and labels of the strip. It is switched off for all renderers (`selection_glyph = nonselection_glyph = glyph`). |
+| Standalone HTML file | **Works** | `file_html`/`save` with the same callbacks; same test, same results. BokehJS is loaded from a CDN (internet needed) unless `INLINE` resources are used. |
+
+### Unexpected problems found while building
+
+1. **Bokeh's selection styling** fades all glyphs that share a source with a selection (see above).
+2. **A hand-made `BoxAnnotation` is not editable by default**, so the rectangle could not be moved until `editable=True` was set.
+3. **`TapTool(mode="toggle")` deselects all other items**; `"xor"` is the mode that matches the specification.
+4. **Fonts in glyphs** must be wrapped in `value(...)`, otherwise Bokeh reports a missing column.
+5. **`renderer_view()`** from older examples does not exist in Bokeh 3.10 (`renderer_views.get()` does); this matters only for the cursor workaround.
+
+### Fragile points
+
+The hand cursor and the removal of the focus frame use BokehJS internals (`Bokeh.index.query_one`, `renderer_views`, `hit_test`, `canvas_view.events_el`). The empty-click detection relies on timing (a 50 ms delay and a 100 ms window). Everything else uses documented Bokeh models and events.
+
+### Consequences for the Bokeh notebook
+
+- Every feature of the base dashboard works, in the notebook and in a standalone HTML file, without a server.
+- Bokeh provides more of the interaction natively than expected: toggling click selections (`xor`), a rectangle that can be moved in screen space, live updates, tooltips inside the rectangle, and a real Reset button. What Bokeh does not provide is the **linking**: all counts are recomputed in one JavaScript callback of about 60 lines, which students will have to read.
+- Corrections to the assessment above: moving the rectangle is **native** (not a workaround), Reset is **native**, and the hand cursor is **possible only with BokehJS internals**.
+- Open point for the author: tooltips for overlapping crew members list all of them, unlike the single tooltip in Matplotlib.
+
+## Seaborn prototype results
+
+Prototype: `prototypes/02_seaborn.ipynb` (2026-11-02), Parts 1 and 2. Seaborn 0.13.2 on Matplotlib 3.11.2 with `ipympl`.
+
+**Approach.** Seaborn draws charts but has no interaction of its own. The prototype therefore keeps everything from `01_matplotlib.ipynb` except the four drawing functions, which use `sns.scatterplot`, `sns.lineplot` and `sns.histplot`. **Part 1 and Part 2 are character for character the same code as in the Matplotlib notebook**; Part 2 uses Matplotlib's events, `RectangleSelector` and `Button`, and calls the Seaborn drawing functions to redraw.
+
+**How it was tested.** The notebook was executed with `nbconvert` (with `ipympl`; both figures appear as widgets, no errors). The interactions were simulated with Matplotlib mouse events under the non-interactive backend, as for the Matplotlib notebook, and the figures were saved and inspected. **Not tested:** clicking in a real browser.
+
+**Size:** the drawing functions have about 60 lines (Matplotlib: about 70). One update (recompute and redraw) takes about 340 ms (Matplotlib notebook: about 310 ms).
+
+### The three risky features (built first)
+
+| Feature | Result | How |
+|---|---|---|
+| Grey full data behind stacked selections | **Works (N)** | Two `sns.histplot` calls on the same axes: the full data in grey, then the selection with `hue="nationality_group"` and `multiple="stack"`. Checked: the histogram bar 41–44 consists of the grey total (258) and the stacked groups 181 + 51 + 26 = 258. The bar chart is also a `histplot` (categorical `y`, `discrete=True`, `shrink=0.8`), because `barplot` cannot stack. **Unexpected:** Seaborn puts the *last* group of `hue_order` on the baseline, so the order is reversed to put U.S. on the baseline. For an empty selection, the Seaborn call is skipped (`if len(sel)`); how Seaborn itself handles empty data was not tested. |
+| Row clicking in the bar chart (including the single journalist mission) | **Works (same code as Matplotlib)** | The occupation is made a categorical column in the order of the bars (`cat.set_categories(OCCUPATIONS)`), so Seaborn places the rows at y = 0, 1, 2, … in that order, also when a selection contains no mission of an occupation. The click test of the Matplotlib notebook (row = rounded y position) then works unchanged. |
+| Median cross | **Works (same code as Matplotlib)** | `axvline`/`axhline` on the Seaborn axes; Seaborn has reference lines only for its grid classes (`FacetGrid.refline`), not for single axes. As in Matplotlib, the cross follows the rectangle while it is drawn or moved, and the other views update on release. |
+
+### All other features
+
+| Feature | Result | Notes |
+|---|---|---|
+| Layout, title, legend strip, Reset | Same as Matplotlib | `subplot_mosaic`, Matplotlib legends in the strip (`legend=False` in every Seaborn call, so that Seaborn adds no legends inside the charts). |
+| Log scale | Same as Matplotlib | log10(days) on a linear axis with log-style tick labels. |
+| Palette, font, grid | N | Colours passed as `palette=NATIONALITY_COLORS` / `SEX_COLORS`; `sns.set_theme` is **not** called, so that Seaborn does not replace the shared font, grid and colours. Seaborn's default transparency for stacked bars (0.75) and its axis labels (column names, "Count") are overridden. |
+| Scatter: grey bottom layer, selected points on top | W | Seaborn draws the bottom layer once; its points cannot be recoloured through Seaborn, so Part 2 changes the colours of the Matplotlib collection that Seaborn returns (`ax.collections[-1]`). The top layer is a plain Matplotlib scatter. |
+| Line chart | N | `sns.lineplot` on counts in long form with zeros for years without missions. Seaborn does not name its lines, so the prototype sets the names (`set_label`) that the click test uses. |
+| All interactions | Same as Matplotlib | Brushing, moving the rectangle, click without dragging, click selections, legend clicks, tooltips, hand and move cursors, Reset: all checked, all identical to the Matplotlib notebook, including its limitations (other views update on release). The tooltip, copied from the Matplotlib notebook, does not show the age (see open point 4 above). |
+| Standalone HTML file | ✗ | As for Matplotlib: only while Python runs (WebAgg or Voilà). |
+
+### Consequences for the Seaborn notebook
+
+- Seaborn shortens the static drawing code a little and handles stacking, counting and categorical order, but it adds nothing to the interactive part: Part 2 is the Matplotlib code. For the course, this makes the point clearly: Seaborn is a layer for statistical charts on top of Matplotlib, not an interactive library.
+- The only Seaborn-specific traps were the reversed stacking order, the categorical order of the bar chart (needed for the row clicks), unnamed lines, and Seaborn's own defaults (transparency, axis labels, legends) that had to be switched off.
