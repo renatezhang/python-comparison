@@ -81,7 +81,7 @@ Every feature not marked † also works in a standalone HTML file (Plotly `write
 
 Prototype: `prototypes/03_plotly.ipynb` (2026-11-01), Parts 1 and 2, built as assumed above: a normal Plotly figure plus custom JavaScript (`fig.to_html(post_script=...)`), shown in the notebook with `IPython.display.HTML`. No additional package.
 
-**How it was tested.** The notebook was executed with `nbconvert`. Its Part 2 output, and the same dashboard saved as a standalone HTML file, were loaded in headless Firefox and driven with real mouse events (Selenium, installed only in a temporary test environment, not in `.venv`). Each step checked the selection state, and screenshots were inspected. **Not tested:** the display inside VS Code or JupyterLab themselves. Both run scripts in HTML outputs, but this should be checked once by hand.
+**How it was tested.** The notebook was executed with `nbconvert`. Its Part 2 output, and the same dashboard saved as a standalone HTML file, were loaded in headless Firefox and driven with real mouse events (Selenium, installed only in a temporary test environment, not in `.venv`). Each step checked the selection state, and screenshots were inspected. **Not tested:** the display inside VS Code or JupyterLab themselves. In VS Code, the linking first failed (see problem 5 below); Part 2 now uses an iframe.
 
 **Size:** the figure code (both parts) has about 120 lines; Part 2 adds about 200 lines of JavaScript and 30 lines of Python. For comparison, Part 2 of the Matplotlib notebook has about 250 lines.
 
@@ -122,6 +122,7 @@ Prototype: `prototypes/03_plotly.ipynb` (2026-11-01), Parts 1 and 2, built as as
 2. **Clicks in other charts removed the rectangle** (see above).
 3. **No events while a rectangle is moved** (see the median cross).
 4. **No tooltips inside the rectangle** (see above).
+5. **No linking in VS Code (found on 2026-11-23).** In VS Code, the figure appeared and a rectangle could be drawn, but no view updated; the same output worked in a browser. VS Code shows all outputs of a notebook in one shared page. If another Plotly version is already loaded there (for example by VS Code's renderer for Part 1) and the CDN script loads after the inline code, the figure is drawn with the old version and the linking code fails. Reproduced in Firefox with Plotly 2.12 loaded first: drawing a rectangle threw errors and stored no selection. **Fix:** Part 2 shows the dashboard in an `iframe` (`srcdoc` with the full HTML page), so that it always loads its own Plotly; with Plotly 2.12 on the outer page, the dashboard in the iframe ran Plotly 4.1.1 and all views updated. Not yet confirmed in VS Code itself.
 
 ### Fragile points
 
