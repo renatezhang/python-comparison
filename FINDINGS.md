@@ -45,7 +45,7 @@ All five libraries can build the complete base dashboard. They differ in how muc
 ### Altair
 
 - **Strengths:** the linked views are declared, not programmed: selections, filters and AND combinations are part of the chart definition, and Part 2 is a single function call with no event code. All views and the median cross update live. Reset can be built inside the chart. The same chart works in the notebook and as a standalone HTML file, with no JavaScript and no extra package.
-- **Weaknesses:** limited control over layout: legends and titles shift the charts unless a special layout is used, text widths must be estimated, and the total size is only approximate. Vega-Lite legends cannot be used for toggling selections, so the legend strip is drawn by hand. No tooltips inside the rectangle. A selection shared by the line chart and the legend keeps separate entries per chart. Altair attaches selections to the wrong layers in concatenated charts, and some error messages are hard to read ("Unrecognized signal name").
+- **Weaknesses:** limited control over layout: legends and titles shift the charts unless a special layout is used, text widths must be estimated, and the total size is only approximate. Vega-Lite legends cannot be used for toggling selections, so the legend strip is drawn by hand. Tooltips inside the rectangle need a nested layer, which means the rectangle can be moved only between the points. A selection shared by the line chart and the legend keeps separate entries per chart. Altair attaches selections to the wrong layers in concatenated charts, and some error messages are hard to read ("Unrecognized signal name").
 - **For the course:** the clearest contrast with Matplotlib; it shows what a declarative grammar of interaction makes possible, and where its fixed vocabulary ends.
 
 ### Bokeh
@@ -62,7 +62,7 @@ All five libraries can build the complete base dashboard. They differ in how muc
 
 | Library | Feature | What happens instead |
 |---|---|---|
-| Altair | Tooltips inside the rectangle | Points inside the selection rectangle show no tooltip; outside it, tooltips work. Fixing this would require patching Vega-Lite's compiled output. |
+| Altair | Moving the rectangle by pressing on a point inside it | The press is ignored; the rectangle moves only when dragged between the points. Cost of the tooltips inside the rectangle (see the Altair section). |
 | Altair | Sex selected by clicking a line, then clicked in the legend | The legend click adds a second entry instead of deselecting the sex; each control undoes only its own click. |
 | Bokeh | Tooltips for crew members at the same position | One tooltip lists all of them (up to seven entries); the template shows one. |
 | Plotly | Display in VS Code | The linking failed in VS Code (the figure appeared, but no view updated). Fixed by showing the dashboard in an iframe; the fix is not yet confirmed in VS Code itself. |
@@ -168,13 +168,13 @@ Altair 6.3 (Vega-Lite 6.4.1, vega-embed 7). **Both parts are plain Altair charts
 | Legend strip | W | Drawn with marks in the first grid row, **not with Vega-Lite legends**: a selection bound to a legend repeats its last value on every click anywhere, which toggles it again. Text widths estimated. |
 | Reset | W (inside the chart) | A rectangle and a text mark; every selection has `clear` set to "a click on a mark whose data has `reset: true`". A tooltip makes the marks clickable. |
 | Brushing, recomputation, AND combination | N, live | `selection_interval` + chained `transform_filter`. |
-| Moving the rectangle, size on the log axis, move cursor, click without dragging | N | |
+| Moving the rectangle, size on the log axis, move cursor, click without dragging | N, **except on points** | Since the tooltip fix, the selected points lie above the rectangle; a press on one of them is ignored (`on` event with a filter), so the rectangle moves only when dragged between the points, and the move cursor shows only there. |
 | Clicks in other charts while a rectangle exists | N | |
 | Click selections that toggle; empty click clears | W | `toggle="true"`, an `on` event that only accepts marks carrying the field, and a `clear` event for clicks on the chart background. |
 | Nationality via the strip, greyed entries | W | `alt.when(...)` on symbols and labels. |
 | Sex via line or strip | W | One selection in two charts; **limitation:** separate entries per chart (see the differences above). Altair's warning about the shared selection is silenced. |
 | Age via histogram bars, hand cursor, line chart background | N | |
-| Tooltips | N outside, **✗ inside the rectangle** | The rectangle's movable layer lies on top of all layers of the scatter plot. |
+| Tooltips | N outside, W inside the rectangle | Vega-Lite draws the rectangle's movable layer above all layers of a layered chart, which hid the tooltips inside it. The grey layer is wrapped in a layer of its own (`alt.layer(bottom)`), so the rectangle lies between the grey and the selected points. |
 | Standalone HTML file | works | Vega libraries from a CDN. |
 
 **Problems found:**

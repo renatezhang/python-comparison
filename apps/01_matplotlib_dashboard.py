@@ -208,7 +208,12 @@ def draw_legends(fig, left_ax):
     return nationality, sex
 
 
-fig2, axes2 = new_dashboard()  # the strip below the title holds the legends and Reset
+# ---------------------------------------------------------------- Step 1: Selection state
+
+# Created with interactive mode off, so that the figure is shown only in Step 6,
+# after all interactions are connected
+with plt.ioff():
+    fig2, axes2 = new_dashboard()  # the strip below the title holds the legends and Reset
 ax_scatter = axes2["scatter"]
 points = draw_scatter(ax_scatter)
 # Crew members of the same mission share the same position. The selected points are
@@ -230,7 +235,7 @@ selected_bins = set()  # indices of the clicked histogram bars; empty if no bar 
 selected_occupations = set()  # occupations of the clicked bars in the bar chart; empty if none
 selected_sexes = set()  # sexes of the clicked lines in the line chart; empty if none
 selected_groups = set()  # nationality groups clicked in the legend; empty if none
-nationality_legend = sex_legend = None  # created at the end of this cell, once the layout is known
+nationality_legend = sex_legend = None  # created in Step 6, once the layout is known
 
 # Histogram bar of each mission, and the height of each bar, for the clicks on the histogram
 bin_of_mission = np.searchsorted(AGE_BINS, df["age_at_mission"], side="right") - 1
@@ -257,6 +262,8 @@ def all_selections(rectangle):
     return rectangle & other_selections() & in_selection(df["sex"], selected_sexes)
 
 
+# ---------------------------------------------------------------- Step 2: Brushing and the median cross
+
 def missions_in_rectangle(x0, x1, y0, y1):
     """Missions inside the rectangle; y0 and y1 are log10(days), like the positions of the points."""
     return df["year_of_mission"].between(x0, x1).to_numpy() & (y0 <= LOG_DAYS) & (LOG_DAYS <= y1)
@@ -277,42 +284,6 @@ def move_cross(selected):
     median_hline.set_visible(visible)
 
 
-def update():
-    """Combine all selections, fade unselected points to grey and redraw the other views."""
-    global mask  # the combined selection is also used by the tooltip
-    mask = all_selections(rect_mask)
-    # Bottom layer: unselected points in grey. Selected points are invisible here and are
-    # drawn in the top layer instead, so that each point appears only once.
-    selected = mask[:, np.newaxis]  # one row per point, to choose between colours
-    points.set_facecolor(np.where(selected, invisible, unselected_rgba))
-    points.set_edgecolor(np.where(selected, invisible, unselected_edge))
-    selected_points.set_offsets(xy[mask])
-    selected_points.set_facecolor(POINT_COLORS[mask])
-    move_cross(mask if rect_mask is not ALL_MISSIONS else None)  # only with a rectangle
-    sel = df[mask]
-    # The line chart ignores its own selection, so both lines stay visible and clickable;
-    # the line that is not selected fades to grey
-    draw_line(axes2["line"], df[rect_mask & other_selections()], selected_sexes)
-    draw_bar(axes2["bar"], sel)
-    draw_hist(axes2["hist"], sel)
-    style_legend()
-    fig2.canvas.draw_idle()
-
-
-def style_legend():
-    """Grey out the legend entries of nationality groups and sexes that are not selected."""
-    if nationality_legend is None:
-        return
-    for group, text, handle in zip(GROUPS, nationality_legend.get_texts(), nationality_legend.legend_handles):
-        active = not selected_groups or group in selected_groups
-        handle.set_markerfacecolor(NATIONALITY_COLORS[group] if active else DEFAULT)  # a dot
-        text.set_color("black" if active else DEFAULT)
-    for sex, text, handle in zip(SEX_COLORS, sex_legend.get_texts(), sex_legend.legend_handles):
-        active = not selected_sexes or sex in selected_sexes
-        handle.set_color(SEX_COLORS[sex] if active else DEFAULT)  # a line
-        text.set_color("black" if active else DEFAULT)
-
-
 def on_select(press, release):
     """Called by the RectangleSelector when a rectangle has been drawn."""
     global rect_mask
@@ -326,17 +297,57 @@ def on_select(press, release):
     update()
 
 
-def on_reset(event):
-    """Remove all selections."""
-    global rect_mask
-    rect_mask = ALL_MISSIONS
-    selected_bins.clear()
-    selected_occupations.clear()
-    selected_sexes.clear()
-    selected_groups.clear()
-    selector.clear()
-    update()
+def toolbar_active():
+    """True if zoom or pan is active in the toolbar; the charts then ignore clicks."""
+    return fig2.canvas.toolbar is not None and bool(fig2.canvas.toolbar.mode)
 
+
+def on_press(event):
+    """Remember whether the mouse button was pressed in the scatter plot (start of a drag)."""
+    global dragging_rectangle
+    dragging_rectangle = event.inaxes == ax_scatter and not toolbar_active()
+
+
+def on_release(event):
+    """End of a drag."""
+    global dragging_rectangle
+    dragging_rectangle = False
+
+
+def on_drag(event):
+    """While the rectangle is drawn or moved, the cross follows it.
+
+    Only the cross is updated here; the other views are redrawn when the mouse button is
+    released, because redrawing them on every mouse movement would be slow.
+    """
+    if dragging_rectangle:  # the selector redraws the figure itself, including the cross
+        move_cross(all_selections(missions_in_rectangle(*selector.extents)))
+
+
+# The selector and the button must be stored in variables, otherwise Python
+# removes them from memory and they stop responding.
+selector = RectangleSelector(
+    ax_scatter, on_select,
+    useblit=False,  # blitting can hide the rectangle in Jupyter
+    interactive=True,  # the rectangle stays visible after drawing
+    drag_from_anywhere=True,  # dragging inside the rectangle moves it
+    props=dict(facecolor=HIGHLIGHT, edgecolor="black", alpha=0.2, fill=True),
+    handle_props=dict(alpha=0),  # hide the corner, edge and centre handles
+)
+ax_scatter.set_xlim(scatter_xlim)  # the selector's hidden rectangle would otherwise widen the axis
+
+# The cross at the median of the selected missions, across the whole scatter plot; moved by move_cross()
+median_vline = ax_scatter.axvline(xy[0, 0], color=MEDIAN_COLOR, linewidth=1, zorder=4, visible=False)
+median_hline = ax_scatter.axhline(xy[0, 1], color=MEDIAN_COLOR, linewidth=1, zorder=4, visible=False)
+dragging_rectangle = False  # True while the mouse button is held after a press in the scatter plot
+
+# Connected after the selector, so that on_drag reads the rectangle after it has been moved
+fig2.canvas.mpl_connect("button_press_event", on_press)
+fig2.canvas.mpl_connect("button_release_event", on_release)
+fig2.canvas.mpl_connect("motion_notify_event", on_drag)
+
+
+# ---------------------------------------------------------------- Step 3: Click selections
 
 def entry_under_mouse(event, legend, values):
     """The value of the legend entry (symbol or name) under the mouse, or None."""
@@ -409,6 +420,49 @@ def on_click(event):
         toggle(selected_occupations, occupation_under_mouse(event))
 
 
+fig2.canvas.mpl_connect("button_press_event", on_click)
+
+
+# ---------------------------------------------------------------- Step 4: Updating the views
+
+def update():
+    """Combine all selections, fade unselected points to grey and redraw the other views."""
+    global mask  # the combined selection is also used by the tooltip
+    mask = all_selections(rect_mask)
+    # Bottom layer: unselected points in grey. Selected points are invisible here and are
+    # drawn in the top layer instead, so that each point appears only once.
+    selected = mask[:, np.newaxis]  # one row per point, to choose between colours
+    points.set_facecolor(np.where(selected, invisible, unselected_rgba))
+    points.set_edgecolor(np.where(selected, invisible, unselected_edge))
+    selected_points.set_offsets(xy[mask])
+    selected_points.set_facecolor(POINT_COLORS[mask])
+    move_cross(mask if rect_mask is not ALL_MISSIONS else None)  # only with a rectangle
+    sel = df[mask]
+    # The line chart ignores its own selection, so both lines stay visible and clickable;
+    # the line that is not selected fades to grey
+    draw_line(axes2["line"], df[rect_mask & other_selections()], selected_sexes)
+    draw_bar(axes2["bar"], sel)
+    draw_hist(axes2["hist"], sel)
+    style_legend()
+    fig2.canvas.draw_idle()
+
+
+def style_legend():
+    """Grey out the legend entries of nationality groups and sexes that are not selected."""
+    if nationality_legend is None:
+        return
+    for group, text, handle in zip(GROUPS, nationality_legend.get_texts(), nationality_legend.legend_handles):
+        active = not selected_groups or group in selected_groups
+        handle.set_markerfacecolor(NATIONALITY_COLORS[group] if active else DEFAULT)  # a dot
+        text.set_color("black" if active else DEFAULT)
+    for sex, text, handle in zip(SEX_COLORS, sex_legend.get_texts(), sex_legend.legend_handles):
+        active = not selected_sexes or sex in selected_sexes
+        handle.set_color(SEX_COLORS[sex] if active else DEFAULT)  # a line
+        text.set_color("black" if active else DEFAULT)
+
+
+# ---------------------------------------------------------------- Step 5: Tooltips and hand cursor
+
 # Tooltip: one annotation that is moved and filled in on hover
 tooltip = ax_scatter.annotate(
     "", xy=(0, 0), xytext=(12, 12), textcoords="offset points", fontsize=9, multialignment="left",
@@ -416,7 +470,6 @@ tooltip = ax_scatter.annotate(
 )
 tooltip.set_visible(False)
 tooltip.set_in_layout(False)  # the tooltip must not change the figure layout
-
 
 def on_hover(event):
     """Show the tooltip for the point under the mouse, or hide it."""
@@ -438,8 +491,8 @@ def on_hover(event):
         tooltip.set_horizontalalignment("right" if right else "left")
         tooltip.set_verticalalignment("top" if top else "bottom")
         tooltip.set_text(
-            f"{row['name']}\n{row['mission_title']}, {row['year_of_mission']},\n"
-            f"{row['occupation']}, {row['mission_days']:.1f} days"
+            f"{row['name']}\n{row['mission_title']}, {row['year_of_mission']}\n"
+            f"{row['occupation']}, age {row['age_at_mission']}\n{row['mission_days']:.1f} days"
         )
         tooltip.set_visible(True)
     elif tooltip.get_visible():
@@ -447,33 +500,6 @@ def on_hover(event):
     else:
         return  # nothing changed, so no redraw is needed
     fig2.canvas.draw_idle()
-
-
-def toolbar_active():
-    """True if zoom or pan is active in the toolbar; the charts then ignore clicks."""
-    return fig2.canvas.toolbar is not None and bool(fig2.canvas.toolbar.mode)
-
-
-def on_press(event):
-    """Remember whether the mouse button was pressed in the scatter plot (start of a drag)."""
-    global dragging_rectangle
-    dragging_rectangle = event.inaxes == ax_scatter and not toolbar_active()
-
-
-def on_release(event):
-    """End of a drag."""
-    global dragging_rectangle
-    dragging_rectangle = False
-
-
-def on_drag(event):
-    """While the rectangle is drawn or moved, the cross follows it.
-
-    Only the cross is updated here; the other views are redrawn when the mouse button is
-    released, because redrawing them on every mouse movement would be slow.
-    """
-    if dragging_rectangle:  # the selector redraws the figure itself, including the cross
-        move_cross(all_selections(missions_in_rectangle(*selector.extents)))
 
 
 def update_cursor(event):
@@ -499,32 +525,25 @@ def update_cursor(event):
     fig2.canvas.set_cursor(Cursors.HAND if clickable else Cursors.POINTER)
 
 
-# The selector and the button must be stored in variables, otherwise Python
-# removes them from memory and they stop responding.
-selector = RectangleSelector(
-    ax_scatter, on_select,
-    useblit=False,  # blitting can hide the rectangle in Jupyter
-    interactive=True,  # the rectangle stays visible after drawing
-    drag_from_anywhere=True,  # dragging inside the rectangle moves it
-    props=dict(facecolor=HIGHLIGHT, edgecolor="black", alpha=0.2, fill=True),
-    handle_props=dict(alpha=0),  # hide the corner, edge and centre handles
-)
-ax_scatter.set_xlim(scatter_xlim)  # the selector's hidden rectangle would otherwise widen the axis
-
-# The cross at the median of the selected missions, across the whole scatter plot; moved by move_cross()
-median_vline = ax_scatter.axvline(xy[0, 0], color=MEDIAN_COLOR, linewidth=1, zorder=4, visible=False)
-median_hline = ax_scatter.axhline(xy[0, 1], color=MEDIAN_COLOR, linewidth=1, zorder=4, visible=False)
-dragging_rectangle = False  # True while the mouse button is held after a press in the scatter plot
-
 fig2.canvas.mpl_connect("motion_notify_event", on_hover)
-fig2.canvas.mpl_connect("button_press_event", on_click)
 fig2.canvas.mpl_connect("motion_notify_event", update_cursor)
-# Connected after the selector, so that on_drag reads the rectangle after it has been moved
-fig2.canvas.mpl_connect("button_press_event", on_press)
-fig2.canvas.mpl_connect("button_release_event", on_release)
-fig2.canvas.mpl_connect("motion_notify_event", on_drag)
 
-update()
+
+# ---------------------------------------------------------------- Step 6: Reset and showing the dashboard
+
+def on_reset(event):
+    """Remove all selections."""
+    global rect_mask
+    rect_mask = ALL_MISSIONS
+    selected_bins.clear()
+    selected_occupations.clear()
+    selected_sexes.clear()
+    selected_groups.clear()
+    selector.clear()
+    update()
+
+
+update()  # draws the initial state
 
 # The strip at the top: the same legends as in Part 1, aligned with the scatter plot, and
 # Reset aligned with the right edge of the line chart (draw_legends computes the layout)
