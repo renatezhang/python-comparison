@@ -15,6 +15,7 @@ The comparison is based on the same dashboard built in every library (`notebooks
 
 ## Overview
 
+### General
 | | Matplotlib | Seaborn | Plotly | Altair | Bokeh |
 |---|---|---|---|---|---|
 | **In one sentence** | The classic: draws pictures, everything else by hand | Matplotlib with shortcuts for statistical charts | Interactive web charts out of the box | Charts are described, not drawn | A toolbox for interactive web charts |
@@ -24,6 +25,10 @@ The comparison is based on the same dashboard built in every library (`notebooks
 | **Single HTML file** | no | no | yes | yes | yes |
 | **Strength** | Full control; publication-quality images | Short code for statistical charts | Tooltips, zoom and download without extra code | Linked charts with no programming | Most interactive building blocks |
 | **Weakness** | No interaction on the web without Python running | Adds no interaction | Linking charts needs JavaScript and workarounds | Limited control over layout | Linking charts needs JavaScript |
+
+### Features
+| | Matplotlib | Seaborn | Plotly | Altair | Bokeh |
+|---|---|---|---|---|---|
 | **Put online** | As an image; interactive only with a Python server | Same as Matplotlib | Upload the HTML file, or a Jupyter Book website | Same as Plotly | Same as Plotly |
 | **Phones and small screens** | Fixed image, shrinks with the page | Same as Matplotlib | Can resize with the page | Single charts can resize | Can resize with the page |
 | **Large data (1 million points)** | Fast; the image stays small | Slow to create (about 7 s) | Fast (graphics card); file 37 MB | Slow (12 s to draw); file 72 MB | Fast with WebGL; file 28 MB |
