@@ -1,17 +1,33 @@
 # Comparison: which library for putting your data online?
 
-Status: 2026-11-23. A comparison of five Python libraries for interactive charts, written for readers without coding experience, such as a biologist or a business analyst who wants to share a table of data as an interactive chart.
+A comparison of five Python libraries for interactive charts, written for readers without coding experience.
 
-The comparison is based on the same dashboard built in every library (`notebooks/01_matplotlib.ipynb` to `05_bokeh.ipynb`), a minimal scatter plot per library, a speed test, and a test website built with Jupyter Book. The technical details of the dashboards are in `PROTOTYPE_NOTES.md`.
+The comparison is based on the same dashboard built in every library (`notebooks/01_matplotlib.ipynb` to `05_bokeh.ipynb`), a minimal scatter plot per library  and a test website built with Jupyter Book. 
 
 **Versions used:** Python 3.15, Matplotlib 3.11.2 (with ipympl 0.10.0), Seaborn 0.13.2, Plotly 7.1.0, Altair 6.3.0, Bokeh 3.10.1, Jupyter Book 2.1.7. **Not tested:** phones, real web servers, and use in VS Code beyond a few reported problems.
 
 ## A few terms
 
-* **Notebook:** a document that mixes text, code and charts (a file ending in `.ipynb`). You write a few lines of code in a *cell* and run them; the chart appears below.
-* **HTML file:** a web page saved as one file. It opens in any browser by double-clicking, and it can be uploaded to a website.
-* **Interactive:** the reader can move the mouse over a point to see details (a *tooltip*), zoom, or select data.
-* **Server:** a computer that keeps running a program. Some charts stay interactive only while Python runs on a server; others need no server at all.
+### Making a chart (on your computer)
+
+* **Python:** a free programming language, widely used in science and business for working with data.
+    * You write short instructions, such as "read this table" or "draw these points", and Python carries them out.
+* **Library:** a ready-made add-on for Python that does one job, such as drawing charts.
+    * The five libraries compared here are such add-ons: you install them once, and then a few lines of code draw a chart.
+* **pandas:** the library that reads tables (for example a CSV file exported from Excel) into Python.
+    * All examples use it to load the data.
+* **Notebook:** a document that mixes text, code and charts (a file ending in `.ipynb`).
+    * You write a few lines of code in a *cell* and run them; the chart appears below.
+
+### Sharing a chart (on the web)
+
+* **HTML file:** a web page saved as one file.
+    * It opens in any browser by double-clicking, and it can be uploaded to a website.
+* **JavaScript:** the programming language of web browsers.
+    * Plotly, Altair and Bokeh turn your Python code into JavaScript, so the chart runs in the reader's browser, without Python.
+    * Matplotlib and Seaborn instead produce a picture on your own computer.
+* **Server:** a computer that keeps running a program.
+    * Some charts stay interactive only while Python runs on a server; others need no server at all.
 
 ## Overview
 
@@ -20,8 +36,6 @@ The comparison is based on the same dashboard built in every library (`notebooks
 |---|---|---|---|---|---|
 | **In one sentence** | The classic: draws pictures, everything else by hand | Matplotlib with shortcuts for statistical charts | Interactive web charts out of the box | Charts are described, not drawn | A toolbox for interactive web charts |
 | **Interaction written in** | Python | Python (from Matplotlib) | JavaScript | Nothing: described in the chart | JavaScript |
-| **Code for the linked dashboard** | about 250 lines | the same as Matplotlib | about 200 lines | none beyond the chart itself | about 85 lines |
-| **Other charts update while dragging** | no, on release | no, on release | no, on release | yes | yes |
 | **Single HTML file** | no | no | yes | yes | yes |
 | **Strength** | Full control; publication-quality images | Short code for statistical charts | Tooltips, zoom and download without extra code | Linked charts with no programming | Most interactive building blocks |
 | **Weakness** | No interaction on the web without Python running | Adds no interaction | Linking charts needs JavaScript and workarounds | Limited control over layout | Linking charts needs JavaScript |
@@ -31,27 +45,17 @@ The comparison is based on the same dashboard built in every library (`notebooks
 |---|---|---|---|---|---|
 | **Put online** | As an image; interactive only with a Python server | Same as Matplotlib | Upload the HTML file, or a Jupyter Book website | Same as Plotly | Same as Plotly |
 | **Phones and small screens** | Fixed image, shrinks with the page | Same as Matplotlib | Can resize with the page | Single charts can resize | Can resize with the page |
-| **Large data (1 million points)** | Fast; the image stays small | Slow to create (about 7 s) | Fast (graphics card); file 37 MB | Slow (12 s to draw); file 72 MB | Fast with WebGL; file 28 MB |
 | **Where the data is** | Not in the image, only pixels | Same as Matplotlib | Inside the HTML file, readable | Inside the HTML file, readable | Inside the HTML file, readable |
+| **Large data (1 million points)** | Fast; the image stays small | Slow to create (about 7 s) | Fast (graphics card); file 37 MB | Slow (12 s to draw); file 72 MB | Fast with WebGL; file 28 MB |
 | **Rendering** | On your computer, as an image | Same as Matplotlib | In the reader's browser | In the reader's browser | In the reader's browser |
 | **Download for the reader** | The image itself | Same as Matplotlib | Camera icon (PNG) | Menu "…" (PNG, SVG) | Save icon in the toolbar (PNG) |
 
-**In short:**
+**In a nutshell:**
 
 * **Only a picture for a report or a paper:** Matplotlib or Seaborn.
 * **An interactive chart on a website, quickly:** Plotly.
 * **Several charts that filter each other, without programming:** Altair.
 * **A custom interactive application, with programming:** Bokeh.
-
-**Speed test.** A scatter plot with 10,000, 100,000 and 1,000,000 random points, created on an Apple M5 Max computer and opened in Firefox. The times are rough and depend on the computer; online, downloading the file adds time (37 MB take several seconds on a typical connection).
-
-| Points | Matplotlib (PNG) | Seaborn (PNG) | Plotly (HTML) | Altair (HTML) | Bokeh (HTML) |
-|---|---|---|---|---|---|
-| 10,000 | 0.1 s, 0.5 MB | 0.1 s, 0.4 MB | 0.4 MB, drawn in 2.6 s (first load, including the Plotly library) | 0.7 MB, drawn in 0.3 s | 0.3 MB, drawn in 0.4 s |
-| 100,000 | 0.1 s, 0.5 MB | 0.8 s, 0.6 MB | 3.6 MB, drawn in 0.4 s | 7 MB, drawn in 1.1 s | 2.7 MB, drawn in 0.5 s |
-| 1,000,000 | 0.3 s, 0.3 MB | 7.0 s, 0.7 MB | 37 MB, drawn in 0.7 s | 72 MB, drawn in 12 s | 28 MB, drawn in 1.0 s (WebGL) or 2.3 s |
-
-For the PNG files, the time is the time to create the image. For the HTML files, the file size grows with the data, and "drawn in" is the time until the browser shows the chart.
 
 ## Getting started (all libraries)
 
@@ -104,9 +108,11 @@ fig.savefig("scatter_matplotlib.png", dpi=150)     # an image file
 
 **5. Large data, and where the data is**
 
-* Fast also for a million points: the result is an image, whose size does not depend on the number of points.
-* Very dense charts become a single blot of colour; use smaller, more transparent points, or summarise the data first (for example as a density chart).
-* **Data:** the image contains only pixels, not your data. Readers cannot extract names or values. This is the safest choice for private data.
+* **Good for:** any table size, as long as a picture is enough.
+    * A million points took under a second; the image stays small, because its size does not depend on the number of points.
+* **Very large tables:** dense charts turn into a single blot of colour.
+    * Use smaller, more transparent points, or summarise the data first (for example as a density chart).
+* **Data:** the image contains only pixels, not your data. Readers cannot extract names or values; this is the safest choice for private data.
 
 **6. Phones and small screens**
 
@@ -154,7 +160,8 @@ plt.savefig("scatter_seaborn.png", dpi=150)
 
 **5. Large data, and where the data is**
 
-* Slower than Matplotlib for large data: 7 seconds for a million points in the test (Matplotlib: 0.3 s), because Seaborn prepares the data first.
+* **Good for:** up to about 100,000 rows.
+    * Above that, creating the chart gets slow (about 7 seconds for a million points), because Seaborn prepares the data first; Matplotlib is faster for very large tables.
 * **Data:** as in Matplotlib, the image contains only pixels.
 
 **6. Phones and small screens**
@@ -203,9 +210,12 @@ fig.write_html("scatter_plotly.html")              # a web page; fig.show() in a
 
 **5. Large data, and where the data is**
 
-* For more than 1,000 points, `plotly.express` draws with the graphics card (WebGL); a million points appeared in under a second in the test.
-* The file grows with the data: about 37 MB for a million points, which readers have to download.
-* **Data:** all data is inside the HTML file, readable by anyone who opens the page source. Sharing the chart means sharing the data. For private data, share only summarised data, or use a server (Dash).
+* **Good for:** up to about 100,000 rows; the web page is a few MB and opens in about a second.
+* **100,000 to 1 million rows:** still works, because Plotly draws many points with the graphics card.
+    * The file grows to about 37 MB for a million points, which readers must download first.
+* **More than 1 million rows:** summarise the data first (counts, averages, bins) and chart the summary.
+* **Data:** all data is inside the HTML file, readable by anyone who opens the page source.
+    * Sharing the chart means sharing the data. For private data, share only summarised data, or use a server (Dash).
 
 **6. Phones and small screens**
 
@@ -259,8 +269,11 @@ chart.save("scatter_altair.html")                  # in a notebook, just write: 
 
 **5. Large data, and where the data is**
 
-* By default, Altair refuses tables with more than 5,000 rows, to protect the browser. `alt.data_transformers.disable_max_rows()` lifts the limit.
-* Slowest of the browser libraries in the test: 72 MB and 12 seconds for a million points. Suitable up to roughly 100,000 points; for more, summarise the data first (Altair can count and bin data itself).
+* **Good for:** up to about 100,000 rows.
+    * Above 5,000 rows, Altair refuses the table by default, to protect the browser; `alt.data_transformers.disable_max_rows()` lifts the limit.
+    * Its files are about twice as large as Plotly's or Bokeh's.
+* **More than 100,000 rows:** avoid; a million points took about 12 seconds to appear (72 MB file).
+    * Summarise the data first; Altair can count and bin data itself.
 * **Data:** all data is inside the HTML file, readable in the page source and through the menu "…". Sharing the chart means sharing the data.
 
 **6. Phones and small screens**
@@ -317,8 +330,12 @@ save(p)                                            # in a notebook: output_noteb
 
 **5. Large data, and where the data is**
 
-* Fast in the test: a million points appeared in 2.3 seconds, or 1.0 second with the graphics card (`figure(..., output_backend="webgl")`). The file was 28 MB.
-* **Data:** all data is inside the HTML file, readable in the page source. For private data, share summarised data, or use a Bokeh server, which sends only what is shown.
+* **Good for:** up to about 100,000 rows; the web page is a few MB and opens in about a second.
+* **100,000 to 1 million rows:** still works; turn on drawing with the graphics card (`figure(..., output_backend="webgl")`).
+    * A million points appeared in about a second; the file was 28 MB, which readers must download first.
+* **More than 1 million rows:** summarise the data first (counts, averages, bins) and chart the summary.
+* **Data:** all data is inside the HTML file, readable in the page source.
+    * For private data, share summarised data, or use a Bokeh server, which sends only what is shown.
 
 **6. Phones and small screens**
 
