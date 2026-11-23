@@ -1,4 +1,6 @@
-# Findings: the base dashboard in Seaborn, Plotly, Altair and Bokeh
+# Prototype notes: the base dashboard in Seaborn, Plotly, Altair and Bokeh
+
+Technical details of the prototypes (feature tables, workarounds, problems found). For a non-technical comparison of the libraries, see `COMPARISON.md`.
 
 Status: 2026-11-23. Results of building the frozen base dashboard (see `CLAUDE.md` and `notebooks/01_matplotlib.ipynb`) as prototypes in the four other libraries:
 

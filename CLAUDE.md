@@ -15,7 +15,9 @@ Teaching materials for a university course. Students download this repository an
 
 ## Notebooks and order
 
-1. `01_matplotlib.ipynb` (done, used as the reference for the others)
+All notebooks are in `notebooks/`; all five are built.
+
+1. `01_matplotlib.ipynb` (the reference for the others)
 2. `02_seaborn.ipynb`
 3. `03_plotly.ipynb`
 4. `04_altair.ipynb`
@@ -53,7 +55,13 @@ Interactions (all selections are combined with AND):
 2. Data preparation: load via `common.load_data.load_astronauts()`, remove the six missions with `mission_days == 0` (log scale), fixed category order and bins
 3. Drawing functions, one per view, plus the shared layout (`new_dashboard`: grid, title and free strip; `draw_legends`: legend strip)
 4. Part 1: static dashboard, then observations and limits
-5. Part 2: linked views inside the notebook
+5. Part 2: linked views inside the notebook, introduced by a bullet list of the interactions, then the same six steps in every notebook (a step a library does not need says so in one line):
+   1. Selection state
+   2. Brushing and the median cross
+   3. Click selections
+   4. Updating the views
+   5. Tooltips and hand cursor
+   6. Reset and showing the dashboard (the dashboard appears only here)
 6. Things to try (questions for students)
 7. Sharing outside the notebook: how this library reaches a browser or a standalone web page
 8. Summary table for the comparison: each feature marked as native, workaround, or not possible
@@ -93,10 +101,23 @@ Colour rules:
 ## Other files
 
 - `apps/01_matplotlib_dashboard.py`: browser version of the Matplotlib dashboard with WebAgg, Matplotlib's own browser backend (`python apps/01_matplotlib_dashboard.py`, http://127.0.0.1:8988), used in the "Sharing outside the notebook" section. It is a self-contained copy of the notebook's code cells (imports, data preparation, drawing functions, Part 2) without printed output; only the backend line (`matplotlib.use("webagg")`) and the import path differ. Voilà was used before and removed, to avoid an extra package. After changes to the dashboard, sync the copy only when the author says the visualization is finished.
+- `apps/02_seaborn_dashboard.py`: the same for Seaborn (WebAgg, same rules). Both scripts mark the six Part 2 steps with comment headings.
+- `apps/03_plotly_dashboard.html`, `apps/04_altair_dashboard.html`, `apps/05_bokeh_dashboard.html`: standalone web pages written by the "Sharing outside the notebook" cell of each notebook. Regenerated whenever that cell runs; they contain all mission data.
+- `COMPARISON.md`: comparison of the five libraries for readers **without coding experience** (e.g. a biologist or business analyst who wants to put data online): overview table, speed test, and per library: setup, a minimal scatter plot from a CSV, special features, putting it online, large data and where the data is, phones and small screens, rendering and download. Keep it in plain language; explain every technical term.
+- `PROTOTYPE_NOTES.md`: technical notes on the dashboard prototypes (feature tables per library, workarounds, problems found, differences from the Matplotlib template).
+
+## Publishing: what was tested (2026-11-23)
+
+- **Single HTML file per chart** (Plotly `write_html`, Altair `chart.save`, Bokeh `save`): works without any extra tool; the simplest route for readers. The data is inside the file.
+- **Jupyter Book 2 (2.1.7):** builds a website from notebooks; Plotly, Altair and Bokeh charts stay interactive with tooltips; Matplotlib and Seaborn (also ipympl figures) become static images. Needs **Node.js** besides Python: a one-time installer from nodejs.org (or `conda install nodejs`); Jupyter Book reportedly offers to install it itself (not confirmed). The bigger hurdles for non-technical readers are the terminal commands, managed computers without admin rights, and hosting.
+- **JupyterLab export to HTML (nbconvert):** not reliable. Only Altair survived; Plotly 7 stores only its own output format, Bokeh's loader script does not run, and ipympl figures come out empty.
+- **Not yet tested:** Quarto (single installer, `quarto publish` for hosting; possibly the easiest website route) and Jupyter Book 1 (pure Python, no Node.js).
+- Tests ran in a temporary environment; nothing was added to `.venv` or `requirements.txt`.
 
 ## Conventions
 
 - Writing in notebooks: precise, neutral, academic English. Avoid formulaic phrasing such as "delve into", "leverage", "unleash", "elevate", "tapestry", "embark".
+- Notebook text is concise and structured as bullet lists: each bullet starts with a bold label or a function name; a bullet with more than one point is split into sub-bullets (indented by four spaces). No long paragraphs; the summary tables stay as tables, followed by a short "Conclusion" bullet list.
 - Keep the notebook text (Part 2 bullets, Things to try, summary table) in sync with the code after every change.
 - Notebooks are committed without outputs (`nbstripout` is installed for this repository).
 - Environment: Python 3.15 in `.venv`; update `requirements.txt` with `pip freeze > requirements.txt` after installing packages. Avoid new packages for students where ipywidgets or the library itself suffices.
