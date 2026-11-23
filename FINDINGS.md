@@ -2,10 +2,10 @@
 
 Status: 2026-11-23. Results of building the frozen base dashboard (see `CLAUDE.md` and `notebooks/01_matplotlib.ipynb`) as prototypes in the four other libraries:
 
-- `prototypes/02_seaborn.ipynb`
-- `prototypes/03_plotly.ipynb`
-- `prototypes/04_altair.ipynb`
-- `prototypes/05_bokeh.ipynb`
+- `notebooks/02_seaborn.ipynb`
+- `notebooks/03_plotly.ipynb`
+- `notebooks/04_altair.ipynb`
+- `notebooks/05_bokeh.ipynb`
 
 Each prototype contains Parts 1 and 2 of the base dashboard, uses the shared code in `common/`, and needs no package beyond those in `requirements.txt`.
 

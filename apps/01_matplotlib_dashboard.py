@@ -226,7 +226,7 @@ invisible = (0, 0, 0, 0)
 # The selections, combined with AND in update()
 ALL_MISSIONS = np.ones(len(df), dtype=bool)
 rect_mask = ALL_MISSIONS  # missions inside the rectangle (all if there is none)
-selected_bins = set()   # indices of the clicked histogram bars; empty if no bar is selected
+selected_bins = set()  # indices of the clicked histogram bars; empty if no bar is selected
 selected_occupations = set()  # occupations of the clicked bars in the bar chart; empty if none
 selected_sexes = set()  # sexes of the clicked lines in the line chart; empty if none
 selected_groups = set()  # nationality groups clicked in the legend; empty if none

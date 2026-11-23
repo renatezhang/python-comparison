@@ -66,11 +66,6 @@ def load_astronauts(path=DATA_PATH):
 
     df = df.rename(columns=COLUMN_NAMES)
 
-    # Military status: True/False -> readable labels for legends
-    df["military_civilian"] = (
-        df["military"].astype(str).str.lower().map({"true": "military", "false": "civilian"})
-    )
-
     # Harmonise occupation labels ("Pilot" / "pilot", tourist variants)
     df["occupation"] = df["occupation"].str.strip().str.lower().replace(OCCUPATION_FIXES)
 
@@ -85,7 +80,7 @@ def load_astronauts(path=DATA_PATH):
     df["mission_days"] = df["hours_mission"] / 24
 
     # Categorical types keep a consistent order in legends and axes
-    for col in ["sex", "military_civilian", "nationality_group", "occupation"]:
+    for col in ["sex", "nationality_group", "occupation"]:
         df[col] = df[col].astype("category")
 
     return df
