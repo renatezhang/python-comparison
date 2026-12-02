@@ -108,7 +108,7 @@ fig.savefig("scatter_matplotlib.png", dpi=150)     # an image file
 
 * **As an image:** save it (`savefig`) and put it on any website, in a report or in slides. The simplest and most robust way.
 * **On a Jupyter Book website:** the notebook becomes a web page; the chart appears as an image. Tested: interactive Matplotlib charts also turn into static images.
-* **Interactive:** only while Python runs. Matplotlib can show the dashboard in a browser tab (`apps/01_matplotlib_dashboard.py`), but publishing it would need a server that runs Python all the time.
+* **Interactive:** only on your own computer, while Python runs. Sharing it would need your own server that runs Python all the time, which is not realistic without IT support. To share an interactive chart, use one of the browser-based libraries (Plotly, Altair or Bokeh).
 
 **5. Large data, and where the data is**
 
@@ -160,7 +160,7 @@ plt.savefig("scatter_seaborn.png", dpi=150)
 
 **4. Bringing it online**
 
-* The same as Matplotlib: as an image, on a Jupyter Book website as an image, or interactive only while Python runs (`apps/02_seaborn_dashboard.py`).
+* The same as Matplotlib: as an image, or on a Jupyter Book website as an image. Interactive only on your own computer, while Python runs; sharing it interactively would need your own server, which is not realistic without IT support.
 
 **5. Large data, and where the data is**
 
