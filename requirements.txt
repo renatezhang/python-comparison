@@ -1,5 +1,6 @@
 altair==6.3.0
 anyio==4.15.1
+anywidget==0.11.0
 appnope==1.0.0
 argon2-cffi==25.1.0
 argon2-cffi-bindings==26.1.0
@@ -81,6 +82,7 @@ prometheus_client==0.26.0
 prompt_toolkit==3.0.53
 protobuf==7.36.2
 psutil==7.2.2
+psygnal==0.17.0
 ptyprocess==0.7.0
 pure_eval==0.2.4
 pycparser==3.11

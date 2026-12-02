@@ -32,18 +32,19 @@ The comparison is based on the same dashboard built in every library (`notebooks
 ## Overview
 
 ### General
-| | Matplotlib | Seaborn | Plotly | Altair | Bokeh |
-|---|---|---|---|---|---|
+|  | Matplotlib | Seaborn | Plotly | Altair | Bokeh |
+| :---- | :---- | :---- | :---- | :---- | :---- |
 | **In one sentence** | The classic: draws pictures, everything else by hand | Matplotlib with shortcuts for statistical charts | Interactive web charts out of the box | Charts are described, not drawn | A toolbox for interactive web charts |
-| **Interaction written in** | Python | Python (from Matplotlib) | JavaScript | Nothing: described in the chart | JavaScript |
-| **Single HTML file** | no | no | yes | yes | yes |
-| **Strength** | Full control; publication-quality images | Short code for statistical charts | Tooltips, zoom and download without extra code | Linked charts with no programming | Most interactive building blocks |
-| **Weakness** | No interaction on the web without Python running | Adds no interaction | Linking charts needs JavaScript and workarounds | Limited control over layout | Linking charts needs JavaScript |
+| **Linking written in** | Python (needs Python running) | Python (from Matplotlib) | Python (needs Python running: Jupyter, or a Dash server) | Python, as part of the chart description | Python (needs a Bokeh server) |
+| **Single HTML file** | no (image only) | no (image only) | yes, but without linked charts | yes, including linked charts | yes, but without linked charts |
+| **Strength** | Full control; publication-quality images | Short code for statistical charts | Tooltips, zoom and download without extra code | Linked charts without a server | Most interactive building blocks |
+| **Weakness** | No interaction on the web without Python running | Adds no interaction | Linked charts need Python running | Only the interactions its grammar provides; slow with large data | Linked charts need a Bokeh server |
+
 
 ### Features
 | | Matplotlib | Seaborn | Plotly | Altair | Bokeh |
 |---|---|---|---|---|---|
-| **Put online** | As an image; interactive only with a Python server | Same as Matplotlib | Upload the HTML file, or a Jupyter Book website | Same as Plotly | Same as Plotly |
+| **Put online** | As an image; interactive only with a Python server | Same as Matplotlib | Single charts: upload the HTML file, or a Jupyter Book website; linked charts: only with a Python server (Dash) | Upload the HTML file, or a Jupyter Book website, also with linked charts | Single charts: as Plotly; linked charts: only with a Bokeh server |
 | **Phones and small screens** | Fixed image, shrinks with the page | Same as Matplotlib | Can resize with the page | Single charts can resize | Can resize with the page |
 | **Where the data is** | Not in the image, only pixels | Same as Matplotlib | Inside the HTML file, readable | Inside the HTML file, readable | Inside the HTML file, readable |
 | **Large data (1 million points)** | Fast; the image stays small | Slow to create (about 7 s) | Fast (graphics card); file 37 MB | Slow (12 s to draw); file 72 MB | Fast with WebGL; file 28 MB |
@@ -52,10 +53,10 @@ The comparison is based on the same dashboard built in every library (`notebooks
 
 **In a nutshell:**
 
-* **Only a picture for a report or a paper:** Matplotlib or Seaborn.
-* **An interactive chart on a website, quickly:** Plotly.
-* **Several charts that filter each other, without programming:** Altair.
-* **A custom interactive application, with programming:** Bokeh.
+* A figure for a report or paper: Matplotlib (full control) or Seaborn (quick statistical charts)  
+* A single interactive chart on a website: Plotly  
+* Several, linked charts, in Python only, published as a simple web page: Altair  
+* A custom interactive application, running on a Python server: Bokeh
 
 ## Getting started (all libraries)
 
@@ -199,7 +200,9 @@ fig.write_html("scatter_plotly.html")              # a web page; fig.show() in a
 
 * Interactive from the start: tooltips, zoom, pan and a download button need no extra code.
 * `plotly.express` creates common charts in one line.
-* Linking several charts (a selection in one filters the others) is not included; the dashboard needed about 200 lines of JavaScript.
+* Linking several charts (a selection in one filters the others) is not included.
+    * In the dashboard, Python code recomputes the charts after every selection, with `FigureWidget` (needs the extra package `anywidget`).
+    * The linked charts therefore work only while Python runs: inside Jupyter, or on a server.
 * Dash, a separate framework from the same company, builds web applications with Python on a server.
 
 **4. Bringing it online**
@@ -207,6 +210,7 @@ fig.write_html("scatter_plotly.html")              # a web page; fig.show() in a
 * **One HTML file:** upload it to any web space (a university or company website, GitHub Pages) or send it by e-mail; no server and no Python needed.
 * **Embedding:** put the file into another web page with an `iframe`.
 * **On a Jupyter Book website:** tested; the chart stays fully interactive, including tooltips.
+* **Linked charts:** cannot be saved as a file; they need a server that runs Python all the time (Dash), like the Matplotlib dashboard.
 
 **5. Large data, and where the data is**
 
@@ -319,14 +323,15 @@ save(p)                                            # in a notebook: output_noteb
 
 * Many ready-made building blocks: tools for selecting with a rectangle, clicking, hovering; buttons, sliders and menus.
 * Exact control over sizes and positions.
-* Linking several charts needs short pieces of JavaScript (about 85 lines for the dashboard); with a Bokeh server, the same can be written in Python, but then a server must run.
+* Linking several charts is written in Python and runs on a **Bokeh server**, a program that receives the reader's clicks; in a notebook, it starts by itself.
+    * The charts update while the mouse moves.
 
 **4. Bringing it online**
 
 * **One HTML file:** `save(p)`; upload it anywhere, no server and no Python needed (about 0.05 MB for the example, because the Bokeh library is loaded from the internet).
 * **Embedding:** Bokeh can produce the pieces to insert a chart into an existing web page.
 * **On a Jupyter Book website:** tested; the chart stays fully interactive, including tooltips.
-* **Bokeh server:** for applications that run Python while the reader uses them; needs hosting.
+* **Linked charts:** cannot be saved as a file; they need a Bokeh server (`bokeh serve`) that runs Python all the time, which needs hosting.
 
 **5. Large data, and where the data is**
 
