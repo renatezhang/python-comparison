@@ -2,18 +2,18 @@
 
 Technical details of the prototypes (feature tables, workarounds, problems found). For a non-technical comparison of the libraries, see `COMPARISON.md`.
 
-Status: 2026-11-23; Plotly and Bokeh Part 2 rewritten in Python only on 2026-12-02. Results of building the frozen base dashboard (see `CLAUDE.md` and `notebooks/01_matplotlib.ipynb`) as prototypes in the four other libraries:
+Status: 2026-11-23; Bokeh Part 2 rewritten in Python only on 2026-12-02; Plotly Part 2 reduced to Plotly's own features and Matplotlib/Seaborn Part 2 moved to a Tk window on the same day (no add-on packages). Results of building the frozen base dashboard (see `CLAUDE.md` and `notebooks/01_matplotlib.ipynb`) as prototypes in the four other libraries:
 
 - `notebooks/02_seaborn.ipynb`
 - `notebooks/03_plotly.ipynb`
 - `notebooks/04_altair.ipynb`
 - `notebooks/05_bokeh.ipynb`
 
-Each prototype contains Parts 1 and 2 of the base dashboard, uses the shared code in `common/`, and needs no package beyond those in `requirements.txt` (Plotly's Part 2 needs `anywidget`, added on 2026-12-02).
+Each prototype contains Parts 1 and 2 of the base dashboard, uses the shared code in `common/`, and needs no package beyond the libraries themselves, pandas and NumPy.
 
 **Method.** Each notebook was executed with `nbconvert`. For Plotly, Altair and Bokeh, the Part 2 output and a standalone HTML file were driven in headless Firefox with real mouse events (Selenium, installed only in a temporary test environment, not in `.venv`); the selection state was checked after each step, and screenshots were inspected. For Seaborn, the interactions were simulated with Matplotlib mouse events, as for the Matplotlib notebook. **Not tested:** manual use inside VS Code or JupyterLab (except the Plotly problem reported by the author, see below), phones, and web servers.
 
-**Python-only versions of Plotly and Bokeh (2026-12-02):** the notebooks were executed with `nbconvert` (Bokeh: the app was also served once by a Bokeh server), and every selection was checked by sending the browser's messages to the Python callbacks (Plotly: selection, deselection and click messages of `FigureWidget`; Bokeh: changes of the rectangle and `Tap` events). **Not yet driven with a real mouse in a browser**, because headless Firefox did not start in the test environment.
+**Versions of 2026-12-02:** the notebooks were executed with `nbconvert` (Bokeh: the app was also served once by a Bokeh server). Bokeh: every selection was checked by sending the browser's messages to the Python callbacks (changes of the rectangle and `Tap` events). Matplotlib and Seaborn in the Tk window: simulated Matplotlib mouse events on the Tk backend and on Agg. Plotly: the figure options were checked in Python. **Not yet driven with a real mouse in a browser**, because headless Firefox did not start in the test environment.
 
 **Notation in the tables:** **N** = native (the library provides it); **W** = workaround (own code, invisible helper marks, or calculations by hand); **✗** = not possible.
 
@@ -23,16 +23,16 @@ All five libraries can build the complete base dashboard. They differ in how muc
 
 | | Matplotlib | Seaborn | Plotly | Altair | Bokeh |
 |---|---|---|---|---|---|
-| Interaction written in | Python (events) | Python (Matplotlib events) | Python (`FigureWidget` callbacks) | declarations (no event code) | Python (callbacks on a Bokeh server) |
-| Code for the linked views | about 250 lines | the same as Matplotlib | about 190 lines (about half for the layout of separate figures) | none beyond the chart definition | about 155 lines |
-| Other views update while dragging | no, on release | no, on release | no, on release (also the median cross) | yes, live | yes, live (via the server) |
-| Standalone HTML file | no (Python must run) | no (Python must run) | only Part 1 (no linking) | yes | only Part 1 (no linking) |
-| Main weakness | everything by hand | adds no interaction | select mode and events limit what Python can see | layout control, legends | linking needs a server |
+| Interaction written in | Python (events), in a Tk window | Python (Matplotlib events), in a Tk window | figure options only (no event code) | declarations (no event code) | Python (callbacks on a Bokeh server) |
+| Code for the linked views | about 250 lines | the same as Matplotlib | about 25 lines of options; most linking not possible | none beyond the chart definition | about 155 lines |
+| Other views update while dragging | no, on release | no, on release | other views not linked | yes, live | yes, live (via the server) |
+| Standalone HTML file | no (Python must run) | no (Python must run) | yes (Part 2, with Plotly's own interactions) | yes | only Part 1 (no linking) |
+| Main weakness | everything by hand | adds no interaction | no linking across chart types without add-ons | layout control, legends | linking needs a server |
 
 ### Matplotlib (reference)
 
 - **Strengths:** full control over every element; the layout, legend strip and Reset button match the specification exactly; all logic is plain Python that students can read and step through; no JavaScript.
-- **Weaknesses:** no linking of views; every selection, redraw, click test and cursor is written by hand (about 250 lines for Part 2). Each update redraws whole charts (about 300 ms), so the views update only when the mouse button is released. A log axis needs a workaround so that the rectangle keeps its size. Interactive only while Python runs (ipympl, WebAgg).
+- **Weaknesses:** no linking of views; every selection, redraw, click test and cursor is written by hand (about 250 lines for Part 2). Each update redraws whole charts (about 300 ms), so the views update only when the mouse button is released. A log axis needs a workaround so that the rectangle keeps its size. Interactive only while Python runs (Tk window, WebAgg); without `ipympl`, not inside the notebook.
 
 ### Seaborn
 
@@ -42,9 +42,9 @@ All five libraries can build the complete base dashboard. They differ in how muc
 
 ### Plotly
 
-- **Strengths:** polished interactive charts out of the box (tooltips, zoom, pan); precise layout in paper coordinates; the static dashboard works as a standalone HTML file. `FigureWidget` reports selections and clicks to Python, so the linking is plain Python.
-- **Weaknesses:** no linking across different chart types. Select mode turns a click in any chart of the same figure into "remove the rectangle", so Part 2 needs one figure per chart, arranged with ipywidgets. Python receives no event during a drag (no live median cross); clicks on empty space need `clickanywhere=True`. Not possible in Python: moving or resizing the rectangle (`FigureWidget` switches off selection editing), tooltips inside the rectangle, a hand cursor. Needs `anywidget`, and the linked dashboard runs only with a Python kernel (or Dash on a server).
-- **For the course:** easy static start; the linked dashboard shows what a library's Python events can and cannot see.
+- **Strengths:** polished interactive charts out of the box (tooltips, zoom, pan); precise layout in paper coordinates; a selection rectangle that can be moved, legend groups that act on all views, and a Reset button, all as figure options; the dashboard works as a standalone HTML file.
+- **Weaknesses:** a selection does not change other chart types; no median cross, no click selections on lines or bars, no tooltips inside the rectangle. A legend click hides a group instead of selecting it. These would need `FigureWidget` (with `anywidget`), Dash or JavaScript.
+- **For the course:** easy start, and a clear contrast with Altair: many interactions for free, but no linking of different views.
 
 ### Altair
 
@@ -69,19 +69,20 @@ All five libraries can build the complete base dashboard. They differ in how muc
 | Altair | Moving the rectangle by pressing on a point inside it | The press is ignored; the rectangle moves only when dragged between the points. Cost of the tooltips inside the rectangle (see the Altair section). |
 | Altair | Sex selected by clicking a line, then clicked in the legend | The legend click adds a second entry instead of deselecting the sex; each control undoes only its own click. |
 | Bokeh | Tooltips for crew members at the same position | One tooltip lists all of them (up to seven entries); the template shows one. |
-| Plotly | Moving the rectangle | Not possible: `FigureWidget` switches off selection editing; draw a new rectangle instead. Reported by the author on 2026-12-02. |
-| Plotly | Median cross while dragging | Moves on release only; Python receives no event during a drag. |
-| Plotly | Tooltips inside the rectangle | None; not possible in Python. |
-| Plotly, Bokeh | Hand cursor | None; not possible in Python. |
+| Plotly | Linked views, median cross, click selections on lines and bars, "selected / total" | Not possible with Plotly alone (see the Plotly section). |
+| Plotly | Nationality and sex selection | A legend click hides the group (double-click: only this group); the sex affects the line chart only. |
+| Plotly | Tooltips inside the rectangle | None. |
+| Plotly | Hand cursor | Only over the legend and Reset. |
+| Bokeh | Hand cursor | None; not possible in Python. |
 
 ### Works, but differs from the template
 
-- **Live updates:** in Altair and Bokeh, all views update while the rectangle is dragged; in the template (and in Seaborn and Plotly), only when the mouse button is released.
+- **Live updates:** in Altair and Bokeh, all views update while the rectangle is dragged; in the template (and in Seaborn), only when the mouse button is released; in Plotly, the other views do not update.
 - **Legend positions:** in Plotly, the position of the "Sex:" legend is estimated; in Altair and Bokeh, the text widths in the legend strip are estimated. The spacing may therefore be slightly off.
 - **Total size in Altair:** only approximately 13 × 9 inches, because the size is set per chart.
 - **Visual details:** Plotly labels the log axis 0.1, 1, 10 instead of 10⁻¹, 10⁰, 10¹; Plotly's rectangle shows resize handles and a dotted outline; Plotly and Altair show their own toolbar or menu icons.
 - **Tooltip content:** Plotly, Altair and Bokeh show the age, as `CLAUDE.md` specifies; the template (and Seaborn) does not.
-- **Fragile workarounds:** none of the Python-only versions uses library internals; Plotly's click handling relies on `FigureWidget` calling the trace callbacks in trace order (true in plotly 7.1, not documented).
+- **Fragile workarounds:** none of the versions uses library internals.
 
 ## Open decisions for the author
 
@@ -89,9 +90,9 @@ The specification is frozen; nothing below has been changed.
 
 1. **Live updates:** "the other views update on release" describes a limitation of Matplotlib. In Altair and Bokeh, live updates are natural and cost nothing. Should the later notebooks imitate the template, or show the difference?
 2. **Age in the tooltip:** `CLAUDE.md` lists the age, but the tooltip in `01_matplotlib.ipynb` (and so in Seaborn) does not show it. Under the freeze, adding it would count as a bug fix.
-3. **Decided 2026-12-02: Python only.** Plotly and Bokeh link the views with Python callbacks (Plotly: `FigureWidget`, needs `anywidget`; Bokeh: a server started by `show`). The JavaScript versions were removed; that the linked dashboards are no longer standalone HTML files is stated as a disadvantage in both notebooks.
+3. **Decided 2026-12-02: Python only, library only.** No JavaScript, and no add-on packages besides pandas and NumPy. Bokeh links the views with Python callbacks on a server started by `show`; that its linked dashboard is not a standalone HTML file is stated as a disadvantage. Plotly shows only its own features. Matplotlib and Seaborn open Part 2 in a Tk window instead of using `ipympl`.
 4. **Accept or change the remaining differences:** the shared sex selection in Altair and the combined tooltips in Bokeh (see the table above).
-5. **To check by hand:** the Python-only Part 2 of Plotly and Bokeh with a real mouse, in JupyterLab and in VS Code (Bokeh's notebook server accepts any page address, `notebook_url` in Step 6); Altair in VS Code.
+5. **To check by hand:** Part 2 of Plotly (see the Plotly section) and of Bokeh with a real mouse, in JupyterLab and in VS Code (Bokeh's notebook server accepts any page address, `notebook_url` in Step 6); the Tk window of Matplotlib and Seaborn from JupyterLab and VS Code (does it open in front?); Altair in VS Code.
 
 ## Sharing and publishing
 
@@ -99,21 +100,21 @@ Based on how the libraries work and on the prototype code; **not tested on a pho
 
 | | Matplotlib / Seaborn | Plotly | Altair | Bokeh |
 |---|---|---|---|---|
-| **Online: what is needed** | Interactive only with a running Python server (Voilà, WebAgg, Jupyter). Without Python: a static image (PNG, SVG). | Part 1: one self-contained HTML file (`write_html`); can be uploaded to any web space or embedded with an `iframe`. The linked dashboard: only with a Python server (Dash, not used). | One HTML file (`chart.save`), or the chart specification (JSON) embedded in an existing page with vega-embed. | Part 1: one HTML file (`save`), or `components()` for a script and a `div` in an existing page. The linked dashboard: only with a Bokeh server (`bokeh serve`). |
+| **Online: what is needed** | Interactive only while Python runs (Tk window, WebAgg). Without Python: a static image (PNG, SVG). | The Part 2 dashboard as one self-contained HTML file (`write_html`), with Plotly's own interactions; can be uploaded to any web space or embedded with an `iframe`. Fully linked views: only with a Python server (Dash, not used). | One HTML file (`chart.save`), or the chart specification (JSON) embedded in an existing page with vega-embed. | Part 1: one HTML file (`save`), or `components()` for a script and a `div` in an existing page. The linked dashboard: only with a Bokeh server (`bokeh serve`). |
 | **Libraries in the browser** | none (images are sent) | plotly.js from a CDN, or embedded (about 4.8 MB) | Vega, Vega-Lite and vega-embed from a CDN | BokehJS from a CDN, or embedded |
 | **Phone and small screens** | Fixed-size image; not responsive. | Fixed size in the prototype (1248 × 864 px); `responsive` exists, but the 2 × 2 layout and legend positions would need a redesign. | Fixed size per chart; `width="container"` works for single charts, hardly for this grid. | Fixed sizes in the prototype (needed for the alignment); `sizing_mode` can stretch or scale layouts. |
 | **Where the data is** | On the server; the browser receives only rendered images. | **In the HTML file**: every mission, with names, missions and ages, readable in the page source. | **In the HTML file** (inline in the specification); readable, and the "…" menu can open it in the Vega editor. | **In the HTML file** (serialized data sources); readable in the page source. |
 | **Rendering** | On the server with Agg (raster images). | In the browser, as SVG. | In the browser, on a canvas (SVG optional). | In the browser, on a canvas (WebGL optional). |
-| **Download for the viewer** | ipympl and WebAgg toolbars can save the figure (PNG; WebAgg also SVG, PDF). | Camera icon in the toolbar (PNG). | "…" menu: PNG, SVG, source, Vega editor. | Only with a `SaveTool` in the toolbar (PNG); the prototype hides the toolbars, so no download at the moment. |
+| **Download for the viewer** | Tk and WebAgg toolbars can save the figure (PNG, SVG, PDF). | Camera icon in the toolbar (PNG). | "…" menu: PNG, SVG, source, Vega editor. | Only with a `SaveTool` in the toolbar (PNG); the prototype hides the toolbars, so no download at the moment. |
 | **Export from Python** | `savefig` (PNG, SVG, PDF) | needs `kaleido` (not installed) | needs `vl-convert-python` (not installed) | needs Selenium and a browser driver |
 
 - **Phones:** in all libraries, the tooltips and the hand and move cursors depend on hovering with a mouse, which touch screens do not have; dragging a rectangle may conflict with scrolling the page. A phone version would need its own design rather than a scaled-down dashboard.
 - **Private data:** with Plotly, Altair and Bokeh as built here, **sharing the dashboard means sharing the data**: Altair computes the linked views in the browser from the individual missions, and in Plotly and Bokeh every point carries its tooltip data, also when Python computes the views. To keep data private, either the HTML contains only aggregated data (which breaks brushing and tooltips for individual missions), or the computation runs on a server (Dash for Plotly, a Bokeh server, Python callbacks), which then needs hosting. Matplotlib and Seaborn keep the data on the server by design, but need that server for any interaction.
-- **Simplest way online:** Altair (one small file, everything in the browser, including the linked views). Plotly and Bokeh: one file each for the unlinked dashboard; the linked dashboard needs a Python server, as for Matplotlib and Seaborn, which are otherwise published as static images.
+- **Simplest way online:** Altair (one small file, everything in the browser, including the linked views). Plotly: one file with its own interactions, but no linking of different views. Bokeh: one file for the unlinked dashboard; the linked dashboard needs a Python server, as for Matplotlib and Seaborn, which are otherwise published as static images.
 
 ## Seaborn
 
-Seaborn 0.13.2 on Matplotlib 3.11.2 with `ipympl`. Seaborn draws charts but has no interaction of its own, so the prototype keeps everything from `01_matplotlib.ipynb` except the four drawing functions, which use `sns.scatterplot`, `sns.lineplot` and `sns.histplot`. **Part 1 and Part 2 are character for character the same code as in the Matplotlib notebook.** The drawing functions have about 60 lines (Matplotlib: about 70); one update takes about 340 ms (Matplotlib: about 310 ms).
+Seaborn 0.13.2 on Matplotlib 3.11.2; Part 2 in a Tk window, as in the Matplotlib notebook. Seaborn draws charts but has no interaction of its own, so the prototype keeps everything from `01_matplotlib.ipynb` except the four drawing functions, which use `sns.scatterplot`, `sns.lineplot` and `sns.histplot`. **Part 1 and Part 2 are character for character the same code as in the Matplotlib notebook.** The drawing functions have about 60 lines (Matplotlib: about 70); one update takes about 340 ms (Matplotlib: about 310 ms).
 
 | Feature | Result | How |
 |---|---|---|
@@ -128,38 +129,35 @@ Seaborn 0.13.2 on Matplotlib 3.11.2 with `ipympl`. Seaborn draws charts but has 
 
 ## Plotly
 
-Plotly 7.1 (plotly.js 4.1.1), Part 2 with `FigureWidget` (anywidget 0.11). Part 1 is one figure (`make_subplots`); Part 2 builds one `FigureWidget` per chart plus one for the legend strip, arranged with ipywidgets, and Python callbacks recompute the views. The drawing functions have about 130 lines; Part 2 has about 190 lines of Python, about half of them for the layout of the separate figures.
+Plotly 7.1 (plotly.js 4.1.1), **library only** since 2026-12-02 (no `FigureWidget`, no `anywidget`, no ipywidgets). Part 1 is one figure (`make_subplots`); Part 2 is the same figure with Plotly's own interactions switched on (about 25 lines of options, no callbacks). Everything runs in plotly.js, so the Part 2 dashboard is also the standalone HTML file. The drawing functions have about 125 lines.
 
 | Feature | Result | How |
 |---|---|---|
-| Grey full data behind stacked selections | W | `barmode="overlay"`, grey total first, each group placed on the previous ones with `base`. The histogram uses pre-binned `go.Bar` traces, because `go.Histogram` cannot keep the grey total behind the stack. All bars need an explicit `width` and `marker_line_width=0`. |
-| Row clicking in the bar chart (incl. journalist) | W | An invisible bar across the whole row; `on_click` reports its index. |
-| Median cross | Python, on release | Two `shapes` (`yref="y domain"` / `xref="x domain"`; on a log axis, coordinates in days). **Not live:** `FigureWidget` reports the selection only when the mouse button is released. |
-| 2 × 2 grid, title, size, log scale, palette, font | N (Part 1), W (Part 2) | Part 1: `make_subplots`, 1248 × 864 px. Part 2: four figures with fixed plot areas (470 × 290 px) and fixed margins in `HBox`/`VBox`, title as an ipywidgets `HTML`; about 1195 × 850 px. Log axis labelled 0.1, 1, 10. |
-| Legend strip | N (Part 1), W (Part 2) | Part 1: two legends fed by legend-only traces (legend clicks switched off). Part 2: a `FigureWidget` without axes; symbols, names and an invisible bar per entry; text widths estimated. |
-| Count labels | Python | Text trace, recomputed by `update`. |
-| Reset | N + W | An ipywidgets `Button` next to the strip, aligned with the right edge of the line chart; `scatter.plotly_relayout({"selections": []})` removes the rectangle (`scatter.layout.selections = []` sends nothing, see problem 7). |
-| Brushing, recomputation, AND combination | Python, on release | `dragmode="select"`; `on_selection` gives `selector.xrange`/`yrange`; masks in NumPy, traces changed inside `batch_update`. |
-| Moving or resizing the rectangle | ✗ | The browser part of `FigureWidget` creates the plot with `editSelection: false` (hard-coded), so a selection cannot be dragged; a new rectangle replaces the old one. A normal Plotly figure (as in the removed JavaScript version) can move selections. |
-| Click without dragging removes the rectangle | N | `on_deselect`. |
-| Clicks in other charts while a rectangle exists | W | In select mode, Plotly turns every click in the same figure into "deselect" and loses the click; with one figure per chart, only the scatter plot is in select mode. |
-| Click selections; empty click clears | Python | `on_click` on the target traces; `clickanywhere=True` also reports clicks on empty space (without points). `FigureWidget` calls the functions of all traces in trace order, so a function on the last trace decides: a hit is toggled, no hit clears. Axes fixed (`fixedrange=True`). |
-| Nationality and sex via the strip; greyed entries | Python | `on_click` on the invisible bars (`customdata` holds field and value); colours of symbols and names set by `update`. |
-| Tooltips | N outside, ✗ inside the rectangle | `hovertemplate` (with age). The rectangle receives the mouse events; a tooltip there needs JavaScript. |
-| Hand cursor | ✗ | Plotly has no cursor setting; only JavaScript or CSS in the browser. |
-| Standalone HTML file | Part 1 only | `write_html`; the linked dashboard needs a Python kernel (or Dash). |
+| Grey full data behind the stacked groups | W | `barmode="stack"`; the grey total on the chart's own axes, the groups on a hidden y-axis laid over it (`overlaying`, `matches`), because Plotly stacks only bars on the same pair of axes. The histogram uses pre-binned `go.Bar` traces. When a group is hidden in the legend, the remaining groups restack from the baseline in front of the grey total. |
+| 2 × 2 grid, title, size, log scale, palette, font | N | `make_subplots`, 1248 × 864 px. Log axis labelled 0.1, 1, 10. |
+| Legend strip | N | Two legends fed by legend-only traces; position of the "Sex:" legend estimated. |
+| Brushing in the scatter plot | N | `dragmode="select"`; `unselected` marker colour `DEFAULT`; `activeselection` in `HIGHLIGHT`. |
+| Moving the rectangle | N | Plotly's default (`editSelection`); the selected points follow. |
+| Click without dragging removes the rectangle | N | Plotly's default in select mode. |
+| Selected points on top | ✗ | Plotly keeps the trace order; a grey point can cover a selected point at the same position. |
+| Recomputing line chart, bar chart and histogram from the rectangle; AND combination | ✗ | Needs code that runs on every selection (an additional package or JavaScript). |
+| Median cross | ✗ | Same reason. |
+| Nationality selection in the legend | N (other meaning) | `legendgroup` shared by the legend entry, the scatter trace, the bar segments and the histogram segments of a group; `itemclick="toggle"` hides the group in all views, `itemdoubleclick="toggleothers"` shows only this group. Hidden entries are greyed by Plotly. |
+| Sex selection in the legend | N (line chart only) | `legendgroup` of the front line. Filtering the other views: ✗ (their traces are split by nationality; a trace has only one legend group). |
+| Click selections on lines, bars, histogram bars | ✗ | Plotly emits `plotly_click`, but nothing in the figure reacts to it. |
+| "selected / total" labels | ✗ | The labels always show the total. |
+| Select mode in other charts | — | Dragging in the bar chart or histogram draws a rectangle there, which replaces the scatter rectangle; `unselected` keeps the bars in their colours. |
+| Tooltips | N outside, ✗ inside the rectangle | `hovertemplate` (with age). The rectangle receives the mouse events. |
+| Hand cursor | N over legend and Reset, ✗ over traces | Plotly sets the pointer cursor on legend items and buttons; it has no cursor setting for traces. |
+| Reset | N | `updatemenus` button at `x=1` in the strip, `method="update"` with `{"visible": True, "selectedpoints": None}` and `{"selections": []}`. |
+| Standalone HTML file | N | `write_html` of the Part 2 figure, with all its interactions. |
 
-**Problems found:**
+**Not tested:** the Part 2 figure in a browser (the author asked to skip browser tests). Checked: the notebook runs with `nbconvert`, and the figure has the intended axes, legend groups, options and Reset arguments. To check by hand: the overlay axes (stacks in front of the grey total), legend clicks across the two legends (whether a double-click in one legend also hides the entries of the other), and Reset.
 
-1. **Select mode swallows clicks** in every chart of the same figure (see above); solved by separate figures.
-2. **Repeated selection messages:** after Python changes the points, Plotly reports the existing rectangle again; equal rectangles are ignored (`np.allclose`), which prevents an update loop.
-3. **Callbacks are called for every trace,** also those without clicked points; the targets collect hits, and the last trace's function decides.
-4. **No events during a drag** (no live median cross) and **no tooltips inside the rectangle**: not possible in Python.
-5. **The rectangle cannot be moved** (reported 2026-12-02): `FigureWidget`'s browser part sets `editSelection: false` when it creates the plot; Python cannot change this.
-6. **Clicks in the line chart, bar chart and histogram did nothing** (reported 2026-12-02) in the first version, which caught clicks on empty space with a transparent `go.Heatmap`; the exact cause was not found without a browser test. Replaced by `clickanywhere=True` and fixed axes.
-7. **Reset left the rectangle on screen** (reported 2026-12-02): a rectangle drawn in the browser reaches `FigureWidget`'s stored layout data, but the attribute `layout.selections` still returns the old empty value; assigning `[]` therefore looked like no change and sent nothing. `plotly_relayout({"selections": []})` compares with the stored data and sends the removal.
+**Removed:**
 
-**Removed (JavaScript version until 2026-12-02):** a `post_script` with about 200 lines of JavaScript, shown in an iframe because of a Plotly version conflict in VS Code; it had a live median cross (`MutationObserver`), tooltips inside the rectangle and a hand cursor, and worked as a standalone HTML file.
+- **JavaScript version (until 2026-12-02):** a `post_script` with about 200 lines of JavaScript; live median cross, tooltips inside the rectangle, hand cursor.
+- **`FigureWidget` version (2026-12-02, same day):** one `FigureWidget` per chart, arranged with ipywidgets, with Python callbacks (about 190 lines); needed `anywidget`. Problems found there: select mode turns a click in any chart of the same figure into "remove the rectangle"; `FigureWidget` hard-codes `editSelection: false`, so the rectangle could not be moved; click callbacks run for every trace; `layout.selections` was stale in Python, so Reset needed `plotly_relayout`. Replaced because each notebook now shows only what its library can do by itself.
 
 ## Altair
 
@@ -232,6 +230,6 @@ Bokeh 3.10.1. Bokeh tools and events for the selections, Python callbacks for th
 
 ## Environment
 
-- Python 3.15 in `.venv`; Matplotlib 3.11.2, Seaborn 0.13.2, Plotly 7.1.0 (plotly.js 4.1.1), Altair 6.3.0 (Vega-Lite 6.4.1, vega-embed 7), Bokeh 3.10.1, ipympl 0.10.0.
-- `anywidget` 0.11.0 installed on 2026-12-02 for Plotly's `FigureWidget` (in `requirements.txt`).
+- Python 3.15 in `.venv`; Matplotlib 3.11.2, Seaborn 0.13.2, Plotly 7.1.0 (plotly.js 4.1.1), Altair 6.3.0 (Vega-Lite 6.4.1, vega-embed 7), Bokeh 3.10.1; Tk 9.0 (comes with Python).
+- Removed on 2026-12-02: `ipympl`, `anywidget` (with `psygnal`). `ipywidgets` stays installed because the `jupyter` package requires it; no notebook uses it.
 - Not installed: `jupyter_bokeh`, `kaleido`, `vl-convert-python`.

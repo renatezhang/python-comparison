@@ -4,7 +4,7 @@ A comparison of five Python libraries for interactive charts, written for reader
 
 The comparison is based on the same dashboard built in every library (`notebooks/01_matplotlib.ipynb` to `05_bokeh.ipynb`), a minimal scatter plot per library  and a test website built with Jupyter Book. 
 
-**Versions used:** Python 3.15, Matplotlib 3.11.2 (with ipympl 0.10.0), Seaborn 0.13.2, Plotly 7.1.0, Altair 6.3.0, Bokeh 3.10.1, Jupyter Book 2.1.7. **Not tested:** phones, real web servers, and use in VS Code beyond a few reported problems.
+**Versions used:** Python 3.15, Matplotlib 3.11.2, Seaborn 0.13.2, Plotly 7.1.0, Altair 6.3.0, Bokeh 3.10.1, Jupyter Book 2.1.7. **Not tested:** phones, real web servers, and use in VS Code beyond a few reported problems.
 
 ## A few terms
 
@@ -35,10 +35,10 @@ The comparison is based on the same dashboard built in every library (`notebooks
 |  | Matplotlib | Seaborn | Plotly | Altair | Bokeh |
 | :---- | :---- | :---- | :---- | :---- | :---- |
 | **In one sentence** | The classic: draws pictures, everything else by hand | Matplotlib with shortcuts for statistical charts | Interactive web charts out of the box | Charts are described, not drawn | A toolbox for interactive web charts |
-| **Linking written in** | Python (needs Python running) | Python (from Matplotlib) | Python (needs Python running: Jupyter, or a Dash server) | Python, as part of the chart description | Python (needs a Bokeh server) |
+| **Linking written in** | Python, shown in a separate window (needs Python running) | Python (from Matplotlib) | Not included: only a selection within one chart, and legend entries that hide a group in all charts | Python, as part of the chart description | Python (needs a Bokeh server) |
 | **Single HTML file** | no (image only) | no (image only) | yes, but without linked charts | yes, including linked charts | yes, but without linked charts |
 | **Strength** | Full control; publication-quality images | Short code for statistical charts | Tooltips, zoom and download without extra code | Linked charts without a server | Most interactive building blocks |
-| **Weakness** | No interaction on the web without Python running | Adds no interaction | Linked charts need Python running | Only the interactions its grammar provides; slow with large data | Linked charts need a Bokeh server |
+| **Weakness** | No interaction on the web without Python running | Adds no interaction | Charts cannot filter each other without an extra package or a server (Dash) | Only the interactions its grammar provides; slow with large data | Linked charts need a Bokeh server |
 
 
 ### Features
@@ -73,7 +73,10 @@ Version 3.11.2. The most widely used Python library for charts; most other libra
 **1. Setting it up**
 
 * `%pip install pandas matplotlib`
-* For interactive charts in the notebook (zoom, selections): also `%pip install ipympl`, and `%matplotlib widget` at the top of the notebook.
+* Inside the notebook, a chart is a picture that does not react to the mouse.
+* For interactive charts (zoom, selections): write `%matplotlib tk` in a cell before the chart. The chart then opens in a separate window; no extra package is needed.
+    * The window may open behind the browser; look for it in the taskbar or the Dock.
+    * This works only when Jupyter runs on your own computer, not in online services such as JupyterHub or Google Colab.
 
 **2. Example: a scatter plot**
 
@@ -201,8 +204,8 @@ fig.write_html("scatter_plotly.html")              # a web page; fig.show() in a
 * Interactive from the start: tooltips, zoom, pan and a download button need no extra code.
 * `plotly.express` creates common charts in one line.
 * Linking several charts (a selection in one filters the others) is not included.
-    * In the dashboard, Python code recomputes the charts after every selection, with `FigureWidget` (needs the extra package `anywidget`).
-    * The linked charts therefore work only while Python runs: inside Jupyter, or on a server.
+    * The dashboard therefore shows only what Plotly does by itself: a rectangle that greys out the points outside it, and legend entries that hide a group in all four charts at once.
+    * Recomputing the other charts would need an extra package (`FigureWidget` with `anywidget`, or Dash) and Python running all the time.
 * Dash, a separate framework from the same company, builds web applications with Python on a server.
 
 **4. Bringing it online**
@@ -210,7 +213,8 @@ fig.write_html("scatter_plotly.html")              # a web page; fig.show() in a
 * **One HTML file:** upload it to any web space (a university or company website, GitHub Pages) or send it by e-mail; no server and no Python needed.
 * **Embedding:** put the file into another web page with an `iframe`.
 * **On a Jupyter Book website:** tested; the chart stays fully interactive, including tooltips.
-* **Linked charts:** cannot be saved as a file; they need a server that runs Python all the time (Dash), like the Matplotlib dashboard.
+* **The dashboard:** saved as one HTML file, with all its interactions (rectangle, legend, Reset).
+* **Fully linked charts:** cannot be saved as a file; they need a server that runs Python all the time (Dash), like the Matplotlib dashboard.
 
 **5. Large data, and where the data is**
 
