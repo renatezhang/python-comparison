@@ -64,7 +64,7 @@ Interactions (all selections are combined with AND):
    6. Reset and showing the dashboard (the dashboard appears only here)
 6. Things to try (questions for students)
 7. Sharing outside the notebook: how this library reaches a browser or a standalone web page
-8. Summary table for the comparison: each feature marked as native, workaround, or not possible
+8. Summary table for the comparison: the same rows in every notebook, with a Status column (Native, Workaround used, Suggested workaround, Not possible) and a few plain words on how; keep it simple, not technical
 
 Notebooks import shared code with `sys.path.append("..")`.
 
