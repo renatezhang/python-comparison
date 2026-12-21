@@ -1,14 +1,19 @@
 # Jupyter Book 2 configuration for the course website.
-# Build locally with:  jupyter book start   (preview)   or   jupyter book build --html
+# Preview locally:  jupyter book start --execute
+# Build the site:   jupyter book build --html --execute
+# --execute runs the notebooks during the build, so their saved outputs are not needed.
 version: 1
 project:
   title: Five Python libraries for data visualization
   description: The same astronaut dashboard built with Matplotlib, Seaborn, Plotly, Altair and Bokeh.
-  # Notebooks are not executed during the build: the stored outputs are used.
-  # (Part 2 of the Matplotlib notebook opens a Tk window, which cannot run on a build server.)
+  # Cells tagged "skip-execution" are not run during the build: Part 2 of the Matplotlib
+  # notebook opens a separate window, which cannot run on a build server.
   toc:
     - file: site/index.md
     - file: site/compare.md
+      children:
+        - file: notebooks/00_first_look.ipynb
+          title: The first-look notebook
     - title: Libraries
       children:
         - file: site/matplotlib.md
