@@ -26,6 +26,10 @@ project:
       hidden: true
 site:
   template: book-theme
+  # Text at the bottom of the side menu (replaces "Made with MyST")
+  parts:
+    primary_sidebar_footer: site/sidebar-footer.md
   options:
     folders: true
     style: ./site/style.css
+    logo_text: Python Libraries for Data Visualization
