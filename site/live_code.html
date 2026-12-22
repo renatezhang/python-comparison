@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.21/lib/codemirror.css">
+<script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.21/lib/codemirror.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.21/mode/python/python.js"></script>
+<style>
+  :root { --bg: #ffffff; --code: #f8fafc; --text: #1c1917; --muted: #57534e; --line: #d6d3d1; --accent: #1d4ed8;
+          --keyword: #1d4ed8; --string: #b91c1c; --comment: #15803d; --number: #0f766e; --error: #b91c1c; --by-hand: #fff2cc; --built-in: #d9ead3; }
+  :root.dark { --bg: #1c1917; --code: #171717; --text: #e7e5e4; --muted: #a8a29e; --line: #44403c; --accent: #60a5fa;
+          --keyword: #7dabf0; --string: #e59f7b; --comment: #7fb069; --number: #8fd0bf; --error: #fca5a5; --by-hand: #4a3a10; --built-in: #1e3a22; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, sans-serif; }
+  #bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 0; }
+  button { font: inherit; padding: 4px 14px; border-radius: 4px; border: 1px solid var(--line);
+           background: transparent; color: var(--text); cursor: pointer; }
+  #run { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 600; }
+  button:disabled { opacity: 0.5; cursor: default; }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #status { color: var(--muted); font-size: 14px; }
+  textarea, .CodeMirror { box-sizing: border-box; width: 100%; font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace;
+           border: 1px solid var(--line); border-left: 4px solid var(--accent); background: var(--code); color: var(--text); }
+  .CodeMirror { height: auto; }
+  .CodeMirror-scroll { max-height: 460px; }
+  .CodeMirror-gutters { background: var(--code); border-right: 1px solid var(--line); }
+  .CodeMirror-linenumber { color: var(--muted); }
+  .CodeMirror-cursor { border-left-color: var(--text); }
+  .CodeMirror-selected, .CodeMirror-focused .CodeMirror-selected { background: color-mix(in srgb, var(--accent) 30%, transparent); }
+  .cm-s-default .cm-keyword, .cm-s-default .cm-builtin { color: var(--keyword); }
+  .cm-s-default .cm-string { color: var(--string); }
+  .cm-s-default .cm-comment { color: var(--comment); }
+  .cm-s-default .cm-number { color: var(--number); }
+  .cm-s-default .cm-def, .cm-s-default .cm-variable, .cm-s-default .cm-variable-2, .cm-s-default .cm-property,
+  .cm-s-default .cm-operator, .cm-s-default .cm-meta { color: var(--text); }
+  .CodeMirror .by-hand { background: var(--by-hand); }
+  .CodeMirror .built-in { background: var(--built-in); }
+  #out img { display: block; max-width: 100%; margin: 4px 0; }
+  #out iframe { display: block; width: 100%; height: 460px; margin: 4px 0; border: 0; background: white; }
+  #out pre { white-space: pre-wrap; margin: 6px 0; font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace; }
+  #out .error { color: var(--error); }
+  #out h2 { font-size: 15px; margin: 10px 0 6px; }
+</style>
+</head>
+<body>
+<textarea id="code" spellcheck="false" aria-label="Python code"></textarea>
+<div id="bar">
+  <button id="run">Run</button>
+  <button id="stop" hidden>Stop</button>
+  <button id="reset">Reset code</button>
+  <span id="status" role="status">Change the code and press Run. The first run loads Python and takes a while.</span>
+</div>
+<div id="out"></div>
+<script>
+const DATA = __DATA__;
+const $ = id => document.getElementById(id);
+
+// Runs in the background, so that the page stays usable while Python is working
+const WORKER = `
+import { loadPyodide } from "${DATA.pyodide}pyodide.mjs";
+const say = text => postMessage({ status: text });
+const ready = (async () => {
+  say("Loading Python …");
+  const py = await loadPyodide({ indexURL: "${DATA.pyodide}" });
+  say("Loading pandas …");
+  await py.loadPackage(["pandas", "micropip"]);
+  py.runPython(DATA_RUNNER);
+  return py;
+})();
+const loaded = new Set();
+const prepared = {};
+onmessage = async ({ data }) => {
+  try {
+    const py = await ready;
+    const run = py.globals.get("live_run");
+    for (const name of data.packages.filter(name => !loaded.has(name))) {
+      say(\`Loading \${name.split("==")[0]} …\`);
+      // With a version number: from the Python package index; without: from Pyodide's own collection
+      if (name.includes("==")) await py.pyimport("micropip").install(name);
+      else await py.loadPackage(name);
+      py.globals.get("live_import")(name.split("==")[0]);
+      loaded.add(name);
+    }
+    if (!prepared[data.group]) {
+      say("Preparing the data …");
+      py.globals.get("live_prepare")(data.group, JSON.stringify(data.files), data.setup);
+      prepared[data.group] = true;
+    }
+    say("Running …");
+    postMessage({ id: data.id, result: JSON.parse(run(data.group, data.code)) });
+  } catch (error) {
+    postMessage({ id: data.id, failed: String(error) });
+  }
+};
+`;
+
+// One Python for all code boxes of the page: only the first run has to load it
+const host = window.parent;
+function python() {
+  if (!host.livePython) {
+    const source = WORKER.replace("DATA_RUNNER", () => JSON.stringify(DATA.runner));
+    const url = host.URL.createObjectURL(new host.Blob([source], { type: "text/javascript" }));
+    host.livePython = new host.Worker(url, { type: "module" });
+  }
+  return host.livePython;
+}
+
+const area = $("code");
+area.value = DATA.code;
+area.rows = DATA.code.split("\n").length;
+let editor = null;
+if (window.CodeMirror) {
+  editor = CodeMirror.fromTextArea(area, { mode: "python", lineNumbers: true, lineWrapping: true, indentUnit: 4, viewportMargin: Infinity });
+  editor.setOption("extraKeys", { Tab: cm => cm.execCommand("indentMore"), "Shift-Tab": "indentLess",
+                                  Esc: () => $("run").focus(), "Shift-Enter": () => run() });
+}
+__MARKERS__
+// Lines marked with "# [by hand]" or "# [built in]", also while the reader is typing
+function highlight() {
+  for (const [marker, name] of [["# [by hand]", "by-hand"], ["# [built in]", "built-in"]]) {
+    const lines = new Set(markedLines(editor.getValue(), marker));
+    editor.eachLine(line => {
+      const change = lines.has(editor.getLineNumber(line) + 1) ? "addLineClass" : "removeLineClass";
+      editor[change](line, "background", name);
+    });
+  }
+}
+if (editor) { highlight(); editor.on("changes", highlight); }
+
+const code = () => editor ? editor.getValue() : area.value;
+
+function idle(text) {
+  $("run").disabled = false;
+  $("stop").hidden = true;
+  $("status").textContent = text;
+}
+
+let listener = null, failed = null;
+function detach(worker) {
+  worker.removeEventListener("message", listener);
+  worker.removeEventListener("error", failed);
+}
+
+function run() {
+  if ($("run").disabled) return;
+  const worker = python(), id = Math.random(), start = performance.now();
+  $("run").disabled = true;
+  $("stop").hidden = false;
+  $("status").textContent = "Starting …";
+  listener = ({ data }) => {
+    if (data.status) { $("status").textContent = data.status; return; }
+    if (data.id !== id) return;
+    detach(worker);
+    if (data.failed) { failed(data.failed); return; }
+    show(data.result);
+    const seconds = ((performance.now() - start) / 1000).toFixed(1);
+    idle(data.result.error ? "The code stopped with an error." : `Done in ${seconds} seconds.`);
+  };
+  failed = reason => {
+    detach(worker);
+    worker.terminate();
+    host.livePython = null;
+    console.error("Live code:", reason);
+    idle("Python could not be loaded. Check your internet connection and press Run again.");
+  };
+  worker.addEventListener("message", listener);
+  worker.addEventListener("error", failed);
+  worker.postMessage({ id, group: DATA.group, files: DATA.files, setup: DATA.setup, packages: DATA.packages, code: code() });
+}
+
+function show({ images, pages, text, error }) {
+  const out = $("out");
+  out.replaceChildren();
+  const heading = document.createElement("h2");
+  heading.textContent = "Your result";
+  out.append(heading);
+  for (const [content, kind] of [[text, ""], [error, "error"]]) {
+    if (!content) continue;
+    const pre = document.createElement("pre");
+    pre.className = kind;
+    pre.textContent = content;
+    out.append(pre);
+  }
+  for (const image of images) {
+    const img = new Image();
+    img.alt = "Chart drawn by the code above";
+    img.src = "data:image/png;base64," + image;
+    out.append(img);
+  }
+  for (const page of pages) {  // an interactive chart is a small web page of its own
+    const frame = document.createElement("iframe");
+    frame.title = "Interactive chart drawn by the code above";
+    frame.srcdoc = page + "<style>html, body { height: auto !important; }</style>";  // as high as the chart
+    frame.onload = () => {
+      const body = frame.contentDocument.body;
+      const fit = () => { frame.style.height = Math.max(body.getBoundingClientRect().height, 100) + 24 + "px"; };
+      new frame.contentWindow.ResizeObserver(fit).observe(body);
+      for (const wait of [300, 1000, 3000]) setTimeout(fit, wait);
+    };
+    out.append(frame);
+  }
+  if (!images.length && !pages.length && !text && !error) out.append("The code ran, but it did not draw or print anything.");
+}
+
+$("run").onclick = run;
+$("stop").onclick = () => {
+  const worker = host.livePython;
+  if (worker) { detach(worker); worker.terminate(); }
+  host.livePython = null;
+  idle("Stopped. The next run loads Python again.");
+};
+$("reset").onclick = () => {
+  if (editor) editor.setValue(DATA.code); else area.value = DATA.code;
+  $("out").replaceChildren();
+  if (!$("run").disabled) $("status").textContent = "The original code is back.";
+};
+
+// Follow the page: light or dark colours, and a frame as high as its content
+const theme = () => document.documentElement.classList.toggle("dark", host.document.documentElement.classList.contains("dark"));
+theme();
+new MutationObserver(theme).observe(host.document.documentElement, { attributes: true, attributeFilter: ["class"] });
+new ResizeObserver(() => {
+  if (!document.body.clientWidth) return;
+  window.frameElement.style.height = document.body.scrollHeight + 2 + "px";
+  if (editor) editor.refresh();
+}).observe(document.body);
+</script>
+</body>
+</html>

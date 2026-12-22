@@ -5,7 +5,10 @@
 version: 1
 project:
   title: Python libraries for Data Visualization
-  description: The same astronaut dashboard built with Matplotlib, Seaborn, Plotly, Altair and Bokeh.
+  description: A comparison of Matplotlib, Seaborn, Plotly, Altair and Bokeh.
+  # Highlights code lines marked with "# [by hand]" or "# [built in]"
+  plugins:
+    - site/code_markers.mjs
   # Cells tagged "skip-execution" are not run during the build: Part 2 of the Matplotlib
   # notebook opens a separate window, which cannot run on a build server.
   toc:
@@ -17,12 +20,16 @@ project:
         - file: site/compare.md
         - file: site/scatterplot.md
         - file: site/dashboard.md
-    - file: site/matplotlib.md
+    - title: 1 · Matplotlib
       children:
-        - file: notebooks/01_matplotlib.ipynb
-          title: The complete notebook
-    # Built but not shown in the menu: the charts on "First look" come from this notebook
+        - file: site/matplotlib.md
+        - file: site/matplotlib-part1.md
+        - file: site/matplotlib-part2.md
+        - file: site/matplotlib-summary.md
+    # Built but not shown in the menu: the pages take their text, code and charts from these notebooks
     - file: notebooks/00_scatterplot.ipynb
+      hidden: true
+    - file: notebooks/01_matplotlib.ipynb
       hidden: true
 site:
   template: book-theme

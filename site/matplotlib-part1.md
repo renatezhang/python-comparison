@@ -1,0 +1,201 @@
+---
+title: "2. Part 1: Static dashboard"
+kernelspec:
+  name: python3
+  display_name: Python 3
+downloads:
+  - file: ../notebooks/01_matplotlib.ipynb
+    title: Full notebook with the code
+---
+
+% The code on this page, and most of the text about it, comes from notebooks/01_matplotlib.ipynb.
+% Edit the notebook for these parts, not this page.
+
+:::{figure} #matplotlib-static-dashboard
+:label: fig-matplotlib-static
+:remove-input: true
+The four views drawn with Matplotlib. The figure is a picture.
+:::
+
+## Preparing the data
+
+The data is loaded and cleaned once, before any chart is drawn. All drawing functions below use the resulting table `df`.
+
+:::{dropdown} Coding tips
+```{embed} #matplotlib-data-intro
+```
+:::
+
+::::{div}
+:class: wide
+
+:::{dropdown} Show code
+**Import the packages and load the data**
+
+```{embed} #matplotlib-imports
+:remove-output: true
+```
+
+**Clean the data and set the shared style**
+
+```{embed} #matplotlib-data
+:remove-output: true
+```
+:::
+
+::::
+
+## Drawing functions
+
+```{embed} #matplotlib-drawing-intro
+```
+
+:::{note} How to read the code
+```{embed} #matplotlib-how-to-read-code
+```
+:::
+
+::::::{div}
+:class: wide
+
+:::::{tab-set}
+
+::::{tab-item} Scatter plot
+:::{dropdown} Coding tips
+```{embed} #matplotlib-scatter-intro
+```
+:::
+
+:::{dropdown} Run code
+:open:
+The last lines of the code call the function and draw the chart.
+
+```{code-cell} python
+:tags: [remove-input]
+from live_code import live_code
+live_code("01_matplotlib.ipynb", ["matplotlib-scatter", "matplotlib-scatter-result"],
+          setup=["matplotlib-imports", "matplotlib-data"], title="Scatter plot: code to change and run")
+```
+:::
+
+:::{dropdown} Expected result (already plotted)
+```{embed} #matplotlib-scatter-result
+:remove-input: true
+```
+:::
+::::
+
+::::{tab-item} Line chart
+:::{dropdown} Coding tips
+```{embed} #matplotlib-line-intro
+```
+:::
+
+:::{dropdown} Run code
+:open:
+The last lines of the code call the function and draw the chart.
+
+```{code-cell} python
+:tags: [remove-input]
+live_code("01_matplotlib.ipynb", ["matplotlib-line", "matplotlib-line-result"],
+          setup=["matplotlib-imports", "matplotlib-data"], title="Line chart: code to change and run")
+```
+:::
+
+:::{dropdown} Expected result (already plotted)
+```{embed} #matplotlib-line-result
+:remove-input: true
+```
+:::
+::::
+
+::::{tab-item} Bar chart
+:::{dropdown} Coding tips
+```{embed} #matplotlib-bar-intro
+```
+:::
+
+:::{dropdown} Run code
+:open:
+The last lines of the code call the function and draw the chart.
+
+```{code-cell} python
+:tags: [remove-input]
+live_code("01_matplotlib.ipynb", ["matplotlib-bar", "matplotlib-bar-result"],
+          setup=["matplotlib-imports", "matplotlib-data"], title="Bar chart: code to change and run")
+```
+:::
+
+:::{dropdown} Expected result (already plotted)
+```{embed} #matplotlib-bar-result
+:remove-input: true
+```
+:::
+::::
+
+::::{tab-item} Histogram
+:::{dropdown} Coding tips
+```{embed} #matplotlib-hist-intro
+```
+:::
+
+:::{dropdown} Run code
+:open:
+The last lines of the code call the function and draw the chart.
+
+```{code-cell} python
+:tags: [remove-input]
+live_code("01_matplotlib.ipynb", ["matplotlib-hist", "matplotlib-hist-result"],
+          setup=["matplotlib-imports", "matplotlib-data"], title="Histogram: code to change and run")
+```
+:::
+
+:::{dropdown} Expected result (already plotted)
+```{embed} #matplotlib-hist-result
+:remove-input: true
+```
+:::
+::::
+
+::::{tab-item} Title, legends, layout
+:::{dropdown} Coding tips
+```{embed} #matplotlib-layout-intro
+```
+:::
+
+:::{dropdown} Run code
+:open:
+The last lines of the code call the functions and draw the empty layout.
+
+```{code-cell} python
+:tags: [remove-input]
+live_code("01_matplotlib.ipynb", ["matplotlib-layout", "matplotlib-layout-result"],
+          setup=["matplotlib-imports", "matplotlib-data"], title="Title, legends, layout: code to change and run")
+```
+:::
+
+:::{dropdown} Expected result (already plotted)
+```{embed} #matplotlib-layout-result
+:remove-input: true
+```
+:::
+::::
+
+:::::
+
+::::::
+
+## Putting it together
+
+```{embed} #matplotlib-static-intro
+```
+
+```{embed} #matplotlib-static-dashboard
+:remove-output: true
+```
+
+:::{hint} Limits of the static dashboard
+:class: dropdown
+```{embed} #matplotlib-static-limits
+```
+:::

@@ -1,0 +1,255 @@
+/* Slide style for the course website (matches the lecture slides) */
+
+/* Section headings: upper case, bold, with a short bar underneath */
+article h2 {
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  padding-top: 2rem;
+  /* space above the title; padding, because the theme sets margin-top to 0 */
+}
+
+article h2::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 4px;
+  margin-top: 0.6rem;
+  background: currentColor;
+}
+
+/* Cell colours, as on the slides */
+td:has(.built-in) {
+  background: #d9ead3;
+}
+
+/* green: built in */
+td:has(.by-hand) {
+  background: #fff2cc;
+}
+
+/* yellow: by hand */
+td:has(.no) {
+  background: #f4cccc;
+}
+
+/* red: not possible */
+
+/* Text colours for the extremes */
+.worst {
+  color: #e00000;
+}
+
+.best {
+  color: #6aa84f;
+}
+
+/* Dark mode: darker cell colours and lighter text colours, so that the text stays readable */
+.dark td:has(.built-in) { background: #274e2c; } /* green: built in */
+.dark td:has(.by-hand)  { background: #5c4710; } /* yellow: by hand */
+.dark td:has(.no)       { background: #6b2525; } /* red: not possible */
+.dark .worst { color: #ff7b7b; }
+.dark .best  { color: #8fce72; }
+
+/* Comparison table on the dashboard page: the five library columns have the same width */
+.equal-columns table {
+  table-layout: fixed;
+  width: 100%;
+  min-width: 620px; /* narrower screens: the table scrolls sideways */
+}
+
+.equal-columns th:first-child {
+  width: 25%;
+}
+
+/* Large line counts above the dashboard screenshots */
+.big-number {
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+/* Philosophy and quote lines in the cards */
+.philosophy {
+  font-weight: 700;
+}
+
+.quote {
+  font-style: italic;
+}
+
+/* Philosophy cards: logos at the same height, centred */
+.philosophies img {
+  height: 64px;
+  /* logo height; lower this if the logos look too large */
+  width: 100%;
+  object-fit: contain;
+  /* wide logos shrink to fit the card instead of being cut off */
+  margin: 0 auto 0.75rem auto;
+}
+
+/* Tab bar of the library tabs stays visible below the top bar while scrolling through a long tab */
+.myst-tab-set-row {
+  position: sticky;
+  top: 60px;
+  /* height of the top bar */
+  z-index: 5;
+  background-color: var(--myst-color-bg);
+}
+
+/* Wide sections (":class: wide"): from the text column to the right edge of the page.
+   Used instead of the theme's col-page-right, which would fold up the "Contents" list */
+.article-grid > .wide {
+  grid-column: body / page;
+}
+
+/* Rule: text keeps the normal width; only content that does not fit is wide.
+   Inside a wide section, notes and fold-outs are therefore as wide as the text column.
+   A fold-out becomes wide only while it is open and shows code. */
+:root { --text-width: 693px; }
+@media (min-width: 1280px) { :root { --text-width: 721px; } }
+@media (min-width: 1536px) { :root { --text-width: 749px; } }
+
+.wide > aside,
+.wide > details:not([open]),
+.wide > details:not(:has(pre, iframe)) {
+  max-width: var(--text-width);
+}
+
+.wide .myst-tab-item-text details:not([open]),
+.wide .myst-tab-item-text details:not(:has(pre, iframe)) {
+  max-width: calc(var(--text-width) - 1.5rem); /* 1.5rem: the tab is indented */
+}
+
+.wide details :is(p, ul, ol) {
+  max-width: calc(var(--text-width) - 3rem);
+}
+
+/* The same distance to the neighbours as outside a wide section */
+.wide > details:first-child { margin-top: 0; }
+.wide > details:last-child { margin-bottom: 0; }
+
+/* "Contents" list of the page: below the menu on the left instead of at the top right */
+@media (min-width: 1280px) {
+  .myst-outline {
+    position: fixed;
+    top: auto !important;
+    bottom: 8.5rem;
+    left: max(1.75rem, calc(50vw - 668px));
+    width: 228px;
+    max-height: 30vh !important;
+    margin: 0;
+    padding: 1rem 0.75rem 0;
+    border-top: 1px solid #78716c;
+    border-radius: 0;
+    background: var(--myst-color-bg);
+  }
+
+  /* The menu ends above the list */
+  body:has(.myst-outline) .myst-primary-sidebar-nav {
+    margin-bottom: 12rem;
+  }
+
+  body:has(.myst-outline-item:nth-child(5)) .myst-primary-sidebar-nav {
+    margin-bottom: 30vh; /* pages with many sections */
+  }
+}
+
+/* Very wide windows: the menu starts a little further to the left */
+@media (min-width: 1536px) {
+  .myst-outline {
+    left: calc(50vw - 694px);
+  }
+}
+
+/* Medium-sized windows have no room for the list next to a wide section */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  body:has(.wide) .myst-outline {
+    display: none;
+  }
+}
+
+/* Code lines marked with "# [by hand]" (yellow) or "# [built in]" (green), and their explanation:
+   the same colours as in the comparison table. The lines are chosen in code_markers.mjs */
+:root { --by-hand: #fff2cc; --built-in: #d9ead3; }
+.dark { --by-hand: #4a3a10; --built-in: #1e3a22; }
+
+.myst-code [data-highlight="true"] { background: var(--by-hand); }
+
+.marker-by-hand, .marker-built-in {
+  padding: 0.15rem 0.35rem;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.marker-by-hand { background: var(--by-hand); }
+.marker-built-in { background: var(--built-in); }
+
+.myst-code:has([data-highlight="true"]) .react-syntax-highlighter-line-number {
+  display: none !important; /* needed for the highlighting, see code_markers.mjs */
+}
+
+/* Green lines: one entry per line number, up to line 150 of a code cell */
+.myst-code:is(.myst-code) :is(
+  .built-in-1 [data-line-number="1"], .built-in-2 [data-line-number="2"], .built-in-3 [data-line-number="3"],
+  .built-in-4 [data-line-number="4"], .built-in-5 [data-line-number="5"], .built-in-6 [data-line-number="6"],
+  .built-in-7 [data-line-number="7"], .built-in-8 [data-line-number="8"], .built-in-9 [data-line-number="9"],
+  .built-in-10 [data-line-number="10"], .built-in-11 [data-line-number="11"], .built-in-12 [data-line-number="12"],
+  .built-in-13 [data-line-number="13"], .built-in-14 [data-line-number="14"], .built-in-15 [data-line-number="15"],
+  .built-in-16 [data-line-number="16"], .built-in-17 [data-line-number="17"], .built-in-18 [data-line-number="18"],
+  .built-in-19 [data-line-number="19"], .built-in-20 [data-line-number="20"], .built-in-21 [data-line-number="21"],
+  .built-in-22 [data-line-number="22"], .built-in-23 [data-line-number="23"], .built-in-24 [data-line-number="24"],
+  .built-in-25 [data-line-number="25"], .built-in-26 [data-line-number="26"], .built-in-27 [data-line-number="27"],
+  .built-in-28 [data-line-number="28"], .built-in-29 [data-line-number="29"], .built-in-30 [data-line-number="30"],
+  .built-in-31 [data-line-number="31"], .built-in-32 [data-line-number="32"], .built-in-33 [data-line-number="33"],
+  .built-in-34 [data-line-number="34"], .built-in-35 [data-line-number="35"], .built-in-36 [data-line-number="36"],
+  .built-in-37 [data-line-number="37"], .built-in-38 [data-line-number="38"], .built-in-39 [data-line-number="39"],
+  .built-in-40 [data-line-number="40"], .built-in-41 [data-line-number="41"], .built-in-42 [data-line-number="42"],
+  .built-in-43 [data-line-number="43"], .built-in-44 [data-line-number="44"], .built-in-45 [data-line-number="45"],
+  .built-in-46 [data-line-number="46"], .built-in-47 [data-line-number="47"], .built-in-48 [data-line-number="48"],
+  .built-in-49 [data-line-number="49"], .built-in-50 [data-line-number="50"], .built-in-51 [data-line-number="51"],
+  .built-in-52 [data-line-number="52"], .built-in-53 [data-line-number="53"], .built-in-54 [data-line-number="54"],
+  .built-in-55 [data-line-number="55"], .built-in-56 [data-line-number="56"], .built-in-57 [data-line-number="57"],
+  .built-in-58 [data-line-number="58"], .built-in-59 [data-line-number="59"], .built-in-60 [data-line-number="60"],
+  .built-in-61 [data-line-number="61"], .built-in-62 [data-line-number="62"], .built-in-63 [data-line-number="63"],
+  .built-in-64 [data-line-number="64"], .built-in-65 [data-line-number="65"], .built-in-66 [data-line-number="66"],
+  .built-in-67 [data-line-number="67"], .built-in-68 [data-line-number="68"], .built-in-69 [data-line-number="69"],
+  .built-in-70 [data-line-number="70"], .built-in-71 [data-line-number="71"], .built-in-72 [data-line-number="72"],
+  .built-in-73 [data-line-number="73"], .built-in-74 [data-line-number="74"], .built-in-75 [data-line-number="75"],
+  .built-in-76 [data-line-number="76"], .built-in-77 [data-line-number="77"], .built-in-78 [data-line-number="78"],
+  .built-in-79 [data-line-number="79"], .built-in-80 [data-line-number="80"], .built-in-81 [data-line-number="81"],
+  .built-in-82 [data-line-number="82"], .built-in-83 [data-line-number="83"], .built-in-84 [data-line-number="84"],
+  .built-in-85 [data-line-number="85"], .built-in-86 [data-line-number="86"], .built-in-87 [data-line-number="87"],
+  .built-in-88 [data-line-number="88"], .built-in-89 [data-line-number="89"], .built-in-90 [data-line-number="90"],
+  .built-in-91 [data-line-number="91"], .built-in-92 [data-line-number="92"], .built-in-93 [data-line-number="93"],
+  .built-in-94 [data-line-number="94"], .built-in-95 [data-line-number="95"], .built-in-96 [data-line-number="96"],
+  .built-in-97 [data-line-number="97"], .built-in-98 [data-line-number="98"], .built-in-99 [data-line-number="99"],
+  .built-in-100 [data-line-number="100"], .built-in-101 [data-line-number="101"], .built-in-102 [data-line-number="102"],
+  .built-in-103 [data-line-number="103"], .built-in-104 [data-line-number="104"], .built-in-105 [data-line-number="105"],
+  .built-in-106 [data-line-number="106"], .built-in-107 [data-line-number="107"], .built-in-108 [data-line-number="108"],
+  .built-in-109 [data-line-number="109"], .built-in-110 [data-line-number="110"], .built-in-111 [data-line-number="111"],
+  .built-in-112 [data-line-number="112"], .built-in-113 [data-line-number="113"], .built-in-114 [data-line-number="114"],
+  .built-in-115 [data-line-number="115"], .built-in-116 [data-line-number="116"], .built-in-117 [data-line-number="117"],
+  .built-in-118 [data-line-number="118"], .built-in-119 [data-line-number="119"], .built-in-120 [data-line-number="120"],
+  .built-in-121 [data-line-number="121"], .built-in-122 [data-line-number="122"], .built-in-123 [data-line-number="123"],
+  .built-in-124 [data-line-number="124"], .built-in-125 [data-line-number="125"], .built-in-126 [data-line-number="126"],
+  .built-in-127 [data-line-number="127"], .built-in-128 [data-line-number="128"], .built-in-129 [data-line-number="129"],
+  .built-in-130 [data-line-number="130"], .built-in-131 [data-line-number="131"], .built-in-132 [data-line-number="132"],
+  .built-in-133 [data-line-number="133"], .built-in-134 [data-line-number="134"], .built-in-135 [data-line-number="135"],
+  .built-in-136 [data-line-number="136"], .built-in-137 [data-line-number="137"], .built-in-138 [data-line-number="138"],
+  .built-in-139 [data-line-number="139"], .built-in-140 [data-line-number="140"], .built-in-141 [data-line-number="141"],
+  .built-in-142 [data-line-number="142"], .built-in-143 [data-line-number="143"], .built-in-144 [data-line-number="144"],
+  .built-in-145 [data-line-number="145"], .built-in-146 [data-line-number="146"], .built-in-147 [data-line-number="147"],
+  .built-in-148 [data-line-number="148"], .built-in-149 [data-line-number="149"], .built-in-150 [data-line-number="150"]
+) { background: var(--built-in); }
+
+/* Plotly draws charts in hidden tabs and closed fold-outs 700px wide. The open fold-out uses the
+   whole width of the text column for them, so that the legend is not cut off */
+@media (min-width: 1024px) {
+  .myst-tab-item-text details[open]:has(.jp-RenderedPlotly) {
+    margin-right: -1.5rem;
+  }
+
+  .myst-tab-item-text details .jp-RenderedPlotly {
+    width: calc(100% + 2rem) !important;
+    margin-inline: -1rem;
+  }
+}
