@@ -4,7 +4,7 @@ kernelspec:
   name: python3
   display_name: Python 3
 downloads:
-  - file: ./downloads/general-comparison-slides.pdf
+  - file: ../downloads/general-comparison-slides.pdf
     title: Slides (PDF)
 ---
 
@@ -15,7 +15,7 @@ The same dashboard was built in all five libraries: four linked views of the ast
 :class: wide
 
 ::::{card}
-```{image} images/logo-matplotlib.png
+```{image} ../images/logo-matplotlib.png
 :alt: Matplotlib
 :height: 40px
 :align: center
@@ -25,7 +25,7 @@ The same dashboard was built in all five libraries: four linked views of the ast
 ::::
 
 ::::{card}
-```{image} images/logo-seaborn.png
+```{image} ../images/logo-seaborn.png
 :alt: Seaborn
 :height: 40px
 :align: center
@@ -35,7 +35,7 @@ The same dashboard was built in all five libraries: four linked views of the ast
 ::::
 
 ::::{card}
-```{image} images/logo-plotly.png
+```{image} ../images/logo-plotly.png
 :alt: Plotly
 :height: 40px
 :align: center
@@ -45,7 +45,7 @@ The same dashboard was built in all five libraries: four linked views of the ast
 ::::
 
 ::::{card}
-```{image} images/logo-altair.png
+```{image} ../images/logo-altair.png
 :alt: Vega-Altair
 :height: 40px
 :align: center
@@ -55,7 +55,7 @@ The same dashboard was built in all five libraries: four linked views of the ast
 ::::
 
 ::::{card}
-```{image} images/logo-bokeh.png
+```{image} ../images/logo-bokeh.png
 :alt: Bokeh
 :height: 40px
 :align: center
@@ -80,7 +80,7 @@ The dashboard in the tabs show only what each library can do on a web page **wit
 :::::{tab-set}
 
 ::::{tab-item} Matplotlib
-```{image} images/dashboard-matplotlib.svg
+```{image} ../images/dashboard-matplotlib.svg
 :alt: Dashboard built with Matplotlib, enlarged
 :width: 100%
 ```
@@ -95,7 +95,7 @@ The dashboard in the tabs show only what each library can do on a web page **wit
 ::::
 
 ::::{tab-item} Seaborn
-```{image} images/dashboard-seaborn.svg
+```{image} ../images/dashboard-seaborn.svg
 :alt: Dashboard built with Seaborn, enlarged
 :width: 100%
 ```
@@ -111,6 +111,7 @@ The dashboard in the tabs show only what each library can do on a web page **wit
 ::::{tab-item} Plotly
 ```{code-cell} python
 :tags: [remove-input]
+import sys; sys.path.append("../tools")
 from embed_dashboard import show_dashboard
 show_dashboard("03_plotly_dashboard.html", title="Interactive dashboard built with Plotly", width=1264, height=880)
 ```
@@ -178,5 +179,5 @@ show_dashboard("05_bokeh_dashboard.html", title="Interactive dashboard built wit
 :::
 
 
-Each library chapter builds this dashboard step by step, starting with [Matplotlib](./matplotlib.md).
+Each library chapter builds this dashboard step by step, starting with [Matplotlib](../1-matplotlib/1-overview.md).
 

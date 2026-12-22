@@ -4,9 +4,9 @@ kernelspec:
   name: python3
   display_name: Python 3
 downloads:
-  - file: ./downloads/general-comparison-slides.pdf
+  - file: ../downloads/general-comparison-slides.pdf
     title: Slides (PDF)
-  - file: ../notebooks/00_scatterplot.ipynb
+  - file: ../../notebooks/00_scatterplot.ipynb
     title: Notebook with the code
 ---
 
@@ -50,6 +50,7 @@ downloads:
 :open:
 ```{code-cell} python
 :tags: [remove-input]
+import sys; sys.path.append("../tools")
 from live_code import live_code
 live_code("00_scatterplot.ipynb", ["first-look-matplotlib-scatter"], setup=["first-look-data"],
           title="Matplotlib, scatter plot: code to change and run")

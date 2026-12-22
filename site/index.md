@@ -59,8 +59,8 @@ This website compares five Python only libraries for data visualization: **Matpl
 ## In a nutshell
 
 :::{hint} Conclusion
-* **A figure for a report or paper:** [Matplotlib](./matplotlib.md) (full control) or [Seaborn](./seaborn.md) (quick statistical charts)
-* **A single interactive chart on a website:** [Plotly](./plotly.md)
-* **Several linked charts, in Python only, published as a simple web page:** [Altair](./altair.md)
-* **A custom interactive application, with a running Python server:** [Bokeh](./bok.md)
+* **A figure for a report or paper:** [Matplotlib](./1-matplotlib/1-overview.md) (full control) or [Seaborn](./2-seaborn/1-overview.md) (quick statistical charts)
+* **A single interactive chart on a website:** [Plotly](./3-plotly/1-overview.md)
+* **Several linked charts, in Python only, published as a simple web page:** [Altair](./4-altair/1-overview.md)
+* **A custom interactive application, with a running Python server:** [Bokeh](./5-bokeh/1-overview.md)
 :::

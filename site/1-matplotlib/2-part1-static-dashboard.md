@@ -4,7 +4,7 @@ kernelspec:
   name: python3
   display_name: Python 3
 downloads:
-  - file: ../notebooks/01_matplotlib.ipynb
+  - file: ../../notebooks/01_matplotlib.ipynb
     title: Full notebook with the code
 ---
 
@@ -72,6 +72,7 @@ The last lines of the code call the function and draw the chart.
 
 ```{code-cell} python
 :tags: [remove-input]
+import sys; sys.path.append("../tools")
 from live_code import live_code
 live_code("01_matplotlib.ipynb", ["matplotlib-scatter", "matplotlib-scatter-result"],
           setup=["matplotlib-imports", "matplotlib-data"], title="Scatter plot: code to change and run")

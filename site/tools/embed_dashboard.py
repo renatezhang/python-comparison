@@ -5,7 +5,7 @@ from pathlib import Path
 
 from IPython.display import HTML
 
-APPS = Path(__file__).resolve().parent.parent / "apps"
+APPS = Path(__file__).resolve().parents[2] / "apps"
 
 
 def show_dashboard(filename, title, width, height):

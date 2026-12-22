@@ -11,8 +11,8 @@ from pathlib import Path
 
 from IPython.display import HTML
 
-SITE = Path(__file__).resolve().parent
-ROOT = SITE.parent
+TOOLS = Path(__file__).resolve().parent
+ROOT = TOOLS.parent.parent
 PYODIDE = "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/"
 
 # Packages that Pyodide does not contain; the reader's browser loads them from the Python package index
@@ -146,8 +146,8 @@ def live_code(notebook, labels, setup, title, packages=("matplotlib",)):
         "setup": "\n\n".join(cells[label] for label in setup),
         "code": "\n\n\n".join(cells[label] for label in labels),
     }
-    page = (SITE / "live_code.html").read_text(encoding="utf-8")
-    markers = (SITE / "code_markers.mjs").read_text(encoding="utf-8").partition("// --- Jupyter Book plugin")[0]
+    page = (TOOLS / "live_code.html").read_text(encoding="utf-8")
+    markers = (TOOLS / "code_markers.mjs").read_text(encoding="utf-8").partition("// --- Jupyter Book plugin")[0]
     page = page.replace("__MARKERS__", markers.replace("export ", ""))
     page = page.replace("__DATA__", json.dumps(data).replace("</", "<\\/"))
     return HTML(f'<div><iframe title="{escape(title)}" srcdoc="{escape(page)}" '

@@ -59,11 +59,18 @@ Notebooks import shared code with `sys.path.append("..")`.
 
 - `data/astronauts.csv`: Kaggle `mexwell/astronauts-in-space-missions`, version 1, a copy of the CORGIS Astronauts dataset. 1,270 rows, one row per astronaut per mission.
 - Original source: Stavnichuk & Corlett (2020), Mendeley Data, https://doi.org/10.17632/86tsnnbv2w.1
-- `common/download_data.py` documents the download; students never run it.
 
 ## Other files
 
-- `apps/01_matplotlib_dashboard.py`: browser version of the Matplotlib dashboard (WebAgg backend), used in the "Sharing outside the notebook" section.
+- `apps/*.html`: the dashboards that notebooks 03, 04 and 05 save in their "Sharing" section; the website shows them.
+- `site/`, `myst.yml`: the course website, see `HANDOVER.md`.
+- `docs/`: background notes (`COMPARISON.md`, `PROTOTYPE_NOTES.md`), not part of the website.
+
+## Part 1 and Part 2
+
+- **Part 1:** everything that works within a single chart and without a server (tooltips, zoom, pan).
+- **Part 2:** linked views, and every feature that needs a server or a running Python (for Matplotlib and Seaborn, all interaction).
+- The features of each part are the same in all notebooks, so that they stay comparable; the exceptions are the limits of a library.
 
 ## Conventions
 

@@ -1,5 +1,5 @@
 // Highlights code lines marked with "# [by hand]" (yellow) or "# [built in]" (green) on every page.
-// Listed under "plugins" in myst.yml; the colours are in style.css.
+// Listed under "plugins" in myst.yml; the colours are in site/style.css.
 // The live code boxes use the first part of this file too (see live_code.py).
 
 /** Numbers of the lines to highlight, counted from 1.

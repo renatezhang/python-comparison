@@ -2,7 +2,7 @@
 title: 1. General and Feature Overview
 short_title: 1. Overview
 downloads:
-  - file: ./downloads/general-comparison-slides.pdf
+  - file: ../downloads/general-comparison-slides.pdf
     title: Slides (PDF)
 ---
 
@@ -32,7 +32,7 @@ downloads:
 (making-vs-sharing)=
 ## Putting it online
 
-![Making a chart happens on your own computer; sharing it means that a server sends it to other computers](images/making-vs-sharing.png)
+![Making a chart happens on your own computer; sharing it means that a server sends it to other computers](../images/making-vs-sharing.png)
 
 * **Making a chart (your PC):** Python runs on your computer; everything works, including interaction computed by Python.
 * **Sharing a chart (server → other PC):** the chart must be stored on a server that sends it to other computers.
@@ -42,7 +42,7 @@ downloads:
 (exporting-plots)=
 ## Exporting plots
 
-![A vector image (SVG, PDF) stays sharp when enlarged; a raster image (PNG, JPG) shows its pixels](images/vector-vs-raster.png)
+![A vector image (SVG, PDF) stays sharp when enlarged; a raster image (PNG, JPG) shows its pixels](../images/vector-vs-raster.png)
 
 * **Raster (PNG, JPG):** a grid of pixels; the pixels show when enlarged. For screens and slides, and for charts with very many points. Prefer PNG; for print, save at high resolution (`dpi=300`).
 * **Vector (SVG, PDF):** a description of the shapes; sharp at any size and editable. For papers and posters; large files with many points.

@@ -1,7 +1,7 @@
 ---
 title: "3. Part 2: Linked views"
 downloads:
-  - file: ../notebooks/01_matplotlib.ipynb
+  - file: ../../notebooks/01_matplotlib.ipynb
     title: Full notebook with the code
 ---
 

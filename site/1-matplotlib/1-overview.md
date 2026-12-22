@@ -5,18 +5,18 @@ kernelspec:
   name: python3
   display_name: Python 3
 downloads:
-  - file: ../notebooks/01_matplotlib.ipynb
+  - file: ../../notebooks/01_matplotlib.ipynb
     title: Full notebook with the code
 ---
 
 % The text on this page comes from the slides, the philosophy and the first chart from the notebooks.
 
-Matplotlib is the foundation of plotting in Python and the standard choice for **exact pictures for papers**. The next pages build the astronaut dashboard with it, first as a [static figure](./matplotlib-part1.md), then with [linked views](./matplotlib-part2.md).
+Matplotlib is the foundation of plotting in Python and the standard choice for **exact pictures for papers**. The next pages build the astronaut dashboard with it, first as a [static figure](./2-part1-static-dashboard.md), then with [linked views](./3-part2-linked-views.md).
 
 :::{note} When to use Matplotlib
 * **Good choice:** a figure for a report or a paper, especially when you need full control over its look.
 * **Better alternatives:** [Seaborn](https://seaborn.pydata.org/) for quick statistical charts; Plotly, Altair or Bokeh for interactive charts on a website.
-* All five libraries are compared in the [overview](./compare.md).
+* All five libraries are compared in the [overview](../0-general-comparison/1-overview.md).
 :::
 
 ## Strengths and limits
@@ -47,6 +47,7 @@ A first chart takes five lines. Here, `data` is a table with one row per mission
 :open:
 ```{code-cell} python
 :tags: [remove-input]
+import sys; sys.path.append("../tools")
 from live_code import live_code
 live_code("00_scatterplot.ipynb", ["first-look-matplotlib-scatter"], setup=["first-look-data"],
           title="First chart with Matplotlib: code to change and run")
@@ -59,4 +60,4 @@ live_code("00_scatterplot.ipynb", ["first-look-matplotlib-scatter"], setup=["fir
 ```
 :::
 
-The same chart in the other libraries is on the page [Scatterplot and Histogram](./scatterplot.md).
+The same chart in the other libraries is on the page [Scatterplot and Histogram](../0-general-comparison/2-scatterplot.md).
