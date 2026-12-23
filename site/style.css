@@ -168,20 +168,22 @@ td:has(.no) {
   }
 }
 
-/* Code lines marked with "# [by hand]" (yellow) or "# [built in]" (green), and their explanation:
-   the same colours as in the comparison table. The lines are chosen in code_markers.mjs */
-:root { --by-hand: #fff2cc; --built-in: #d9ead3; }
-.dark { --by-hand: #4a3a10; --built-in: #1e3a22; }
+/* Code lines marked with "# [by hand]" (yellow), "# [built in]" (green) or "# [example]" (blue), and their
+   explanation: yellow and green as in the comparison table. The lines are chosen in code_markers.mjs */
+:root { --by-hand: #fff2cc; --built-in: #d9ead3; --example: #cfe2f3; }
+.dark { --by-hand: #4a3a10; --built-in: #1e3a22; --example: #1b3550; }
 
 .myst-code [data-highlight="true"] { background: var(--by-hand); }
+.myst-code .example-code [data-highlight="true"] { background: var(--example); }
 
-.marker-by-hand, .marker-built-in {
+.marker-by-hand, .marker-built-in, .marker-example {
   padding: 0.15rem 0.35rem;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
 .marker-by-hand { background: var(--by-hand); }
 .marker-built-in { background: var(--built-in); }
+.marker-example { background: var(--example); }
 
 .myst-code:has([data-highlight="true"]) .react-syntax-highlighter-line-number {
   display: none !important; /* needed for the highlighting, see code_markers.mjs */

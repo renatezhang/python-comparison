@@ -36,10 +36,12 @@ Interactions:
 4. Part 1: static dashboard, then observations and limits
 5. Part 2: linked views inside the notebook
 6. Things to try (questions for students)
-7. Sharing outside the notebook: how this library reaches a browser or a standalone web page
+7. Sharing outside the notebook: short version only (how to save the chart or web page, the main limit, a pointer to the website)
 8. Summary table for the comparison: each feature marked as native, workaround, or not possible
 
 Notebooks import shared code with `sys.path.append("..")`.
+
+**Where the closing sections live:** text about the code (summary table, conclusion) is written in the notebook and embedded on the website. Text about using the finished chart (sharing, where the data is, large data, rendering, download) is written in full on the website; the notebook has only the short version. The slides are a download that summarises the website. `01_matplotlib.ipynb` follows this; the other four notebooks still have the long version until their chapters are written.
 
 ## Shared code: always use it, never duplicate it
 

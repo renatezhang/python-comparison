@@ -6,6 +6,8 @@ kernelspec:
 downloads:
   - file: ../downloads/general-comparison-slides.pdf
     title: Slides (PDF)
+  - file: ../../notebooks/00_scatterplot.ipynb
+    title: Notebook (scatterplot and histogram)
 ---
 
 The same dashboard was built in all five libraries: four linked views of the astronaut data, with a selection rectangle, tooltips and a Reset button. The differences between the five versions therefore come from the library alone, not from the data or the design.

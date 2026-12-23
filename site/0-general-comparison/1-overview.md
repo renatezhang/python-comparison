@@ -4,7 +4,11 @@ short_title: 1. Overview
 downloads:
   - file: ../downloads/general-comparison-slides.pdf
     title: Slides (PDF)
+  - file: ../../notebooks/00_scatterplot.ipynb
+    title: Notebook (scatterplot and histogram)
 ---
+
+This page compares the five libraries in two tables: what each one is suited for, and how it handles data, sharing and export. The sections below the tables explain two of these points, sharing and exporting, in more detail.
 
 :::::{tab-set}
 
@@ -23,14 +27,14 @@ downloads:
 |---|---|---|---|---|---|
 | **Where the data is** | Standard image (PNG): only pixels; print-quality image (SVG): point positions | Same as Matplotlib | Inside the HTML file; anyone can read it out | Inside the HTML file; anyone can read it out | Inside the HTML file; anyone can read it out |
 | **Large data (1 million points)** | Fast; the image stays small | Slow to create (about 7 s) | Fast with the right setting; file 37 MB | Slow (12 s to appear); file 72 MB | Fast with the right setting; file 28 MB |
-| **[Putting it online](#making-vs-sharing)** | As an image; interactive sharing would need your own Python server | Same as Matplotlib | Upload the HTML file or a notebook website; linked views need a Python server | Upload the HTML file or a notebook website | Upload the HTML file or a notebook website; cross-filtering needs a Python server |
+| **[Sharing outside the notebook](#making-vs-sharing)** | As an image; interactive sharing would need your own Python server | Same as Matplotlib | Upload the HTML file or a notebook website; linked views need a Python server | Upload the HTML file or a notebook website | Upload the HTML file or a notebook website; cross-filtering needs a Python server |
 | **[Exporting plots](#exporting-plots)** | PNG, SVG or PDF with one line of code | Same as Matplotlib | PNG or SVG with the camera icon | PNG or SVG from the "…" menu | PNG with the save icon; SVG needs extra software |
 ::::
 
 :::::
 
 (making-vs-sharing)=
-## Putting it online
+## Sharing outside the notebook
 
 ![Making a chart happens on your own computer; sharing it means that a server sends it to other computers](../images/making-vs-sharing.png)
 

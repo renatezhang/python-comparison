@@ -4,6 +4,8 @@ kernelspec:
   name: python3
   display_name: Python 3
 downloads:
+  - file: ../downloads/matplotlib-slides.pdf
+    title: Slides (PDF)
   - file: ../../notebooks/01_matplotlib.ipynb
     title: Full notebook with the code
 ---
@@ -11,10 +13,17 @@ downloads:
 % The code on this page, and most of the text about it, comes from notebooks/01_matplotlib.ipynb.
 % Edit the notebook for these parts, not this page.
 
+This page builds the astronaut dashboard as a static figure: the data is prepared, each of the four views gets its own drawing function, and the views are then combined into one figure. The drawing code can be changed and run on the page.
+
 :::{figure} #matplotlib-static-dashboard
 :label: fig-matplotlib-static
 :remove-input: true
 The four views drawn with Matplotlib. The figure is a picture.
+:::
+
+:::{note} How to read the code
+```{embed} #matplotlib-how-to-read-code
+```
 :::
 
 ## Preparing the data
@@ -49,11 +58,6 @@ The data is loaded and cleaned once, before any chart is drawn. All drawing func
 
 ```{embed} #matplotlib-drawing-intro
 ```
-
-:::{note} How to read the code
-```{embed} #matplotlib-how-to-read-code
-```
-:::
 
 ::::::{div}
 :class: wide
@@ -191,9 +195,22 @@ live_code("01_matplotlib.ipynb", ["matplotlib-layout", "matplotlib-layout-result
 ```{embed} #matplotlib-static-intro
 ```
 
-```{embed} #matplotlib-static-dashboard
-:remove-output: true
+:::{dropdown} Run code
+:open:
+```{code-cell} python
+:tags: [remove-input]
+live_code("01_matplotlib.ipynb", ["matplotlib-static-dashboard"],
+          setup=["matplotlib-imports", "matplotlib-data", "matplotlib-scatter", "matplotlib-line",
+                 "matplotlib-bar", "matplotlib-hist", "matplotlib-layout"],
+          title="The whole dashboard: code to change and run")
 ```
+:::
+
+:::{dropdown} Expected result (already plotted)
+```{embed} #matplotlib-static-dashboard
+:remove-input: true
+```
+:::
 
 :::{hint} Limits of the static dashboard
 :class: dropdown

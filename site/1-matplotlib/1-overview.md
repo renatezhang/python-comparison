@@ -5,6 +5,8 @@ kernelspec:
   name: python3
   display_name: Python 3
 downloads:
+  - file: ../downloads/matplotlib-slides.pdf
+    title: Slides (PDF)
   - file: ../../notebooks/01_matplotlib.ipynb
     title: Full notebook with the code
 ---

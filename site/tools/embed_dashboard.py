@@ -1,11 +1,13 @@
-"""Shows a saved dashboard (apps/*.html) as a live chart on a page of the website."""
+"""Shows a saved dashboard (apps/*.html) or a screen recording (site/demo-videos/*.mp4) on a page of the website."""
 
+import base64
 from html import escape
 from pathlib import Path
 
 from IPython.display import HTML
 
 APPS = Path(__file__).resolve().parents[2] / "apps"
+VIDEOS = Path(__file__).resolve().parents[1] / "demo-videos"
 
 
 def show_dashboard(filename, title, width, height):
@@ -33,4 +35,16 @@ def show_dashboard(filename, title, width, height):
         f'<iframe scrolling="no" title="{escape(title)}" data-page="{escape(page)}" onload="{escape(script)}" '
         f'style="width: {width}px; height: {height}px; max-width: none; border: 0; transform-origin: 0 0;">'
         "</iframe></div>"
+    )
+
+
+def show_video(filename, title):
+    """The video site/demo-videos/<filename> with buttons for play and pause.
+
+    A {figure} would play it in an endless loop without these buttons.
+    """
+    video = base64.b64encode((VIDEOS / filename).read_bytes()).decode()
+    return HTML(
+        f'<video controls muted playsinline preload="metadata" aria-label="{escape(title)}" '
+        f'src="data:video/mp4;base64,{video}" style="display: block; width: 100%; height: auto;"></video>'
     )

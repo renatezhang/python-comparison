@@ -7,7 +7,7 @@ downloads:
   - file: ../downloads/general-comparison-slides.pdf
     title: Slides (PDF)
   - file: ../../notebooks/00_scatterplot.ipynb
-    title: Notebook with the code
+    title: Notebook (scatterplot and histogram)
 ---
 
 % All text, code and charts on this page come from notebooks/00_scatterplot.ipynb.

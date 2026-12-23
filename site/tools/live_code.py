@@ -5,11 +5,13 @@ Python runs in the reader's browser (Pyodide), not on a server. The code comes f
 
 import base64
 import gzip
+import io
 import json
+import os
 from html import escape
 from pathlib import Path
 
-from IPython.display import HTML
+from IPython.display import HTML, Image, display
 
 TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parent.parent
@@ -39,6 +41,9 @@ def live_import(library):
     if library == "matplotlib":
         import matplotlib.pyplot as plt
         plt.show = lambda *args, **kwargs: None  # the pictures are collected after the run
+        # Messages about future versions of Matplotlib do not concern the reader's code
+        from matplotlib import MatplotlibDeprecationWarning
+        warnings.filterwarnings("ignore", category=MatplotlibDeprecationWarning)
     elif library == "plotly":
         import plotly.basedatatypes
         plotly.basedatatypes.BaseFigure.show = show
@@ -83,23 +88,34 @@ def live_prepare(group, files, setup):
             file.write(gzip.decompress(base64.b64decode(content)))
     os.makedirs("/course/notebooks", exist_ok=True)
     os.chdir("/course/notebooks")
+    live_setup(group, setup)
+
+
+def live_setup(group, setup):
+    """Runs the cells that come before the code box and keeps their variables."""
     namespace = {"__name__": "__main__"}
     with contextlib.redirect_stdout(io.StringIO()):
         execute(without_magics(setup), "setup", namespace)
     NAMESPACES[group] = namespace
 
 
-def live_run(group, code):
-    """Runs the code; returns the charts, the printed text and the error message."""
+def live_run(group, code, before=""):
+    """Runs the code; returns the charts, the printed text and the error message.
+
+    before: cells that run unseen before every run, for code that changes their figure or variables.
+    """
     plt = sys.modules.get("matplotlib.pyplot")
     if plt:
         plt.close("all")
     PAGES.clear()
     code, text, error, images = without_magics(code), io.StringIO(), "", []
     linecache.cache["your code"] = (len(code), None, code.splitlines(True), "your code")
+    namespace = dict(NAMESPACES[group])
+    with contextlib.redirect_stdout(io.StringIO()):
+        execute(without_magics(before), "before", namespace)
     with contextlib.redirect_stdout(text), contextlib.redirect_stderr(text):
         try:
-            value = execute(code, "your code", dict(NAMESPACES[group]))
+            value = execute(code, "your code", namespace)
             with warnings.catch_warnings():  # warnings about saving do not come from the reader's code
                 warnings.simplefilter("ignore")
                 for number in plt.get_fignums() if plt else []:
@@ -125,16 +141,24 @@ def versions():
     return dict(line.strip().split("==") for line in text.splitlines() if "==" in line)
 
 
-def live_code(notebook, labels, setup, title, packages=("matplotlib",)):
-    """A code box with the notebook cells `labels`; the cells `setup` run unseen before it.
-
-    packages: the libraries that the code needs besides pandas.
-    """
+def notebook_cells(notebook):
+    """The code of all labelled cells of a notebook."""
     cells = {}
     for cell in json.loads((ROOT / "notebooks" / notebook).read_text(encoding="utf-8"))["cells"]:
         label, _, code = "".join(cell["source"]).partition("\n")
         if cell["cell_type"] == "code" and label.startswith("#| label:"):
             cells[label.removeprefix("#| label:").strip()] = code.strip("\n")
+    return cells
+
+
+def live_code(notebook, labels, setup, title, packages=("matplotlib",), before=()):
+    """A code box with the notebook cells `labels`; the cells `setup` run unseen before it.
+
+    packages: the libraries that the code needs besides pandas.
+    before: cells that also run unseen, but again before every run. Needed when the code in the box
+    changes a figure or a variable of these cells; otherwise a second run would start from the first one.
+    """
+    cells = notebook_cells(notebook)
     files = [*sorted((ROOT / "common").glob("*.py")), ROOT / "data" / "astronauts.csv"]
     data = {
         "pyodide": PYODIDE,
@@ -144,6 +168,7 @@ def live_code(notebook, labels, setup, title, packages=("matplotlib",)):
         "files": {str(file.relative_to(ROOT)): base64.b64encode(gzip.compress(file.read_bytes())).decode()
                   for file in files},
         "setup": "\n\n".join(cells[label] for label in setup),
+        "before": "\n\n".join(cells[label] for label in before),
         "code": "\n\n\n".join(cells[label] for label in labels),
     }
     page = (TOOLS / "live_code.html").read_text(encoding="utf-8")
@@ -152,3 +177,43 @@ def live_code(notebook, labels, setup, title, packages=("matplotlib",)):
     page = page.replace("__DATA__", json.dumps(data).replace("</", "<\\/"))
     return HTML(f'<div><iframe title="{escape(title)}" srcdoc="{escape(page)}" '
                 'style="width: 100%; height: 600px; border: 0;"></iframe></div>')
+
+
+BUILD = {}  # the functions of RUNNER, for running cells while the website is built
+
+
+def expected_result(notebook, labels, setup, before=(), crop=None):
+    """The result of a code box with the same arguments, drawn while the website is built.
+
+    For cells that the build skips ("skip-execution"), such as those that open a window.
+    crop: shows only this part of the picture, without the printed text: (left, top, right, bottom),
+    each from 0 to 1.
+    """
+    cells = notebook_cells(notebook)
+    group = " ".join([notebook, *setup])
+    folder = Path.cwd()
+    os.chdir(ROOT / "notebooks")
+    try:
+        if not BUILD:
+            exec(RUNNER, BUILD)
+            BUILD["live_import"]("matplotlib")
+        if group not in BUILD["NAMESPACES"]:
+            BUILD["live_setup"](group, "\n\n".join(cells[label] for label in setup))
+        result = json.loads(BUILD["live_run"](
+            group, "\n\n\n".join(cells[label] for label in labels), "\n\n".join(cells[label] for label in before)))
+    finally:
+        os.chdir(folder)
+    if result["error"]:
+        raise RuntimeError(result["error"])  # stops the build instead of publishing a page without a chart
+    if result["text"] and not crop:
+        print(result["text"].rstrip())
+    for image in result["images"]:
+        picture = base64.b64decode(image)
+        if crop:
+            from PIL import Image as Picture  # installed together with Matplotlib
+            whole, part = Picture.open(io.BytesIO(picture)), io.BytesIO()
+            width, height = whole.size
+            left, top, right, bottom = crop
+            whole.crop((int(left * width), int(top * height), int(right * width), int(bottom * height))).save(part, "PNG")
+            picture = part.getvalue()
+        display(Image(picture))
