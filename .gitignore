@@ -224,3 +224,9 @@ __marimo__/
 kaggle.json
 # Jupyter Book website build
 _build/
+
+# Private working notes
+CLAUDE.md
+HANDOVER.md
+docs/
+Claude outputs/
