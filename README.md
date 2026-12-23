@@ -75,6 +75,8 @@ The dataset has 1,270 rows, one per astronaut and mission. The file is the [Kagg
 
 > Stavnichuk, M., & Corlett, T. (2020). *Astronaut database*. Mendeley Data, V1. https://doi.org/10.17632/86tsnnbv2w.1
 
-## Licence
+## Terms of use
 
-The code is available under the [MIT License](LICENSE). The dataset comes from the source named above.
+Copyright © 2026 Renate Nana Zhang. All rights reserved.
+
+These materials are intended for teaching and learning at Aarhus University. Any other use requires prior written permission; see [LICENSE](LICENSE). The dataset and the logos of the libraries belong to their owners and are not covered by these terms.
