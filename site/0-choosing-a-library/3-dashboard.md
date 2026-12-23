@@ -12,14 +12,13 @@ downloads:
 
 The same dashboard was built in all five libraries: four linked views of the astronaut data, with a selection rectangle, tooltips and a Reset button. The differences between the five versions therefore come from the library alone, not from the data or the design.
 
-
 :::::{grid} 1 2 5 5
-:class: wide
+:class: line-counts
 
 ::::{card}
 ```{image} ../images/logo-matplotlib.png
 :alt: Matplotlib
-:height: 40px
+:height: 32px
 :align: center
 ```
 
@@ -29,7 +28,7 @@ The same dashboard was built in all five libraries: four linked views of the ast
 ::::{card}
 ```{image} ../images/logo-seaborn.png
 :alt: Seaborn
-:height: 40px
+:height: 32px
 :align: center
 ```
 
@@ -39,7 +38,7 @@ The same dashboard was built in all five libraries: four linked views of the ast
 ::::{card}
 ```{image} ../images/logo-plotly.png
 :alt: Plotly
-:height: 40px
+:height: 32px
 :align: center
 ```
 
@@ -49,7 +48,7 @@ The same dashboard was built in all five libraries: four linked views of the ast
 ::::{card}
 ```{image} ../images/logo-altair.png
 :alt: Vega-Altair
-:height: 40px
+:height: 32px
 :align: center
 ```
 
@@ -59,7 +58,7 @@ The same dashboard was built in all five libraries: four linked views of the ast
 ::::{card}
 ```{image} ../images/logo-bokeh.png
 :alt: Bokeh
-:height: 40px
+:height: 32px
 :align: center
 ```
 
@@ -77,6 +76,14 @@ The dashboard in the tabs show only what each library can do on a web page **wit
 * **Matplotlib and Seaborn:** static pictures (Part 1). 
 * **Plotly and Bokeh:** interactive charts, but a selection in one chart does not update the others (Part 1).
 * **Altair:** the complete dashboard with linked views, because it needs no server (Part 2).
+:::
+
+:::{dropdown} Try the dashboard 
+Only for Plotly, Altair and Bokeh:
+* **Drag** in the scatter plot to draw a rectangle. Drag it between the points to move it; a **click** outside it removes it.
+* **Click** a nationality, a sex, a line, an occupation or an age group to select it; a second click deselects it. Several choices can be combined.
+* **Point** at a mission to see its details.
+* **Reset** removes all selections.
 :::
 
 :::::{tab-set}
@@ -182,5 +189,4 @@ show_dashboard("05_bokeh_dashboard.html", title="Interactive dashboard built wit
 :::
 
 
-The [code comparison](./4-code-comparison.md) shows the code of two libraries side by side, for each view and each step. Each library chapter builds this dashboard step by step, starting with [Matplotlib](../1-matplotlib/1-overview.md).
-
+Each library chapter builds this dashboard step by step, starting with [Matplotlib](../1-matplotlib/1-overview.md). Once you know the steps, the [code comparison](../6-comparison/6-code-comparison.md) shows the code of two libraries side by side, for each view and each step.

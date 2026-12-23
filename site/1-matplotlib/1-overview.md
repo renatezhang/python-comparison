@@ -13,27 +13,36 @@ downloads:
 
 % The text on this page comes from the slides, the philosophy and the first chart from the notebooks.
 
-Matplotlib is the foundation of plotting in Python and the standard choice for **exact pictures for papers**. The next pages build the astronaut dashboard with it, first as a [static figure](./2-part1-static-dashboard.md), then with [linked views](./3-part2-linked-views.md).
+Matplotlib is the foundation of plotting in Python and the standard choice for **exact pictures for papers**. 
 
-:::{note} When to use Matplotlib
-* **Good choice:** a figure for a report or a paper, especially when you need full control over its look.
-* **Better alternatives:** [Seaborn](https://seaborn.pydata.org/) for quick statistical charts; Plotly, Altair or Bokeh for interactive charts on a website.
-* All five libraries are compared in the [overview](../0-general-comparison/1-overview.md).
-:::
-
-## Strengths and limits
-
-* **Strengths**
-    * Widely used for figures in scientific papers.
-    * Full control over every line, label and colour.
-    * Saves images in print quality (PNG, SVG, PDF).
-* **Limits**
-    * Interaction is possible, but every part of it must be programmed by hand (about 250 lines for the linked dashboard).
+The next pages build the astronaut dashboard with it, first as a [static figure](./2-part1-static-dashboard.md), then with [linked views](./3-part2-linked-views.md).
 
 :::{dropdown} Matplotlib's philosophy
 ```{embed} #matplotlib-philosophy
 ```
 :::
+
+:::{note} When to use Matplotlib
+* **Good choice:** a figure for a report or a paper, especially when you need full control over its look.
+* **Better alternatives:** [Seaborn](https://seaborn.pydata.org/) for quick statistical charts; Plotly, Altair or Bokeh for interactive charts on a website.
+* All five libraries are compared in the [overview](../0-choosing-a-library/1-overview.md).
+:::
+
+## Strengths and limits
+
+:::{tip} 👍 **Strengths**
+:icon: false
+  * Widely used for figures in scientific papers.
+  * Full control over every line, label and colour.
+  * Saves images in print quality (PNG, SVG, PDF).
+:::
+
+:::{danger} 👎 **Limits**
+:icon: false
+  * Interaction is possible, but every part of it must be programmed by hand (about 250 lines for the linked dashboard).
+:::
+
+
 
 ## Getting started
 
@@ -62,4 +71,4 @@ live_code("00_scatterplot.ipynb", ["first-look-matplotlib-scatter"], setup=["fir
 ```
 :::
 
-The same chart in the other libraries is on the page [Scatterplot and Histogram](../0-general-comparison/2-scatterplot.md).
+The same chart in the other libraries is on the page [Scatterplot and Histogram](../0-choosing-a-library/2-scatterplot.md).

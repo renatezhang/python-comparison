@@ -12,15 +12,14 @@ project:
   # Cells tagged "skip-execution" are not run during the build: Part 2 of the Matplotlib
   # and Seaborn notebooks opens a separate window, which cannot run on a build server.
   toc:
-    # The first entry (the home page) cannot have pages under it, so the four
-    # comparison pages form their own group in the menu.
+    # The first entry (the home page) cannot have pages under it, so the three
+    # pages that compare the libraries form their own group in the menu.
     - file: site/index.md
-    - title: 0 · General comparison
+    - title: 0 · Choosing a library
       children:
-        - file: site/0-general-comparison/1-overview.md
-        - file: site/0-general-comparison/2-scatterplot.md
-        - file: site/0-general-comparison/3-dashboard.md
-        - file: site/0-general-comparison/4-code-comparison.md
+        - file: site/0-choosing-a-library/1-overview.md
+        - file: site/0-choosing-a-library/2-scatterplot.md
+        - file: site/0-choosing-a-library/3-dashboard.md
     - title: 1 · Matplotlib
       children:
         - file: site/1-matplotlib/1-overview.md
@@ -56,6 +55,10 @@ project:
         - file: site/5-bokeh/3-part2-linked-views.md
         - file: site/5-bokeh/4-sharing-data-and-download.md
         - file: site/5-bokeh/5-summary.md
+    - title: 6 · Comparison 
+      children:
+        - file: site/6-comparison/1-library-comparison.md
+        - file: site/6-comparison/2-code-comparison.md
     # Built but not shown in the menu: the pages take their text, code and charts from these notebooks
     - file: notebooks/00_scatterplot.ipynb
       hidden: true

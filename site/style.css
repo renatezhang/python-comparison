@@ -64,9 +64,15 @@ td:has(.no) {
 
 /* Large line counts above the dashboard screenshots */
 .big-number {
-  font-size: 1.6rem;
+  font-size: 1.15rem;
   font-weight: 800;
 }
+
+/* Their cards: low, and together as wide as the text */
+.line-counts { gap: 0.75rem; }
+.line-counts .myst-card { margin: 0; text-align: center; }
+.line-counts .myst-card-body { padding: 0.5rem; }
+.line-counts .myst-card-body :is(img, p) { margin-block: 0; }
 
 /* Philosophy and quote lines in the cards */
 .philosophy {

@@ -154,11 +154,17 @@ def versions():
 
 
 def notebook_cells(notebook):
-    """The code of all labelled cells of a notebook."""
+    """The code of all labelled cells of a notebook, and of the examples for it (site/examples/<name>.py)."""
+    sources = ["".join(cell["source"])
+               for cell in json.loads((ROOT / "notebooks" / notebook).read_text(encoding="utf-8"))["cells"]
+               if cell["cell_type"] == "code"]
+    examples = ROOT / "site" / "examples" / Path(notebook).with_suffix(".py").name
+    if examples.exists():
+        sources += examples.read_text(encoding="utf-8").split("\n# %%\n")[1:]
     cells = {}
-    for cell in json.loads((ROOT / "notebooks" / notebook).read_text(encoding="utf-8"))["cells"]:
-        label, _, code = "".join(cell["source"]).partition("\n")
-        if cell["cell_type"] == "code" and label.startswith("#| label:"):
+    for source in sources:
+        label, _, code = source.partition("\n")
+        if label.startswith("#| label:"):
             cells[label.removeprefix("#| label:").strip()] = code.strip("\n")
     return cells
 
@@ -194,13 +200,14 @@ def live_code(notebook, labels, setup, title, packages=("matplotlib",), before=(
 BUILD = {}  # the functions of RUNNER, for running cells while the website is built
 
 
-def expected_result(notebook, labels, setup, before=(), crop=None, packages=("matplotlib",)):
+def expected_result(notebook, labels, setup, before=(), crop=None, packages=("matplotlib",), width=760):
     """The result of a code box with the same arguments, drawn while the website is built.
 
     For cells that the build skips ("skip-execution"), such as those that open a window.
     An interactive chart (Plotly, Altair, Bokeh) stays interactive; it is scaled down to the width of the page.
     crop: shows only this part of the picture, without the printed text: (left, top, right, bottom),
     each from 0 to 1.
+    width: of an interactive chart that has no width of its own.
     """
     cells = notebook_cells(notebook)
     group = " ".join([notebook, *setup])
@@ -232,5 +239,5 @@ def expected_result(notebook, labels, setup, before=(), crop=None, packages=("ma
             picture = part.getvalue()
         display(Image(picture))
     for chart in result["pages"]:
-        size = (None, None) if chart.get("measure") else (chart.get("width") or 760, chart.get("height") or 480)
+        size = (None, None) if chart.get("measure") else (chart.get("width") or width, chart.get("height") or 480)
         display(show_page(chart["page"], "Interactive chart", *size))

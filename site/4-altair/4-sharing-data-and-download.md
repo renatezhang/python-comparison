@@ -21,7 +21,7 @@ A finished chart usually leaves the notebook. This page explains how to share an
 * **On a notebook website** (such as this one): the chart stays interactive, including the linked views.
     * In another web page, the HTML file can be shown in a frame (`iframe`).
 * **As an image:** the menu "…" at the top right of the chart saves a PNG or an SVG. Saving images from Python (`chart.save("dashboard.svg")`) needs the same additional package, `vl-convert-python`.
-* **What still needs a server:** calculations that only Python can do, for example a statistical model that is fitted again for every selection. For this, use [Bokeh](../0-general-comparison/3-dashboard.md) with a server that runs Python.
+* **What still needs a server:** calculations that only Python can do, for example a statistical model that is fitted again for every selection. For this, use [Bokeh](../0-choosing-a-library/3-dashboard.md) with a server that runs Python.
 
 Why some charts need a server and others do not is explained in the [overview](#making-vs-sharing).
 

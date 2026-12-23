@@ -17,13 +17,8 @@ This page connects the four views: a selection in one of them updates the others
 
 :::{tip} The complete linked dashboard works on this page
 **Altair is the only one of the five libraries whose complete dashboard works as a web page without Python.** The browser recalculates all charts after every selection, because the links between them are part of the chart description. This is the main strength of Altair.
-:::
 
-:::{note} Try the dashboard
-* **Drag** in the scatter plot to draw a rectangle. Drag it between the points to move it; a **click** outside it removes it.
-* **Click** a nationality, a sex, a line, an occupation or an age group to select it; a second click deselects it. Several choices can be combined.
-* **Point** at a mission to see its details.
-* **Reset** removes all selections.
+However, only the interactions that Altair offers are possible. What is not among them needs a workaround or JavaScript.
 :::
 
 :::{dropdown} How to open the dashboard in the notebook
@@ -47,9 +42,6 @@ show_dashboard("04_altair_dashboard.html", title="Interactive dashboard built wi
 *The dashboard built with Altair. It runs in your browser, without Python.*
 ::::
 
-:::{caution} Only the interactions that Altair offers are possible
-**Altair describes interaction with a fixed set of building blocks.** What is not among them needs a workaround or JavaScript. In this dashboard, the legends and the Reset button are drawn by hand, and the rectangle cannot be moved by a point inside it. Large tables are the second weakness: the browser recalculates everything itself, which becomes slow (see [Sharing, data and download](./4-sharing-data-and-download.md)).
-:::
 
 ## What you can do in the linked dashboard
 
@@ -146,8 +138,7 @@ On this page, the last lines of each code box (blue) make a selection in code, s
 ```{embed} #altair-how-to-read-code
 ```
 
-```{embed} #altair-how-to-read-example
-```
+* `# [example]` marks the lines that make a selection.
 :::
 
 ::::::{div}
@@ -325,8 +316,7 @@ expected_result("04_altair.ipynb", ["altair-step6", "altair-step6-example"],
 
 ## Putting it together
 
-```{embed} #altair-linked-example-intro
-```
+Can the dashboard answer the question from Part 1: *which occupations and ages belong to the long station missions?* **Yes, without further code.** The rectangle selects the missions of 100 days or more. The bar chart shows their occupations and the histogram their ages. A line that starts with `#` is switched off; remove the `#` to add this selection.
 
 ::::{div}
 :class: wide

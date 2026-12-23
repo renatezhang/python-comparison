@@ -7,11 +7,18 @@ downloads:
     title: Notebook with all files (ZIP)
 ---
 
-% Everything on this page comes from notebooks/03_plotly.ipynb.
+% Everything on this page comes from notebooks/03_plotly.ipynb, except the link at the end.
 
 This page lists every feature of the astronaut dashboard and shows whether Plotly provides it, whether it needed additional code, or whether it is not possible.
 
+
+:::{hint} Conclusion
+```{embed} #plotly-conclusion
+```
+:::
+
 :::{note} Status
+:class: dropdown
 ```{embed} #plotly-status
 ```
 :::
@@ -19,8 +26,5 @@ This page lists every feature of the astronaut dashboard and shows whether Plotl
 ```{embed} #plotly-summary
 ```
 
-:::{hint} Conclusion
-:class: dropdown
-```{embed} #plotly-conclusion
-```
-:::
+
+To see how the same view or step is written in another library, open the [code comparison](/site/comparison/code-comparison#compare=scatter,plotly,altair). It starts with Plotly and Altair; both can be changed there.

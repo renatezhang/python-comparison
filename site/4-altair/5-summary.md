@@ -7,11 +7,17 @@ downloads:
     title: Notebook with all files (ZIP)
 ---
 
-% Everything on this page comes from notebooks/04_altair.ipynb.
+% Everything on this page comes from notebooks/04_altair.ipynb, except the link at the end.
 
-This page lists every feature of the astronaut dashboard and shows whether Altair provides it, whether it needed additional code, or whether it is not possible.
+This page lists every feature of the astronaut dashboard and shows whether Altair provides it, whether it needed additional code, or whether it is not possible. 
+
+:::{hint} Conclusion
+```{embed} #altair-conclusion
+```
+:::
 
 :::{note} Status
+:class: dropdown
 ```{embed} #altair-status
 ```
 :::
@@ -19,8 +25,6 @@ This page lists every feature of the astronaut dashboard and shows whether Altai
 ```{embed} #altair-summary
 ```
 
-:::{hint} Conclusion
-:class: dropdown
-```{embed} #altair-conclusion
-```
-:::
+
+
+To see how the same view or step is written in another library, open the [code comparison](/site/comparison/code-comparison#compare=scatter,altair,plotly). It starts with Altair and Plotly; both can be changed there.

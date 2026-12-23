@@ -16,7 +16,7 @@ downloads:
 This page connects the four views: a selection in one of them updates the others. It shows what the linked dashboard can do and builds it in six steps. The code can be changed and run on the page; it then draws a picture instead of opening the interactive window.
 
 :::{caution} Why there is no interactive dashboard on this page
-**Matplotlib cannot save an interactive chart as a web page (HTML).** Its interaction works only while Python is running, so a website can show only a picture or a recording. This is a main weakness of Matplotlib. Altair, in comparison, shows the same linked dashboard directly on a web page, without Python (see [Dashboard Preview](../0-general-comparison/3-dashboard.md)).
+**Matplotlib cannot save an interactive chart as a web page (HTML).** Its interaction works only while Python is running, so a website can show only a picture or a recording. This is a main weakness of Matplotlib. Altair, in comparison, shows the same linked dashboard directly on a web page, without Python (see [Dashboard Preview](../0-choosing-a-library/3-dashboard.md)).
 :::
 
 :::{dropdown} How to open the interactive dashboard
@@ -43,7 +43,7 @@ show_video("matplotlib-demo.mp4", title="Screen recording of the linked dashboar
 
 ## What you can do in the linked dashboard
 
-% Every picture is drawn from the example cells of the notebook; crop shows only a part of it.
+% Every picture is drawn from the example blocks in site/examples; crop shows only a part of it.
 
 :::::::{div}
 :class: wide
@@ -143,8 +143,7 @@ On this page, the last lines of each code box (blue) replace the mouse: they mak
 ```{embed} #matplotlib-how-to-read-code
 ```
 
-```{embed} #matplotlib-how-to-read-example
-```
+* `# [example]` marks the lines that make a selection.
 :::
 
 ::::::{div}
@@ -314,8 +313,7 @@ expected_result("01_matplotlib.ipynb", ["matplotlib-step6", "matplotlib-step6-ex
 
 ## Putting it together
 
-```{embed} #matplotlib-linked-example-intro
-```
+With all six steps in place, a few lines answer the question from Part 1: *which occupations and ages belong to the long station missions?* A line that starts with `#` is switched off; remove the `#` to add this selection.
 
 :::{dropdown} Run code
 :open:

@@ -13,28 +13,35 @@ downloads:
 
 % The philosophy and the first chart on this page come from the notebooks.
 
-Plotly draws **interactive charts in the web browser**. Tooltips, zoom and a clickable legend are part of every chart, without extra code. The next pages build the astronaut dashboard with it, first as [four separate views](./2-part1-static-dashboard.md), then with [linked views](./3-part2-linked-views.md).
+Plotly draws **interactive charts in the web browser**. Tooltips, zoom and a clickable legend are part of every chart, without extra code. 
 
-:::{note} When to use Plotly
-* **Good choice:** an interactive chart for a website or a colleague, saved as a single file; a quick look at your data in which single points can be identified.
-* **Better alternatives:** [Matplotlib](../1-matplotlib/1-overview.md) or [Seaborn](../2-seaborn/1-overview.md) for figures in a paper; [Altair](../4-altair/1-overview.md) for charts that react to each other on a web page.
-* All five libraries are compared in the [overview](../0-general-comparison/1-overview.md).
-:::
-
-## Strengths and limits
-
-* **Strengths**
-    * Interactive from the start: tooltips, zoom, a legend that hides groups, and a download button need no code.
-    * Short code: common charts need one line.
-    * The result is a web page (HTML) that works without Python and can be sent as a file.
-* **Limits**
-    * A selection in one chart does not update the others. This would need an additional package and running Python.
-    * The web page contains all data, readable by anyone who opens it.
-    * Saving pictures in print quality from Python needs an additional package.
+The next pages build the astronaut dashboard with it, first as [four separate views](./2-part1-static-dashboard.md), then with [linked views](./3-part2-linked-views.md).
 
 :::{dropdown} Plotly's philosophy
 ```{embed} #plotly-philosophy
 ```
+:::
+
+:::{note} When to use Plotly
+* **Good choice:** an interactive chart for a website or a colleague, saved as a single file; a quick look at your data in which single points can be identified.
+* **Better alternatives:** [Matplotlib](../1-matplotlib/1-overview.md) or [Seaborn](../2-seaborn/1-overview.md) for figures in a paper; [Altair](../4-altair/1-overview.md) for charts that react to each other on a web page.
+* All five libraries are compared in the [overview](../0-choosing-a-library/1-overview.md).
+:::
+
+## Strengths and limits
+
+:::{tip} 👍 **Strengths**
+:icon: false
+  * Interactive from the start: tooltips, zoom, a legend that hides groups, and a download button need no code.
+  * Short code: common charts need one line.
+  * The result is a web page (HTML) that works without Python and can be sent as a file.
+:::
+
+:::{danger} 👎 **Limits**
+:icon: false
+  * A selection in one chart does not update the others. This would need an additional package and running Python.
+  * The web page contains all data, readable by anyone who opens it.
+  * Saving pictures in print quality from Python needs an additional package.
 :::
 
 ## Getting started
@@ -64,4 +71,4 @@ live_code("00_scatterplot.ipynb", ["first-look-plotly-scatter"], setup=["first-l
 ```
 :::
 
-Move the mouse over a point to see its values, drag in the chart to zoom in, and click a country in the legend to hide it. The same chart in the other libraries is on the page [Scatterplot and Histogram](../0-general-comparison/2-scatterplot.md).
+The same chart in the other libraries is on the page Scatterplot and Histogram.

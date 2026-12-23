@@ -1,6 +1,7 @@
 """Shows the code of two libraries side by side, for the same view or step of the dashboard.
 
-Used on the page "Code comparison". Code, coding tips and example lines come from the notebooks; the charts are
+Used on the page "Code comparison". Code and coding tips come from the notebooks, the
+example lines from site/examples; the charts are
 drawn while the website is built, with the same function as "Expected result" in the chapters. Nothing is written
 twice: the labels of the notebook cells (<library>-scatter, <library>-step1 ...) are the same in all notebooks.
 """

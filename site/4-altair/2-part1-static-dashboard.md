@@ -13,13 +13,7 @@ downloads:
 % The code on this page, and most of the text about it, comes from notebooks/04_altair.ipynb.
 % Edit the notebook for these parts, not this page.
 
-This page builds the four views of the astronaut dashboard: the data is prepared, each view gets its own drawing function, and the views are then combined into one figure. The page has the same title and structure in every chapter, so the code can be compared tab by tab, for example with [Plotly](../3-plotly/2-part1-static-dashboard.md), the closest relative of Altair. Despite the title, the figure is not static: every chart reacts to the mouse, but the charts are not connected yet.
-
-:::{hint} What is special about Altair
-:class: dropdown
-```{embed} #altair-static-comparison
-```
-:::
+This page builds the four views of the astronaut dashboard: the data is prepared, each view gets its own drawing function, and the views are then combined into one figure. Despite the title, the figure is not static: every chart reacts to the mouse, but the charts are not connected yet.
 
 ::::{div}
 :class: wide
@@ -118,8 +112,10 @@ live_code("04_altair.ipynb", ["altair-scatter", "altair-scatter-result"],
 :::
 
 :::{dropdown} Expected result (already plotted)
-```{embed} #altair-scatter-result
-:remove-input: true
+```{code-cell} python
+:tags: [remove-input]
+expected_result("04_altair.ipynb", ["altair-scatter", "altair-scatter-result"],
+                setup=["altair-imports", "altair-data", "altair-helpers"], packages=["altair"])
 ```
 :::
 ::::
@@ -143,8 +139,10 @@ live_code("04_altair.ipynb", ["altair-line", "altair-line-result"],
 :::
 
 :::{dropdown} Expected result (already plotted)
-```{embed} #altair-line-result
-:remove-input: true
+```{code-cell} python
+:tags: [remove-input]
+expected_result("04_altair.ipynb", ["altair-line", "altair-line-result"],
+                setup=["altair-imports", "altair-data", "altair-helpers"], packages=["altair"])
 ```
 :::
 ::::
@@ -168,8 +166,10 @@ live_code("04_altair.ipynb", ["altair-bar", "altair-bar-result"],
 :::
 
 :::{dropdown} Expected result (already plotted)
-```{embed} #altair-bar-result
-:remove-input: true
+```{code-cell} python
+:tags: [remove-input]
+expected_result("04_altair.ipynb", ["altair-bar", "altair-bar-result"],
+                setup=["altair-imports", "altair-data", "altair-helpers"], packages=["altair"])
 ```
 :::
 ::::
@@ -193,8 +193,10 @@ live_code("04_altair.ipynb", ["altair-hist", "altair-hist-result"],
 :::
 
 :::{dropdown} Expected result (already plotted)
-```{embed} #altair-hist-result
-:remove-input: true
+```{code-cell} python
+:tags: [remove-input]
+expected_result("04_altair.ipynb", ["altair-hist", "altair-hist-result"],
+                setup=["altair-imports", "altair-data", "altair-helpers"], packages=["altair"])
 ```
 :::
 ::::

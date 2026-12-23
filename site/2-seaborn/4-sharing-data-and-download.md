@@ -23,7 +23,7 @@ A finished chart usually leaves the notebook. This page explains how to share a 
     * Like Matplotlib, Seaborn cannot save an interactive figure as a standalone web page.
 * **Publishing the interactive dashboard:** would need your own server that runs Python all the time.
     * WebAgg shows one shared figure: every visitor would see the selections of the others.
-    * Without IT support, this is not realistic. For an interactive chart on the web, use a browser-based library: Altair builds this dashboard as a single HTML file (see [Dashboard](../0-general-comparison/3-dashboard.md)).
+    * Without IT support, this is not realistic. For an interactive chart on the web, use a browser-based library: Altair builds this dashboard as a single HTML file (see [Dashboard](../0-choosing-a-library/3-dashboard.md)).
 
 Why some charts need a server and others do not is explained in the [overview](#making-vs-sharing).
 

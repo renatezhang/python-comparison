@@ -21,6 +21,8 @@ downloads:
 ```{embed} #first-look-intro-rules
 ```
 ::::
+```{embed} #first-look-intro-figure
+```
 
 ## Data
 

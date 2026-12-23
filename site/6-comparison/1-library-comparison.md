@@ -1,5 +1,6 @@
 ---
-title: 4. Code comparison
+title: 1. Library comparison
+short_title: 1. Library comparison
 kernelspec:
   name: python3
   display_name: Python 3
@@ -16,12 +17,10 @@ downloads:
 This page shows the code of two libraries side by side, for the same view or the same step of the dashboard. Choose a view or a step first, then one library for each side.
 
 :::{note} How to read the comparison
+* **Lines of code** are counted without empty lines and comments.
+* **Results in Part 2:** the dashboard starts with an example selection. The selections differ between the libraries, because each library has its own examples.
 * `# [by hand]` marks work that at least one other library does by itself.
 * `# [built in]` marks what the library provides.
-* **Lines of code** are counted without empty lines and comments.
-* **Not shown:** the preparation of the data and small shared functions, which the *Part 1* page of each library explains.
-* **Results in Part 2:** the dashboard starts with an example selection. The selections differ between the libraries, because each notebook has its own examples.
-* **Sharing a comparison:** the web address of this page changes with your choice, so it can be copied as a link.
 :::
 
 ::::{div}

@@ -36,9 +36,10 @@ Interactions:
 3. Drawing functions, one per view
 4. Part 1: static dashboard, then observations and limits
 5. Part 2: linked views in six steps, the same steps in every notebook. In the Matplotlib and Seaborn notebooks, the dashboard opens in a separate window (`%matplotlib tk`)
-6. Selections in code: short example cells, which the website also uses
-7. Sharing outside the notebook: short version only (how to save the chart or web page, the main limit, a pointer to the website)
-8. Summary table for the comparison: each feature marked as native, workaround, or not possible
+6. Sharing outside the notebook: short version only (how to save the chart or web page, the main limit, a pointer to the website)
+7. Summary table for the comparison: each feature marked as native, workaround, or not possible
+
+**Only two plots per notebook:** the static dashboard (Part 1) and the linked dashboard (Part 2). Single charts and selections in code are needed only by the website; they are in `site/examples/<notebook>.py` (one labelled block per example).
 
 Notebooks import shared code with `sys.path.append("..")`.
 

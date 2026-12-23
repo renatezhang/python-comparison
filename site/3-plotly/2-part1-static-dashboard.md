@@ -13,13 +13,7 @@ downloads:
 % The code on this page, and most of the text about it, comes from notebooks/03_plotly.ipynb.
 % Edit the notebook for these parts, not this page.
 
-This page builds the four views of the astronaut dashboard: the data is prepared, each view gets its own drawing function, and the views are then combined into one figure. The page has the same title and structure in every chapter, so the code can be compared tab by tab, for example with [Altair](../4-altair/2-part1-static-dashboard.md), the closest relative of Plotly. Despite the title, the figure is not static: every chart reacts to the mouse, but the charts are not connected yet.
-
-:::{hint} What is special about Plotly
-:class: dropdown
-```{embed} #plotly-static-comparison
-```
-:::
+This page builds the four views of the astronaut dashboard: the data is prepared, each view gets its own drawing function, and the views are then combined into one figure. Despite the title, the figure is not static: every chart reacts to the mouse, but the charts are not connected yet.
 
 ::::{div}
 :class: wide
@@ -98,8 +92,10 @@ live_code("03_plotly.ipynb", ["plotly-scatter", "plotly-scatter-result"],
 :::
 
 :::{dropdown} Expected result (already plotted)
-```{embed} #plotly-scatter-result
-:remove-input: true
+```{code-cell} python
+:tags: [remove-input]
+expected_result("03_plotly.ipynb", ["plotly-scatter", "plotly-scatter-result"],
+                setup=["plotly-imports", "plotly-data"], packages=["plotly"], width=1000)
 ```
 :::
 ::::
@@ -123,8 +119,10 @@ live_code("03_plotly.ipynb", ["plotly-line", "plotly-line-result"],
 :::
 
 :::{dropdown} Expected result (already plotted)
-```{embed} #plotly-line-result
-:remove-input: true
+```{code-cell} python
+:tags: [remove-input]
+expected_result("03_plotly.ipynb", ["plotly-line", "plotly-line-result"],
+                setup=["plotly-imports", "plotly-data"], packages=["plotly"], width=1000)
 ```
 :::
 ::::
@@ -148,8 +146,10 @@ live_code("03_plotly.ipynb", ["plotly-stacking", "plotly-bar", "plotly-bar-resul
 :::
 
 :::{dropdown} Expected result (already plotted)
-```{embed} #plotly-bar-result
-:remove-input: true
+```{code-cell} python
+:tags: [remove-input]
+expected_result("03_plotly.ipynb", ["plotly-stacking", "plotly-bar", "plotly-bar-result"],
+                setup=["plotly-imports", "plotly-data"], packages=["plotly"], width=1000)
 ```
 :::
 ::::
@@ -173,8 +173,10 @@ live_code("03_plotly.ipynb", ["plotly-hist", "plotly-hist-result"],
 :::
 
 :::{dropdown} Expected result (already plotted)
-```{embed} #plotly-hist-result
-:remove-input: true
+```{code-cell} python
+:tags: [remove-input]
+expected_result("03_plotly.ipynb", ["plotly-hist", "plotly-hist-result"],
+                setup=["plotly-imports", "plotly-data", "plotly-stacking"], packages=["plotly"], width=1000)
 ```
 :::
 ::::

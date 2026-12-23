@@ -16,7 +16,7 @@ downloads:
 This page connects the four views: a selection in one of them updates the others. It shows what the linked dashboard can do and builds it in six steps. The code can be changed and run on the page; the result shows a selection that is written in code.
 
 :::{caution} The linked dashboard does not work on this page
-**With Bokeh, linked views that are counted again need a running Python.** After every selection, Python recalculates the charts, on a so-called Bokeh server. A website such as this one has no such server, so it can show only a recording and charts with a fixed selection. This is the main weakness of Bokeh. Altair, in comparison, shows the same linked dashboard directly on a web page, without Python (see [Dashboard Preview](../0-general-comparison/3-dashboard.md)).
+**With Bokeh, linked views that are counted again need a running Python.** After every selection, Python recalculates the charts, on a so-called Bokeh server. A website such as this one has no such server, so it can show only a recording and charts with a fixed selection. This is the main weakness of Bokeh. 
 :::
 
 :::{dropdown} How to open the interactive dashboard
@@ -43,7 +43,7 @@ show_video("bokeh-demo.mp4", title="Screen recording of the linked dashboard")
 
 ## What you can do in the linked dashboard
 
-% The pictures (images/bokeh-card-*.png) are screenshots of the example cells. Make them again after changing the
+% The pictures (images/bokeh-card-*.png) are screenshots of the example blocks (site/examples). Make them again after changing the
 % colours or the layout; HANDOVER.md explains what each one shows.
 
 :::::::{div}
@@ -134,8 +134,7 @@ On this page, the last lines of each code box (blue) replace the mouse: they mak
 ```{embed} #bokeh-how-to-read-code
 ```
 
-```{embed} #bokeh-how-to-read-example
-```
+* `# [example]` marks the lines that make a selection.
 :::
 
 ::::::{div}
@@ -325,8 +324,7 @@ expected_result("05_bokeh.ipynb", ["bokeh-step6", "bokeh-step6-example"],
 
 ## Putting it together
 
-```{embed} #bokeh-linked-example-intro
-```
+With all six steps in place, a few lines answer the question from Part 1: *which occupations and ages belong to the long station missions?* A line that starts with `#` is switched off; remove the `#` to add this selection.
 
 ::::{div}
 :class: wide

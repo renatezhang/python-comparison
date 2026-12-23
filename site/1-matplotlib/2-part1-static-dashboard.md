@@ -77,15 +77,17 @@ The last lines of the code call the function and draw the chart.
 ```{code-cell} python
 :tags: [remove-input]
 import sys; sys.path.append("../tools")
-from live_code import live_code
+from live_code import expected_result, live_code
 live_code("01_matplotlib.ipynb", ["matplotlib-scatter", "matplotlib-scatter-result"],
           setup=["matplotlib-imports", "matplotlib-data"], title="Scatter plot: code to change and run")
 ```
 :::
 
 :::{dropdown} Expected result (already plotted)
-```{embed} #matplotlib-scatter-result
-:remove-input: true
+```{code-cell} python
+:tags: [remove-input]
+expected_result("01_matplotlib.ipynb", ["matplotlib-scatter", "matplotlib-scatter-result"],
+                setup=["matplotlib-imports", "matplotlib-data"])
 ```
 :::
 ::::
@@ -108,8 +110,10 @@ live_code("01_matplotlib.ipynb", ["matplotlib-line", "matplotlib-line-result"],
 :::
 
 :::{dropdown} Expected result (already plotted)
-```{embed} #matplotlib-line-result
-:remove-input: true
+```{code-cell} python
+:tags: [remove-input]
+expected_result("01_matplotlib.ipynb", ["matplotlib-line", "matplotlib-line-result"],
+                setup=["matplotlib-imports", "matplotlib-data"])
 ```
 :::
 ::::
@@ -132,8 +136,10 @@ live_code("01_matplotlib.ipynb", ["matplotlib-bar", "matplotlib-bar-result"],
 :::
 
 :::{dropdown} Expected result (already plotted)
-```{embed} #matplotlib-bar-result
-:remove-input: true
+```{code-cell} python
+:tags: [remove-input]
+expected_result("01_matplotlib.ipynb", ["matplotlib-bar", "matplotlib-bar-result"],
+                setup=["matplotlib-imports", "matplotlib-data"])
 ```
 :::
 ::::
@@ -156,8 +162,10 @@ live_code("01_matplotlib.ipynb", ["matplotlib-hist", "matplotlib-hist-result"],
 :::
 
 :::{dropdown} Expected result (already plotted)
-```{embed} #matplotlib-hist-result
-:remove-input: true
+```{code-cell} python
+:tags: [remove-input]
+expected_result("01_matplotlib.ipynb", ["matplotlib-hist", "matplotlib-hist-result"],
+                setup=["matplotlib-imports", "matplotlib-data"])
 ```
 :::
 ::::
@@ -180,8 +188,10 @@ live_code("01_matplotlib.ipynb", ["matplotlib-layout", "matplotlib-layout-result
 :::
 
 :::{dropdown} Expected result (already plotted)
-```{embed} #matplotlib-layout-result
-:remove-input: true
+```{code-cell} python
+:tags: [remove-input]
+expected_result("01_matplotlib.ipynb", ["matplotlib-layout", "matplotlib-layout-result"],
+                setup=["matplotlib-imports", "matplotlib-data"])
 ```
 :::
 ::::

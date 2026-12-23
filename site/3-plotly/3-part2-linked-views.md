@@ -16,14 +16,9 @@ downloads:
 This page connects the four views as far as Plotly allows. It shows what the dashboard can do and builds it in six steps. The dashboard works directly on this page, and the code can be changed and run.
 
 :::{caution} A selection in one chart does not update the others
-**Plotly links the views only in part.** A click in the legend changes several charts, but a rectangle in the scatter plot does not: the other charts would have to be counted again, which Plotly cannot do on its own. This needs an additional package and running Python, or JavaScript. It is the main weakness of Plotly. Altair, in comparison, shows the completely linked dashboard on a web page, without Python (see [Dashboard Preview](../0-general-comparison/3-dashboard.md)).
-:::
+**Plotly links the views only in part.** A click in the legend changes several charts, but a rectangle in the scatter plot does not: the other charts would have to be counted again, which Plotly cannot do on its own. 
 
-:::{note} Try the dashboard
-* **Drag** in the scatter plot to draw a rectangle; a **double-click** in the chart removes it.
-* **Click** a nationality in the legend to hide it; **double-click** it to show only this group.
-* **Point** at a mission to see its details.
-* **Reset** brings everything back.
+This needs an additional package and running Python, or JavaScript. It is the main weakness of Plotly. 
 :::
 
 :::{dropdown} How to open the dashboard in the notebook
@@ -143,8 +138,7 @@ On this page, the last lines of each code box (blue) make a selection in code, s
 ```{embed} #plotly-how-to-read-code
 ```
 
-```{embed} #plotly-how-to-read-example
-```
+* `# [example]` marks the lines that make a selection.
 :::
 
 ::::::{div}
@@ -322,8 +316,7 @@ expected_result("03_plotly.ipynb", ["plotly-step6", "plotly-step6-example"],
 
 ## Putting it together
 
-```{embed} #plotly-linked-example-intro
-```
+Can the dashboard answer the question from Part 1: *which occupations and ages belong to the long station missions?* **Only in part.** The rectangle marks these missions in the scatter plot, and the legend shows which nationality groups they belong to. The bar chart and the histogram do not follow, so Python has to count the occupations and ages separately.
 
 ::::{div}
 :class: wide

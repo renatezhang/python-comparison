@@ -179,7 +179,7 @@ def build():
     choose = "\n\n".join([
         "# Choosing a library",
         re.search(r"^## In a nutshell\n.*", page(SITE / "index.md"), flags=re.M | re.S)[0].replace("**Conclusion**", ""),
-        "## General and feature overview", demote(page(SITE / "0-general-comparison" / "1-overview.md"), 1),
+        "## General and feature overview", demote(page(SITE / "0-choosing-a-library" / "1-overview.md"), 1),
         "## A first chart in all five libraries", demote(notebook_text("00_scatterplot.ipynb", []), 1),
     ])
     files = {
@@ -188,7 +188,7 @@ def build():
         "02_example-dashboard.md": fill(
             "02_example-dashboard.md", data=data, sample=sample,
             dashboard="## The five versions compared\n\n"
-                      + demote(page(SITE / "0-general-comparison" / "3-dashboard.md"), 1),
+                      + demote(page(SITE / "0-choosing-a-library" / "3-dashboard.md"), 1),
             **{name: python(read(ROOT / "common" / f"{name}.py")) for name in ["load_data", "colors", "fonts"]}),
         "03_your-own-data.md": fill(
             "03_your-own-data.md",

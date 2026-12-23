@@ -24,7 +24,7 @@ A finished chart usually leaves the notebook. This page explains how to share a 
 * **Publishing completely linked views:** would need code that runs after every selection.
     * In Python, this is possible with Plotly's web framework **Dash**, on your own server that runs Python all the time. Without IT support, this is not realistic.
     * Inside Jupyter, `FigureWidget` with the additional package `anywidget` can do it, but only while Python is running.
-    * For linked charts on a simple web page, Altair is the better choice (see [Dashboard](../0-general-comparison/3-dashboard.md)).
+    * For linked charts on a simple web page, Altair is the better choice (see [Dashboard](../0-choosing-a-library/3-dashboard.md)).
 
 Why some charts need a server and others do not is explained in the [overview](#making-vs-sharing).
 

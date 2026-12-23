@@ -83,7 +83,7 @@ The last lines of the code call the function and draw the chart.
 ```{code-cell} python
 :tags: [remove-input]
 import sys; sys.path.append("../tools")
-from live_code import live_code
+from live_code import expected_result, live_code
 live_code("02_seaborn.ipynb", ["seaborn-scatter", "seaborn-scatter-result"],
           setup=["seaborn-imports", "seaborn-data"], title="Scatter plot: code to change and run",
           packages=["matplotlib", "seaborn"])
@@ -91,8 +91,10 @@ live_code("02_seaborn.ipynb", ["seaborn-scatter", "seaborn-scatter-result"],
 :::
 
 :::{dropdown} Expected result (already plotted)
-```{embed} #seaborn-scatter-result
-:remove-input: true
+```{code-cell} python
+:tags: [remove-input]
+expected_result("02_seaborn.ipynb", ["seaborn-scatter", "seaborn-scatter-result"],
+                setup=["seaborn-imports", "seaborn-data"], packages=["matplotlib", "seaborn"])
 ```
 :::
 ::::
@@ -116,8 +118,10 @@ live_code("02_seaborn.ipynb", ["seaborn-line", "seaborn-line-result"],
 :::
 
 :::{dropdown} Expected result (already plotted)
-```{embed} #seaborn-line-result
-:remove-input: true
+```{code-cell} python
+:tags: [remove-input]
+expected_result("02_seaborn.ipynb", ["seaborn-line", "seaborn-line-result"],
+                setup=["seaborn-imports", "seaborn-data"], packages=["matplotlib", "seaborn"])
 ```
 :::
 ::::
@@ -141,8 +145,10 @@ live_code("02_seaborn.ipynb", ["seaborn-bar", "seaborn-bar-result"],
 :::
 
 :::{dropdown} Expected result (already plotted)
-```{embed} #seaborn-bar-result
-:remove-input: true
+```{code-cell} python
+:tags: [remove-input]
+expected_result("02_seaborn.ipynb", ["seaborn-bar", "seaborn-bar-result"],
+                setup=["seaborn-imports", "seaborn-data"], packages=["matplotlib", "seaborn"])
 ```
 :::
 ::::
@@ -166,8 +172,10 @@ live_code("02_seaborn.ipynb", ["seaborn-hist", "seaborn-hist-result"],
 :::
 
 :::{dropdown} Expected result (already plotted)
-```{embed} #seaborn-hist-result
-:remove-input: true
+```{code-cell} python
+:tags: [remove-input]
+expected_result("02_seaborn.ipynb", ["seaborn-hist", "seaborn-hist-result"],
+                setup=["seaborn-imports", "seaborn-data"], packages=["matplotlib", "seaborn"])
 ```
 :::
 ::::
@@ -191,8 +199,10 @@ live_code("02_seaborn.ipynb", ["seaborn-layout", "seaborn-layout-result"],
 :::
 
 :::{dropdown} Expected result (already plotted)
-```{embed} #seaborn-layout-result
-:remove-input: true
+```{code-cell} python
+:tags: [remove-input]
+expected_result("02_seaborn.ipynb", ["seaborn-layout", "seaborn-layout-result"],
+                setup=["seaborn-imports", "seaborn-data"], packages=["matplotlib", "seaborn"])
 ```
 :::
 ::::

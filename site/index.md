@@ -8,7 +8,7 @@ downloads:
 
 This website compares five Python only libraries for data visualization: **Matplotlib**, **Seaborn**, **Plotly**, **Altair** and **Bokeh**. It shows what each library is used for and what can be achieved with it, helping you choose the library that suits your task. We focus on Python only features, most features can be achieved with additional work-arounds, which we set pointers to. 
 
-:::{tip} Context for your personal LLM
+:::{important} Context for your personal LLM
 :class: dropdown 
 Do you want to ask something with your own personal AI? [Download this ZIP file](./downloads/python-dataviz-llm-context.zip) for context in your prompt.
 
