@@ -189,4 +189,4 @@ show_dashboard("05_bokeh_dashboard.html", title="Interactive dashboard built wit
 :::
 
 
-Each library chapter builds this dashboard step by step, starting with [Matplotlib](../1-matplotlib/1-overview.md). Once you know the steps, the [code comparison](../6-comparison/6-code-comparison.md) shows the code of two libraries side by side, for each view and each step.
+Each library chapter builds this dashboard step by step, starting with [Matplotlib](../1-matplotlib/1-overview.md). Once you know the steps, the [code comparison](../6-comparison/2-code-comparison.md) shows the code of two libraries side by side, for each view and each step.

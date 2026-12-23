@@ -11,16 +11,16 @@ downloads:
     title: Notebook with all files (ZIP)
 ---
 
-% Code, coding tips and charts on this page come from the notebooks 01 to 05 (see site/tools/compare_code.py).
-% Edit the notebooks, not this page.
+% The text on this page comes from the chapters and the notebooks (see site/tools/compare_pages.py).
+% Edit the pages of the chapters or the notebooks, not this page.
 
-This page shows the code of two libraries side by side, for the same view or the same step of the dashboard. Choose a view or a step first, then one library for each side.
+This page shows the same page of two library chapters side by side. Choose a page first, then one library for each side.
 
-:::{note} How to read the comparison
-* **Lines of code** are counted without empty lines and comments.
-* **Results in Part 2:** the dashboard starts with an example selection. The selections differ between the libraries, because each library has its own examples.
-* `# [by hand]` marks work that at least one other library does by itself.
-* `# [built in]` marks what the library provides.
+:::{note} What can be compared
+* **Overview:** when to use the library, strengths and limits, philosophy, installation and a first chart.
+* **Sharing, data and download:** how to share a finished chart, where its data is, and how it handles large tables.
+* **Summary:** the conclusion and all features of the dashboard, with their status in both libraries.
+* **Part 1 and Part 2** consist mainly of code. They are compared on the page [Code comparison](./2-code-comparison.md).
 :::
 
 ::::{div}
@@ -29,13 +29,8 @@ This page shows the code of two libraries side by side, for the same view or the
 ```{code-cell} python
 :tags: [remove-input]
 import sys; sys.path.append("../tools")
-from compare_code import compare_code
-compare_code("scatter", left="matplotlib", right="plotly")
+from compare_pages import compare_pages
+compare_pages("overview", left="matplotlib", right="plotly")
 ```
 
 ::::
-
-To change and run the code, open the chapter of a library:
-
-* **Part 1, separate views:** [Matplotlib](../1-matplotlib/2-part1-static-dashboard.md), [Seaborn](../2-seaborn/2-part1-static-dashboard.md), [Plotly](../3-plotly/2-part1-static-dashboard.md), [Altair](../4-altair/2-part1-static-dashboard.md), [Bokeh](../5-bokeh/2-part1-static-dashboard.md)
-* **Part 2, linked views:** [Matplotlib](../1-matplotlib/3-part2-linked-views.md), [Seaborn](../2-seaborn/3-part2-linked-views.md), [Plotly](../3-plotly/3-part2-linked-views.md), [Altair](../4-altair/3-part2-linked-views.md), [Bokeh](../5-bokeh/3-part2-linked-views.md)

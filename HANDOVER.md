@@ -2,7 +2,7 @@
 
 Status: 23 December 2026. Read this together with `CLAUDE.md` (notebook rules) before continuing.
 
-**State:** the first chapter (*Choosing a library*), the five library chapters and the code comparison exist as complete drafts.
+**State:** the first chapter (*Choosing a library*), the five library chapters and the two comparison pages exist as complete drafts.
 
 ## Goal
 
@@ -21,7 +21,7 @@ site/
   3-plotly/                  the same five pages
   4-altair/                  the same five pages
   5-bokeh/                   the same five pages
-  6-comparison/              6-code-comparison (one page)
+  6-comparison/              1-library-comparison, 2-code-comparison
   images/, downloads/        pictures; slides (PDF) and notebooks (ZIP)
   demo-videos/               screen recordings (.mov original, .mp4 for the website)
   style.css, sidebar-footer.md
@@ -30,6 +30,7 @@ site/
                              code_markers.mjs (plugin: colours for "# [by hand]", "# [built in]" and "# [example]";
                              "# [example]" colours everything up to the end of the code box),
                              compare_code.py + .html (two libraries side by side, on the page "Code comparison"),
+                             compare_pages.py + .html (the same page of two chapters, on the page "Library comparison"),
                              make_downloads.py (builds the ZIP files with the notebooks),
                              make_llm_context.py + llm-context/ (builds the ZIP file for the reader's personal LLM)
 notebooks/                   00_scatterplot, 01_matplotlib ... 05_bokeh: the source of code and most text
@@ -68,9 +69,19 @@ docs/                        background notes, not on the website
 * **Written by hand:** the four texts and the code examples in `site/tools/llm-context/`. Everything else comes from the notebooks and pages. If `examples.py` changes, run its blocks again with a small table (columns `x`, `y`, `z`, `group`).
 * **When statements about a library change:** also check "Facts that are often confused" in `00_start-here.md`.
 
+## Library comparison page
+
+* **What it is:** `site/6-comparison/1-library-comparison.md` shows the same page of two chapters side by side: Overview, Sharing or Summary. Part 1 and Part 2 are left to the code comparison.
+* **Where it comes from:** `site/tools/compare_pages.py` reads `1-overview.md` and `4-sharing-data-and-download.md` of each chapter, the cells `<library>-philosophy`, `-conclusion`, `-status` and `-summary` of the notebooks, and the first chart from `00_scatterplot.ipynb`.
+* **Keep the same in all chapters:** the section titles, the cards "When to use …", "Strengths" and "Limits", and the feature names in the summary tables. A missing section stops the cell with a message; a renamed feature becomes a row of its own.
+* **Aligned points:** a list is split into rows if its main points start with the same bold words in all five chapters (for example *Private data* and *Large data*).
+* **Left out:** the link to the general overview in "When to use …", and the last point of a conclusion if it starts with "The next notebook".
+* **After changing a chapter page or a notebook:** run `jupyter book clean --execute -y` and restart, because the result is stored.
+* **Link to one comparison:** `/site/comparison/library-comparison#compare=summary,altair,plotly`. Names of the pages: `overview`, `sharing`, `summary`.
+
 ## Code comparison page
 
-* **What it is:** `site/6-comparison/6-code-comparison.md` shows the code of two libraries side by side, for the same view (Part 1) or step (Part 2), with coding tips and the resulting chart. Readers choose the feature and both libraries.
+* **What it is:** `site/6-comparison/2-code-comparison.md` shows the code of two libraries side by side, for the same view (Part 1) or step (Part 2), with coding tips and the resulting chart. Readers choose the feature and both libraries.
 * **Why it comes last:** it refers to the views and steps that readers meet in the library chapters. *Choosing a library* answers "Which library suits my task?"; this page is for looking things up afterwards. The Dashboard Preview stays at the beginning, because it shows what all chapters build.
 * **Links to it:** the end of the Dashboard Preview page, and the end of each `5-summary.md`, which opens it with that library already chosen (compared with Seaborn, Matplotlib, Altair, Plotly and Plotly, in the order of the chapters). The summary pages link to the web address of the page, not to the file, because Jupyter Book removes `#compare=...` from links to files.
 * **Where it comes from:** `site/tools/compare_code.py` finds code, tips and example lines by the labels of the notebook cells (`<library>-scatter`, `<library>-step3`, `<library>-step3-intro`, `<library>-step3-example` ...). Keep these labels the same in all notebooks. The charts are drawn with `expected_result` during the build (about 40 seconds).
@@ -145,7 +156,7 @@ docs/                        background notes, not on the website
 
 * **Edit the notebook, not the page,** for everything that comes from a notebook. Written on the page itself: the introductions, the two cards about the interactive dashboard, the sentence above each code box, and the small table in the Step 1 card.
 * **Labels:** code cells get a visible first line `#| label: <name>`; text cells get the label in the hidden cell metadata.
-* **Downloads:** every page offers the slides (PDF in `site/downloads/`, exported from Google Slides) and the ZIP file with the notebook of its chapter (*Choosing a library* and *Code comparison*: `00_scatterplot.ipynb`, in `general-comparison-notebook.zip`), through `downloads:` in the page header. Replace the PDF after changing the slides.
+* **Downloads:** every page offers the slides (PDF in `site/downloads/`, exported from Google Slides) and the ZIP file with the notebook of its chapter (*Choosing a library* and *Comparison*: `00_scatterplot.ipynb`, in `general-comparison-notebook.zip`), through `downloads:` in the page header. Replace the PDF after changing the slides.
 * **Introduction:** every page starts with one or two sentences on what it shows, before the first card, table or figure.
 * **Titles:** a labelled text cell must not start with its own title; put the title in a separate cell above, without a label. Exception: the texts of the preview cards start with the name of the interaction and its step.
 * **Embedding:** ```` ```{embed} #label ````; `:remove-input: true` (chart only), `:remove-output: true` (code only).
@@ -178,7 +189,7 @@ docs/                        background notes, not on the website
 3. **Pictures of the dashboards** (`site/images/dashboard-matplotlib.svg`, `dashboard-seaborn.svg`) are exported by hand: `fig.savefig("../site/images/dashboard-….svg")` after the Part 1 cell.
 4. **Slides:** after changing a deck, save its PDF as `site/downloads/<library>-slides.pdf`. Line counts used on the website and in the decks: Plotly notebook about 175, Altair notebook about 235 (without comments, examples and the cells that only show one chart), linked charts of Bokeh about 150.
 5. **"Part 1: Static dashboard"** is no longer static in the Plotly, Altair and Bokeh notebooks; possible new name: "Part 1: Separate views". The Plotly and Altair pages keep the common title and explain it in their introduction.
-6. **Numbering:** "0 · Choosing a library", "1 · Matplotlib", "6 · Code comparison" and "1. / 2. / 3." for the pages.
+6. **Numbering:** "0 · Choosing a library", "1 · Matplotlib", "6 · Comparison" and "1. / 2. / 3." for the pages.
 7. **Bokeh:** open Part 2 of `05_bokeh.ipynb` once in JupyterLab or VS Code. The dashboard was tested on a Bokeh server in Chrome, but not inside a notebook.
 8. **Publishing:** GitHub Pages planned (`jupyter book init --gh-pages`); the workflow must install `requirements.txt`, use Python 3.15, build with `--execute`, and set `BASE_URL`.
 9. **`common/occupations.py`** is not used at present (texts for possible tooltips in the bar chart).

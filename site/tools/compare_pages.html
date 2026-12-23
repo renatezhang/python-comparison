@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  /* The same colours as in compare_code.html; status colours as in style.css */
+  :root { --bg: #ffffff; --code: #f8fafc; --text: #1c1917; --muted: #57534e; --line: #d6d3d1; --accent: #1d4ed8;
+          --keyword: #1d4ed8; --string: #b91c1c; --comment: #15803d; --number: #0f766e;
+          --native: #d9ead3; --used: #fff2cc; --suggested: #fce5cd; --no: #f4cccc; --good: #16a34a; --bad: #dc2626; }
+  :root.dark { --bg: #1c1917; --code: #171717; --text: #e7e5e4; --muted: #a8a29e; --line: #44403c; --accent: #60a5fa;
+          --keyword: #7dabf0; --string: #e59f7b; --comment: #7fb069; --number: #8fd0bf;
+          --native: #274e2c; --used: #5c4710; --suggested: #6b3d1a; --no: #6b2525; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.55 system-ui, sans-serif; }
+  button, select { font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 4px; cursor: pointer; }
+  button { padding: 3px 10px; }
+  button:hover, select:hover { border-color: var(--muted); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  a { color: var(--accent); }
+  #pages { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 2px; }
+  #pages b { margin-right: 8px; }
+  #pages [aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 600; }
+
+  /* Two columns; every row holds the same section of both libraries, so that the sections stay level */
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 28px; padding: 2px; }
+  #heads { margin-top: 14px; }
+  #heads select { justify-self: start; font-size: 17px; font-weight: 700; padding: 4px 8px; }
+  h2 { grid-column: 1 / -1; font-size: 17px; margin: 22px 0 6px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .cell { min-width: 0; overflow-wrap: anywhere; }
+  .name { font-size: 13px; font-weight: 600; color: var(--muted); }
+  .cell ul { margin: 4px 0; padding-left: 20px; }
+  .cell p { margin: 4px 0; }
+  .cell code { font: 12.5px ui-monospace, Menlo, Consolas, monospace; background: var(--code); }
+  .cell pre, .code { margin: 6px 0; padding: 8px 12px; background: var(--code); border: 1px solid var(--line); border-radius: 4px;
+                     font: 12.5px/1.5 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; }
+  .good, .bad { border-left: 4px solid var(--good); padding-left: 12px; }
+  .bad { border-color: var(--bad); }
+  .chart img { display: block; width: 100%; height: auto; }
+  .code .k, .code .kn, .code .kc, .code .ow, .code .nb { color: var(--keyword); }
+  .code [class^="s"] { color: var(--string); }
+  .code [class^="c"] { color: var(--comment); }
+  .code [class^="m"] { color: var(--number); }
+
+  .bar { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 8px 0; }
+  #count { color: var(--muted); font-size: 14px; }
+  details { font-size: 14px; border: 1px solid var(--line); border-radius: 4px; padding: 5px 12px; }
+  summary { cursor: pointer; font-weight: 600; }
+  table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; vertical-align: top; padding: 6px 10px; border: 1px solid var(--line); overflow-wrap: anywhere; }
+  th:first-child { width: 28%; }
+  tbody th { font-weight: 600; }
+  td b { display: block; }
+  td code { font: 12.5px ui-monospace, Menlo, Consolas, monospace; }
+  .native { background: var(--native); }
+  .used { background: var(--used); }
+  .suggested { background: var(--suggested); }
+  .no { background: var(--no); }
+  .none { color: var(--muted); }
+
+  /* Narrow screens: the sections one below the other */
+  @media (max-width: 640px) {
+    #rows { grid-template-columns: minmax(0, 1fr); }
+    #rows .cell { margin-bottom: 8px; }
+    #rows .name { display: block !important; }
+    th, td { padding: 5px 6px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+<div id="pages" role="group" aria-label="Page"><b>Page</b></div>
+<div class="bar"><button id="swap">⇄ Swap sides</button></div>
+<div id="heads" class="two"></div>
+<div id="rows" class="two"></div>
+<div id="table">
+  <h2>Features of the dashboard</h2>
+  <details><summary>Status</summary><div id="status" class="cell"></div></details>
+  <div class="bar"><label><input type="checkbox" id="different"> Show only features with a different status</label>
+    <span id="count" role="status"></span></div>
+  <table><thead></thead><tbody></tbody></table>
+</div>
+<script>
+const DATA = __DATA__;
+const $ = id => document.getElementById(id);
+const root = document.documentElement, host = window.parent;
+const libraries = Object.keys(DATA.libraries);
+const COLOURS = { "Native": "native", "Workaround used": "used", "Suggested workaround": "suggested", "Not possible": "no" };
+
+// The choice is part of the web address (#compare=summary,altair,plotly), so that a comparison can be shared as a link
+const KEY = "#compare=";
+const read = () => {
+  const hash = decodeURIComponent(host.location.hash);
+  const choice = hash.startsWith(KEY) ? hash.slice(KEY.length).split(",") : [];
+  const known = choice[0] in DATA.pages && libraries.includes(choice[1]) && libraries.includes(choice[2]) && choice[1] !== choice[2];
+  return known ? choice : null;
+};
+let [page, ...chosen] = read() ?? DATA.start;
+
+for (const [key, title] of Object.entries(DATA.pages)) {
+  const button = document.createElement("button");
+  button.textContent = title;
+  button.dataset.page = key;
+  button.onclick = () => { page = key; show(true); };
+  $("pages").append(button);
+}
+for (const side of [0, 1]) {
+  const select = document.createElement("select");
+  select.setAttribute("aria-label", side ? "Library on the right" : "Library on the left");
+  for (const name of libraries) select.add(new Option(DATA.libraries[name], name));
+  select.onchange = () => {
+    if (select.value === chosen[1 - side]) chosen.reverse();  // already on the other side: swap
+    else chosen[side] = select.value;
+    show(true);
+  };
+  $("heads").append(select);
+}
+
+async function unpack(text) {
+  const bytes = Uint8Array.from(atob(text), letter => letter.charCodeAt(0));
+  return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
+}
+
+/** One section: a title across both columns, and one cell per library. */
+function addRow(title, fill, className = "") {
+  if (title) {
+    const heading = document.createElement("h2");
+    heading.textContent = title;
+    $("rows").append(heading);
+  }
+  for (const name of chosen) {
+    const cell = document.createElement("div");
+    cell.className = `cell ${className}`;
+    cell.innerHTML = `<div class="name"${title ? "" : " hidden"}>${DATA.libraries[name]}</div>`;
+    const content = document.createElement("div");
+    cell.append(content);
+    $("rows").append(cell);
+    fill(content, name);
+  }
+}
+
+function showTable() {
+  const { features, tables } = DATA.summary;
+  const status = (name, feature) => tables[name][feature]?.[0];
+  const listed = features.filter(feature => chosen.some(name => status(name, feature)));
+  // A feature that only one of the two libraries lists has no status to compare
+  const different = listed.filter(feature => new Set(chosen.map(name => status(name, feature) ?? "")).size === 2
+    && chosen.every(name => status(name, feature)));
+  const cell = (name, feature) => {
+    const [state, text] = tables[name][feature] ?? [];
+    return state ? `<td class="${COLOURS[state] ?? ""}"><b>${state}</b>${text}</td>` : '<td class="none">Not in the table of this library</td>';
+  };
+  document.querySelector("thead").innerHTML =
+    `<tr><th scope="col">Feature</th>${chosen.map(name => `<th scope="col">${DATA.libraries[name]}</th>`).join("")}</tr>`;
+  document.querySelector("tbody").innerHTML = ($("different").checked ? different : listed)
+    .map(feature => `<tr><th scope="row">${feature}</th>${chosen.map(name => cell(name, feature)).join("")}</tr>`).join("");
+  $("count").textContent = `${different.length} of ${listed.length} features differ in status.`;
+}
+
+function show(clicked = false) {
+  for (const button of $("pages").querySelectorAll("button")) button.setAttribute("aria-pressed", button.dataset.page === page);
+  [...$("heads").children].forEach((select, side) => select.value = chosen[side]);
+  $("rows").replaceChildren();
+  $("table").hidden = page !== "summary";
+  if (page === "summary") {
+    addRow("Conclusion", (cell, name) => cell.innerHTML = DATA.summary.conclusions[name]);
+    showTable();
+  } else {
+    for (const [title, texts] of DATA.rows[page])
+      addRow(title, (cell, name) => cell.innerHTML = texts[name], { Strengths: "good", Limits: "bad" }[title]);
+  }
+  if (page === "overview") {
+    addRow("", (cell, name) => cell.innerHTML = `<div class="code">${DATA.first[name].code.join("\n")}</div>`);
+    addRow("First chart", (cell, name) => {
+      cell.className = "chart";
+      unpack(DATA.first[name].chart).then(html => cell.innerHTML = html);
+    });
+  }
+  // Links open in the whole window; addresses of this website start where the website starts
+  const start = host.location.pathname.split("/site/")[0];
+  for (const link of document.querySelectorAll(".cell a")) {
+    const address = link.getAttribute("href");
+    if (address.startsWith("/site/")) { link.href = start + address; link.target = "_top"; }
+    else link.target = "_blank";
+  }
+  if (clicked) host.history.replaceState(host.history.state, "", KEY + [page, ...chosen].join(","));
+}
+
+$("status").innerHTML = DATA.summary.status;
+$("swap").onclick = () => { chosen.reverse(); show(true); };
+$("different").onchange = showTable;
+show();
+
+// Follow the page: a link to another comparison, light or dark colours, and a frame as high as its content
+const follow = () => { const choice = read(); if (choice) { [page, ...chosen] = choice; show(); } };
+host.addEventListener("hashchange", follow);
+window.addEventListener("pagehide", () => host.removeEventListener("hashchange", follow));
+const theme = () => root.classList.toggle("dark", host.document.documentElement.classList.contains("dark"));
+theme();
+new MutationObserver(theme).observe(host.document.documentElement, { attributes: true, attributeFilter: ["class"] });
+new ResizeObserver(() => {
+  if (document.body.clientWidth) window.frameElement.style.height = document.body.offsetHeight + 4 + "px";
+}).observe(document.body);
+</script>
+</body>
+</html>
