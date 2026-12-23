@@ -13,9 +13,9 @@ downloads:
 % The code on this page, and most of the text about it, comes from notebooks/05_bokeh.ipynb.
 % Edit the notebook for these parts, not this page.
 
-This page builds the four views of the astronaut dashboard: the data is prepared, each view gets its own drawing function, and the views are then combined into one figure. The page has the same title and structure as in the [Matplotlib chapter](../1-matplotlib/2-part1-static-dashboard.md), so the code can be compared tab by tab. With Bokeh, however, the dashboard is not static: every chart reacts to the mouse, but the charts are not connected yet.
+This page builds the four views of the astronaut dashboard: the data is prepared, each view gets its own drawing function, and the views are then combined into one figure. The page has the same title and structure in every chapter, so the code can be compared tab by tab, for example with [Plotly](../3-plotly/2-part1-static-dashboard.md), the closest relative of Bokeh. Despite the title, the dashboard is not static: every chart reacts to the mouse, but the charts are not connected yet.
 
-:::{hint} What Bokeh changes compared with Matplotlib
+:::{hint} What is special about Bokeh
 :class: dropdown
 ```{embed} #bokeh-static-comparison
 ```

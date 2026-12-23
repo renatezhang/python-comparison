@@ -17,7 +17,7 @@ Plotly draws **interactive charts in the web browser**. Tooltips, zoom and a cli
 
 :::{note} When to use Plotly
 * **Good choice:** an interactive chart for a website or a colleague, saved as a single file; a quick look at your data in which single points can be identified.
-* **Better alternatives:** [Matplotlib](../1-matplotlib/1-overview.md) or [Seaborn](../2-seaborn/1-overview.md) for figures in a paper; Altair for charts that react to each other on a web page.
+* **Better alternatives:** [Matplotlib](../1-matplotlib/1-overview.md) or [Seaborn](../2-seaborn/1-overview.md) for figures in a paper; [Altair](../4-altair/1-overview.md) for charts that react to each other on a web page.
 * All five libraries are compared in the [overview](../0-general-comparison/1-overview.md).
 :::
 

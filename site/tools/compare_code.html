@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  /* The same colours as in live_code.html */
+  :root { --bg: #ffffff; --code: #f8fafc; --text: #1c1917; --muted: #57534e; --line: #d6d3d1; --accent: #1d4ed8;
+          --keyword: #1d4ed8; --string: #b91c1c; --comment: #15803d; --number: #0f766e; --by-hand: #fff2cc; --built-in: #d9ead3; --example: #cfe2f3; }
+  :root.dark { --bg: #1c1917; --code: #171717; --text: #e7e5e4; --muted: #a8a29e; --line: #44403c; --accent: #60a5fa;
+          --keyword: #7dabf0; --string: #e59f7b; --comment: #7fb069; --number: #8fd0bf; --by-hand: #4a3a10; --built-in: #1e3a22; --example: #1b3550; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, sans-serif; }
+  button, select { font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 4px; cursor: pointer; }
+  button { padding: 3px 10px; }
+  button:hover, select:hover { border-color: var(--muted); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #features { display: grid; gap: 8px; padding: 2px; }
+  #features > div { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  #features b { flex: 0 0 175px; }
+  #features button { font-size: 14px; }
+  #features [aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 600; }
+
+  /* Two columns; every row holds the same part of both libraries, so that the parts stay level */
+  #sides { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 16px; margin-top: 16px; padding: 2px; }
+  #sides > * { min-width: 0; }
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+  .head select { font-size: 17px; font-weight: 700; padding: 4px 8px; }
+  .head span, .note, #same { color: var(--muted); font-size: 14px; }
+  .bar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
+  .code { border: 1px solid var(--line); border-left: 4px solid var(--accent); background: var(--code); overflow: auto; max-height: 520px;
+          counter-reset: line; padding: 6px 0; font: 12.5px/1.5 ui-monospace, Menlo, Consolas, monospace; }
+  .code div { counter-increment: line; position: relative; min-height: 1.5em; padding-right: 6px; white-space: pre-wrap; overflow-wrap: anywhere;
+              padding-left: calc(3.4em + var(--indent)); text-indent: calc(-1 * var(--indent)); }
+  .code div::before { content: counter(line); position: absolute; left: 0; width: 2.4em; text-align: right; text-indent: 0; color: var(--muted); }
+  .code .by-hand { background: var(--by-hand); }
+  .code .built-in { background: var(--built-in); }
+  .code .example { background: var(--example); }
+  .fade .code .same { opacity: 0.35; }
+  .code.none { padding: 14px 16px; font: inherit; }
+  .code .k, .code .kn, .code .kc, .code .ow, .code .nb { color: var(--keyword); }
+  .code [class^="s"]:not(.same) { color: var(--string); }
+  .code .si, .code .si ~ .n { color: inherit; }
+  .code [class^="c"] { color: var(--comment); }
+  .code [class^="m"] { color: var(--number); }
+  details { font-size: 14px; border: 1px solid var(--line); border-radius: 4px; padding: 5px 12px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details ul { margin: 6px 0; padding-left: 18px; }
+  details p { margin: 6px 0; }
+  details code { font: 12.5px ui-monospace, Menlo, Consolas, monospace; background: var(--code); }
+  details .code { max-height: none; margin: 8px 0; }
+  h2 { font-size: 16px; margin: 6px 0 0; }
+  .chart img { display: block; width: 100%; height: auto; }
+  .chart pre { white-space: pre-wrap; margin: 0 0 6px; font: 12.5px/1.5 ui-monospace, Menlo, Consolas, monospace; }
+  .chart .note { margin: 4px 0 0; }
+  .chart b { display: none; }
+
+  /* Enlarged charts, and narrow screens: one below the other */
+  .large .chart { grid-column: 1 / -1; }
+  .large .chart b { display: block; }
+  @media (max-width: 640px) {
+    #features b { flex-basis: 100%; }
+    #sides { grid-template-columns: minmax(0, 1fr); }
+    #sides > [data-side="0"] { order: 1; }
+    #sides > .charts { order: 3; }
+    #sides > .chart { order: 4; }
+    #sides > [data-side="1"]:not(.chart) { order: 2; }
+    #enlarge { display: none; }
+    .chart b { display: block; }
+  }
+</style>
+</head>
+<body>
+<div id="features" role="group" aria-label="View or step"></div>
+<div id="sides">
+  <div class="bar"><button id="swap">⇄ Swap sides</button>
+    <label><input type="checkbox" id="fade"> Fade lines that are the same on both sides</label>
+    <span id="same" role="status"></span></div>
+  <div class="head" data-side="0"></div><div class="head" data-side="1"></div>
+  <details class="tips" data-side="0"></details><details class="tips" data-side="1"></details>
+  <div class="main" data-side="0"></div><div class="main" data-side="1"></div>
+  <details class="more" data-side="0"></details><details class="more" data-side="1"></details>
+  <div class="bar charts"><h2>Result</h2><button id="enlarge" aria-pressed="false">Enlarge charts</button></div>
+  <div class="chart" data-side="0"></div><div class="chart" data-side="1"></div>
+</div>
+<script>
+const DATA = __DATA__;
+__MARKERS__
+const $ = id => document.getElementById(id);
+const sides = $("sides"), root = document.documentElement, host = window.parent;
+const part = (name, side) => sides.querySelector(`.${name}[data-side="${side}"]`);
+const libraries = Object.keys(DATA.libraries);
+const features = DATA.groups.flatMap(([, group]) => Object.keys(group));
+
+// The choice is part of the web address (#compare=step3,plotly,altair), so that a comparison can be shared as a link
+const KEY = "#compare=";
+const read = () => {
+  const choice = decodeURIComponent(host.location.hash).startsWith(KEY)
+    ? decodeURIComponent(host.location.hash).slice(KEY.length).split(",") : [];
+  const known = features.includes(choice[0]) && libraries.includes(choice[1]) && libraries.includes(choice[2]) && choice[1] !== choice[2];
+  return known ? choice : null;
+};
+let [feature, ...chosen] = read() ?? DATA.start;
+let tipsOpen = false, moreOpen = false;
+
+for (const [title, group] of DATA.groups) {
+  const row = document.createElement("div"), name = document.createElement("b");
+  name.textContent = title;
+  row.append(name);
+  for (const [key, text] of Object.entries(group)) {
+    const button = document.createElement("button");
+    button.textContent = text;
+    button.dataset.feature = key;
+    button.onclick = () => { feature = key; show(true); };
+    row.append(button);
+  }
+  $("features").append(row);
+}
+
+for (const side of [0, 1]) {
+  const select = document.createElement("select"), count = document.createElement("span");
+  select.setAttribute("aria-label", side ? "Library on the right" : "Library on the left");
+  for (const name of libraries) select.add(new Option(DATA.libraries[name].title, name));
+  select.onchange = () => {
+    if (select.value === chosen[1 - side]) chosen.reverse();  // already on the other side: swap
+    else chosen[side] = select.value;
+    show(true);
+  };
+  part("head", side).append(select, count);
+}
+
+/** The code as lines, with the colours of code_markers.mjs. */
+function codeBox({ text, html }) {
+  const box = document.createElement("div");
+  box.className = "code";
+  box.tabIndex = 0;  // so that the keyboard can scroll it
+  const lines = text.split("\n");
+  html.forEach((line, i) => {
+    const row = document.createElement("div");
+    row.innerHTML = line || " ";
+    // A line that is too long continues below, a little further to the right than it starts
+    row.style.setProperty("--indent", lines[i].length - lines[i].trimStart().length + 4 + "ch");
+    box.append(row);
+  });
+  for (const [marker, name] of [["# [by hand]", "by-hand"], ["# [built in]", "built-in"], [EXAMPLE, "example"]])
+    for (const number of markedLines(text, marker)) box.children[number - 1].classList.add(name);
+  return box;
+}
+
+/** Pairs of lines that are the same on both sides, in the same order (longest common subsequence). */
+function sameLines(a, b) {
+  const length = Array.from({ length: a.length + 1 }, () => new Uint16Array(b.length + 1));
+  for (let i = a.length - 1; i >= 0; i--)
+    for (let j = b.length - 1; j >= 0; j--)
+      length[i][j] = a[i] === b[j] ? length[i + 1][j + 1] + 1 : Math.max(length[i + 1][j], length[i][j + 1]);
+  const pairs = [];
+  for (let i = 0, j = 0; i < a.length && j < b.length;) {
+    if (a[i] === b[j]) pairs.push([i++, j++]);
+    else if (length[i + 1][j] >= length[i][j + 1]) i++;
+    else j++;
+  }
+  return pairs;
+}
+
+async function unpack(text) {
+  const bytes = Uint8Array.from(atob(text), letter => letter.charCodeAt(0));
+  return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
+}
+
+function show(clicked = false) {
+  for (const button of $("features").querySelectorAll("button"))
+    button.setAttribute("aria-pressed", button.dataset.feature === feature);
+  const contents = chosen.map(name => DATA.libraries[name].features[feature]);
+  const withoutCode = contents.some(content => !content.code);  // then the tips explain why
+  contents.forEach((content, side) => {
+    const [select, count] = part("head", side).children;
+    const { title } = DATA.libraries[chosen[side]];
+    select.value = chosen[side];
+    count.textContent = content.code ? `${content.code.count} line${content.code.count === 1 ? "" : "s"} of code` : "no code needed";
+
+    const tips = part("tips", side), main = part("main", side), more = part("more", side), chart = part("chart", side);
+    tips.innerHTML = "<summary>Coding tips</summary>" + content.tips;
+    tips.open = tipsOpen || withoutCode;
+    main.replaceChildren();
+    if (content.code) main.append(codeBox(content.code));
+    else main.innerHTML = '<div class="code none">This step has no code of its own. The coding tips explain why.</div>';
+    if (content.note) main.insertAdjacentHTML("beforeend", `<div class="note">${content.note}</div>`);
+
+    more.hidden = !content.example;
+    more.innerHTML = "<summary>Example selection for the result below</summary>";
+    if (content.example) more.append(codeBox(content.example));
+    more.open = moreOpen;
+
+    const now = chart.dataset.now = `${feature} ${chosen[side]}`;
+    if (chart.dataset.shown !== now) unpack(content.chart).then(html => {
+      if (chart.dataset.now !== now) return;  // another choice was made in the meantime
+      chart.dataset.shown = now;
+      chart.innerHTML = `<b>${title}</b>${html}<p class="note">${content.chartNote}</p>`;
+    });
+  });
+
+  // Lines that are the same on both sides (empty lines do not count)
+  const rows = [0, 1].map(side => contents[side].code ? [...part("main", side).querySelector(".code").children] : []);
+  const texts = contents.map(content => content.code ? content.code.text.split("\n").map(line => line.trimEnd()) : []);
+  const filled = texts.map(lines => lines.filter(Boolean).length);
+  let same = 0;
+  for (const [i, j] of sameLines(...texts)) {
+    rows[0][i].classList.add("same");
+    rows[1][j].classList.add("same");
+    if (texts[0][i]) same++;
+  }
+  $("same").textContent = withoutCode ? "" : same === filled[0] && same === filled[1] ? "The code is the same on both sides."
+    : `${same || "No"} line${same === 1 ? " is" : "s are"} the same.`;
+
+  if (clicked) host.history.replaceState(host.history.state, "", KEY + [feature, ...chosen].join(","));
+}
+
+// Opening the tips or the example of one library opens them for both, so that they stay level
+for (const [name, keep] of [["tips", open => tipsOpen = open], ["more", open => moreOpen = open]])
+  for (const side of [0, 1]) part(name, side).addEventListener("click", event => {
+    if (!event.target.closest("summary")) return;
+    event.preventDefault();
+    const open = !part(name, side).open;
+    keep(open);
+    for (const each of [0, 1]) part(name, each).open = open;
+  });
+
+$("swap").onclick = () => { chosen.reverse(); show(true); };
+$("fade").onchange = () => sides.classList.toggle("fade", $("fade").checked);
+$("enlarge").onclick = () => {
+  const large = sides.classList.toggle("large");
+  $("enlarge").textContent = large ? "Show charts side by side" : "Enlarge charts";
+  $("enlarge").setAttribute("aria-pressed", large);
+};
+show();
+
+// Follow the page: a link to another comparison, light or dark colours, and a frame as high as its content
+const follow = () => { const choice = read(); if (choice) { [feature, ...chosen] = choice; show(); } };
+host.addEventListener("hashchange", follow);
+window.addEventListener("pagehide", () => host.removeEventListener("hashchange", follow));
+const theme = () => root.classList.toggle("dark", host.document.documentElement.classList.contains("dark"));
+theme();
+new MutationObserver(theme).observe(host.document.documentElement, { attributes: true, attributeFilter: ["class"] });
+new ResizeObserver(() => {
+  if (document.body.clientWidth) window.frameElement.style.height = document.body.offsetHeight + 4 + "px";
+}).observe(document.body);
+</script>
+</body>
+</html>

@@ -12,7 +12,7 @@ project:
   # Cells tagged "skip-execution" are not run during the build: Part 2 of the Matplotlib
   # and Seaborn notebooks opens a separate window, which cannot run on a build server.
   toc:
-    # The first entry (the home page) cannot have pages under it, so the three
+    # The first entry (the home page) cannot have pages under it, so the four
     # comparison pages form their own group in the menu.
     - file: site/index.md
     - title: 0 · General comparison
@@ -20,6 +20,7 @@ project:
         - file: site/0-general-comparison/1-overview.md
         - file: site/0-general-comparison/2-scatterplot.md
         - file: site/0-general-comparison/3-dashboard.md
+        - file: site/0-general-comparison/4-code-comparison.md
     - title: 1 · Matplotlib
       children:
         - file: site/1-matplotlib/1-overview.md

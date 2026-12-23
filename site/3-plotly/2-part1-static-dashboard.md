@@ -13,9 +13,9 @@ downloads:
 % The code on this page, and most of the text about it, comes from notebooks/03_plotly.ipynb.
 % Edit the notebook for these parts, not this page.
 
-This page builds the four views of the astronaut dashboard: the data is prepared, each view gets its own drawing function, and the views are then combined into one figure. The page has the same title and structure as in the [Matplotlib chapter](../1-matplotlib/2-part1-static-dashboard.md), so the code can be compared tab by tab. With Plotly, however, the figure is not static: every chart reacts to the mouse, but the charts are not connected yet.
+This page builds the four views of the astronaut dashboard: the data is prepared, each view gets its own drawing function, and the views are then combined into one figure. The page has the same title and structure in every chapter, so the code can be compared tab by tab, for example with [Altair](../4-altair/2-part1-static-dashboard.md), the closest relative of Plotly. Despite the title, the figure is not static: every chart reacts to the mouse, but the charts are not connected yet.
 
-:::{hint} What Plotly changes compared with Matplotlib
+:::{hint} What is special about Plotly
 :class: dropdown
 ```{embed} #plotly-static-comparison
 ```

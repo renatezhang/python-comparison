@@ -139,7 +139,7 @@ show_dashboard("03_plotly_dashboard.html", title="Interactive dashboard built wi
 ```
 
 :::{note} How to read the code
-On this page, the last lines of each code box (blue) make a selection in code, so that the dashboard starts with it. Change these lines and press Run to see another selection. Unlike on the Matplotlib and Seaborn pages, the result also reacts to the mouse.
+On this page, the last lines of each code box (blue) make a selection in code, so that the dashboard starts with it. Change these lines and press Run to see another selection. The result also reacts to the mouse.
 ```{embed} #plotly-how-to-read-code
 ```
 

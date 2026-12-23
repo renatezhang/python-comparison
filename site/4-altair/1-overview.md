@@ -28,7 +28,7 @@ In Altair (full name: Vega-Altair), charts are **described instead of drawn**: t
     * Short code: the interaction is part of the chart description, and no code has to react to the mouse.
     * Altair counts, groups and stacks the data itself.
 * **Limits**
-    * Only the interactions that Altair offers are possible, and the layout can be controlled less than in Matplotlib.
+    * Only the interactions that Altair offers are possible, and the layout can be controlled less than in Plotly or Bokeh.
     * Slow with large data: tables of more than 5,000 rows are refused until a setting is changed.
     * The web page contains all data, readable by anyone who opens it.
 

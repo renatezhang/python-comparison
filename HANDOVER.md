@@ -14,7 +14,7 @@ A public website that replaces the video tutorials. The slides are a download: a
 myst.yml                     configuration and menu
 site/
   index.md                   Home
-  0-general-comparison/      1-overview, 2-scatterplot, 3-dashboard
+  0-general-comparison/      1-overview, 2-scatterplot, 3-dashboard, 4-code-comparison
   1-matplotlib/              1-overview, 2-part1-static-dashboard, 3-part2-linked-views,
                              4-sharing-data-and-download, 5-summary
   2-seaborn/                 the same five pages
@@ -27,6 +27,7 @@ site/
   tools/                     live_code.py + .html (live code boxes), embed_dashboard.py (saved dashboards, videos),
                              code_markers.mjs (plugin: colours for "# [by hand]", "# [built in]" and "# [example]";
                              "# [example]" colours everything up to the end of the code box),
+                             compare_code.py + .html (two libraries side by side, on the page "Code comparison"),
                              make_downloads.py (builds the ZIP files with the notebooks),
                              make_llm_context.py + llm-context/ (builds the ZIP file for the reader's personal LLM)
 notebooks/                   00_scatterplot, 01_matplotlib ... 05_bokeh: the source of code and most text
@@ -57,6 +58,16 @@ docs/                        background notes, not on the website
 * **After every change to a notebook, a page of the website, `common/`, `data/` or `requirements.txt`:** `python site/tools/make_llm_context.py`.
 * **Written by hand:** the four texts and the code examples in `site/tools/llm-context/`. Everything else comes from the notebooks and pages. If `examples.py` changes, run its blocks again with a small table (columns `x`, `y`, `z`, `group`).
 * **When statements about a library change:** also check "Facts that are often confused" in `00_start-here.md`.
+
+## Code comparison page
+
+* **What it is:** `site/0-general-comparison/4-code-comparison.md` shows the code of two libraries side by side, for the same view (Part 1) or step (Part 2), with coding tips and the resulting chart. Readers choose the feature and both libraries.
+* **Where it comes from:** `site/tools/compare_code.py` finds code, tips and example lines by the labels of the notebook cells (`<library>-scatter`, `<library>-step3`, `<library>-step3-intro`, `<library>-step3-example` ...). Keep these labels the same in all notebooks. The charts are drawn with `expected_result` during the build (about 40 seconds).
+* **After changing a notebook:** as for the live boxes, run `jupyter book clean --execute -y` and restart.
+* **Link to one comparison:** `/site/general-comparison/code-comparison#compare=step3,plotly,altair`. Names of the views: `scatter`, `line`, `bar`, `hist`, `layout`, `static-dashboard`; of the steps: `step1` to `step6`.
+* **Not shown:** the cells for the data and the shared functions of Altair (`altair-helpers`) and Bokeh (`bokeh-figure`). The functions for stacked bars are shown with the bar chart.
+* **Line counts:** without empty lines and comments, but with the descriptions of functions, which fits the counts on the Dashboard Preview page.
+* **Example selections** differ between the libraries, because the example cells do.
 
 ## Structure of a library chapter
 
@@ -137,6 +148,7 @@ docs/                        background notes, not on the website
 * **Terms for linked views** (defined on the general overview page): *linked highlighting* = the same data points are marked in several charts; *cross-filtering* = the other charts are recalculated for the selection. "Not possible" is only for what needs JavaScript or a server; what an additional package can do in a running notebook is "extra package needed" (dashboard table) or "Suggested workaround" (summary tables).
 * **Page titles with a colon** need quotation marks.
 * **Tabs inside tabs do not work.**
+* **Comparisons between libraries:** Seaborn is compared with Matplotlib. Plotly, Altair and Bokeh are not: their section "What is special about …" (`<library>-static-comparison`) first names what stands out among all five, then compares with the closest relative (Plotly ↔ Altair, Bokeh → Plotly). In these three chapters, Matplotlib and Seaborn appear only as a recommendation, for example for figures in a paper.
 * **Writing:** precise, neutral, academic English; concise bullets. Ask before making changes when a request is ambiguous.
 
 ## Working notes for Claude
