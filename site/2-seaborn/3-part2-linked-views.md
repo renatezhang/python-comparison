@@ -15,7 +15,7 @@ downloads:
 
 This page connects the four views: a selection in one of them updates the others. It shows what the linked dashboard can do and builds it in six steps. The code can be changed and run on the page; it then draws a picture instead of opening the interactive window.
 
-:::{error} Seaborn adds no interaction, and there is no interactive dashboard on this page
+:::{caution} Seaborn adds no interaction, and there is no interactive dashboard on this page
 **Seaborn has no interaction of its own.** The linked views use the same code as in [Matplotlib](../1-matplotlib/3-part2-linked-views.md), and they have the same limit: an interactive chart cannot be saved as a web page (HTML). It works only while Python is running, so a website can show only a picture or a recording. This is the main weakness of Seaborn. Altair, in comparison, shows the same linked dashboard directly on a web page, without Python (see [Dashboard Preview](../0-general-comparison/3-dashboard.md)).
 :::
 
@@ -50,7 +50,6 @@ show_video("matplotlib-demo.mp4", title="Screen recording of the linked dashboar
 :class: wide
 
 ::::::{dropdown} Preview: six cards, one per step
-:open:
 ```{embed} #seaborn-linked-interactions
 ```
 

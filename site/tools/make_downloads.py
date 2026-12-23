@@ -20,6 +20,9 @@ CHAPTERS = {
                            ["matplotlib", "seaborn", "plotly", "altair", "bokeh"]),
     "matplotlib": ("Matplotlib", "01_matplotlib.ipynb", ["matplotlib"]),
     "seaborn": ("Seaborn", "02_seaborn.ipynb", ["matplotlib", "seaborn"]),
+    "plotly": ("Plotly", "03_plotly.ipynb", ["plotly"]),
+    "altair": ("Altair", "04_altair.ipynb", ["altair"]),
+    "bokeh": ("Bokeh", "05_bokeh.ipynb", ["bokeh"]),
 }
 
 README = """\

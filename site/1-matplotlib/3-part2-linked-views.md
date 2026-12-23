@@ -15,7 +15,7 @@ downloads:
 
 This page connects the four views: a selection in one of them updates the others. It shows what the linked dashboard can do and builds it in six steps. The code can be changed and run on the page; it then draws a picture instead of opening the interactive window.
 
-:::{error} Why there is no interactive dashboard on this page
+:::{caution} Why there is no interactive dashboard on this page
 **Matplotlib cannot save an interactive chart as a web page (HTML).** Its interaction works only while Python is running, so a website can show only a picture or a recording. This is a main weakness of Matplotlib. Altair, in comparison, shows the same linked dashboard directly on a web page, without Python (see [Dashboard Preview](../0-general-comparison/3-dashboard.md)).
 :::
 
@@ -49,7 +49,6 @@ show_video("matplotlib-demo.mp4", title="Screen recording of the linked dashboar
 :class: wide
 
 ::::::{dropdown} Preview: six cards, one per step
-:open:
 ```{embed} #matplotlib-linked-interactions
 ```
 

@@ -2,7 +2,7 @@
 
 Status: 23 December 2026. Read this together with `CLAUDE.md` (notebook rules) before continuing.
 
-**State:** the general comparison and the Matplotlib and Seaborn chapters exist as complete drafts. Matplotlib is the model for the other three chapters (Plotly, Altair, Bokeh), which are still to be written (see "Open items").
+**State:** the general comparison and the five library chapters exist as complete drafts.
 
 ## Goal
 
@@ -18,13 +18,17 @@ site/
   1-matplotlib/              1-overview, 2-part1-static-dashboard, 3-part2-linked-views,
                              4-sharing-data-and-download, 5-summary
   2-seaborn/                 the same five pages
+  3-plotly/                  the same five pages
+  4-altair/                  the same five pages
+  5-bokeh/                   the same five pages
   images/, downloads/        pictures; slides (PDF) and notebooks (ZIP)
   demo-videos/               screen recordings (.mov original, .mp4 for the website)
   style.css, sidebar-footer.md
   tools/                     live_code.py + .html (live code boxes), embed_dashboard.py (saved dashboards, videos),
                              code_markers.mjs (plugin: colours for "# [by hand]", "# [built in]" and "# [example]";
                              "# [example]" colours everything up to the end of the code box),
-                             make_downloads.py (builds the ZIP files with the notebooks)
+                             make_downloads.py (builds the ZIP files with the notebooks),
+                             make_llm_context.py + llm-context/ (builds the ZIP file for the reader's personal LLM)
 notebooks/                   00_scatterplot, 01_matplotlib ... 05_bokeh: the source of code and most text
 common/, data/               shared code and data
 apps/                        dashboards saved by the "Sharing" cells of notebooks 03, 04 and 05
@@ -46,6 +50,13 @@ docs/                        background notes, not on the website
 * A notebook does not run on its own: it needs `common/` and `data/` in the folder above it. The website therefore offers one ZIP file per chapter (`site/downloads/<chapter>-notebook.zip`) with the notebook, the shared files it uses, `requirements.txt` and `README.txt`.
 * **After every change to a notebook, `common/` or `data/`:** `python site/tools/make_downloads.py`. Otherwise, the download is older than the website.
 * **A new chapter:** add a line to `CHAPTERS` in this script.
+
+## ZIP file for the reader's personal LLM
+
+* **What it is:** `site/downloads/python-dataviz-llm-context.zip`, offered on the home page ("Context for your personal LLM"). It holds the course as plain Markdown: `all-in-one.md`, the same content in single files, and `README.txt` for the reader. The reader chooses how the LLM helps: A complete code, B step by step, C explanation only.
+* **After every change to a notebook, a page of the website, `common/`, `data/` or `requirements.txt`:** `python site/tools/make_llm_context.py`.
+* **Written by hand:** the four texts and the code examples in `site/tools/llm-context/`. Everything else comes from the notebooks and pages. If `examples.py` changes, run its blocks again with a small table (columns `x`, `y`, `z`, `group`).
+* **When statements about a library change:** also check "Facts that are often confused" in `00_start-here.md`.
 
 ## Structure of a library chapter
 
@@ -76,6 +87,36 @@ docs/                        background notes, not on the website
 * **Live boxes:** need `packages=["matplotlib", "seaborn"]`.
 * **Screen recording:** the Matplotlib one, which the caption says.
 
+**The Plotly chapter** has the same structure; its labels start with `plotly-`. Differences:
+
+* **Part 1 page:** the finished figure, the empty layout and the whole dashboard have a fixed size. They are shown with `expected_result(..., packages=["plotly"])`, which scales them down to the page; the single charts are embedded as usual. The three functions for stacked bars have a cell of their own (`plotly-stacking`), shown in the tab *Bar chart*.
+* **Part 2 page:** the red card explains that a selection does not update the other charts. The dashboard itself (`apps/03_plotly_dashboard.html`) replaces the screen recording.
+* **Steps 4 and 5 have no code cell,** only `plotly-stepN-intro` and `plotly-stepN-example`. `STEPS` on the page therefore holds Steps 1, 2, 3 and 6.
+* **Example cells** work on a copy (`example`), so that the saved dashboard never contains an example selection. The code boxes react to the mouse.
+* **Pictures of the cards** (`site/images/plotly-card-*.png`) are screenshots, because Plotly cannot save pictures without an additional package. Make them again after changing colours or layout: `brushing` (Step 2 example), `click` (U.S.S.R/Russia double-clicked), `linked` (Step 4 example), `tooltip` (longest mission), `reset` (the button).
+* **The "Sharing" cell** is tagged `skip-execution`, so that building the website does not write to `apps/`. After changing the dashboard, run the notebook to save it again.
+
+**The Altair chapter** has the same structure; its labels start with `altair-`. Differences:
+
+* **Notebook:** `build_dashboard` was split into one function per view (`draw_scatter`, `draw_line`, `draw_bar`, `draw_hist`, `draw_legends`, `arrange`). The same functions draw Part 1 and Part 2: they accept a dictionary `selections`, which is empty in Part 1.
+* **Part 1 page:** one more section, "Helper functions" (`altair-helpers`, `altair-helpers-intro`). The empty layout and the whole dashboard are shown with `expected_result(..., packages=["altair"])`.
+* **Part 2 page:** a green card (the complete dashboard works on the page) replaces the caution card at the top; the caution card with the main weakness follows below the dashboard (`apps/04_altair_dashboard.html`).
+* **Steps 4 and 5 have no code cell,** as in the Plotly chapter.
+* **Example cells** build a dashboard of their own, with `start` values (for example `brush_selection({"x": [1995, 2010], "y": [100, 300]})`). The examples of Steps 1 to 3 use only the selections up to their step; in the example of Step 1, the Reset button has no effect yet.
+* **Size of the charts:** Python does not know the size of an Altair chart. `live_code.py` marks it with `measure`, and `embed_dashboard.py` and `live_code.html` measure it in the browser and scale it down to the page.
+* **Pictures of the cards** (`site/images/altair-card-*.png`) are screenshots at double resolution. Make them again after changing colours or layout: `brushing` (Step 2 example), `click` (U.S.S.R/Russia and commander), `linked` (Step 4 example), `tooltip` (longest mission), `reset` (the button).
+* **The "Sharing" cell** is tagged `skip-execution`, as in the Plotly notebook.
+
+**The Bokeh chapter** has the same structure; its labels start with `bokeh-`. Differences:
+
+* **Data and style:** a third cell, `bokeh-figure` (an empty chart in the shared style, `add_zoom`), belongs to every `setup` on the pages (`STYLE`).
+* **Part 1 page:** all charts have a fixed size and are drawn with `expected_result(..., packages=["bokeh"])`. Only the first chart on the overview page is embedded, from `00_scatterplot.ipynb`.
+* **Part 2 page:** the card explains that the linked dashboard needs a Bokeh server. A recording replaces it (`site/demo-videos/bokeh-demo.mp4`, made by a script that operates the real dashboard; there is no `.mov`).
+* **Step 5 has no code cell.** `STEPS` on the page therefore holds Steps 1, 2, 3, 4 and 6. The code that starts the server (`bokeh-linked-dashboard`, tagged `skip-execution`) is shown in the tab of Step 6, without a Run button.
+* **Example cells** build a dashboard of their own and show it without a server: tooltips work, the other interactions do not.
+* **Pictures of the cards** (`site/images/bokeh-card-*.png`) are screenshots: `brushing` and `linked` ("All selections together"), `click` (Step 4 example, bar chart), `tooltip` (Gagarin, Part 1), `reset` (Step 6 example). Make them again after changing colours or layout.
+* **The "Sharing" cell** is tagged `skip-execution`, as in the Plotly notebook.
+
 **Part 1 and Part 2 of the notebooks:** Part 1 holds everything that works in a single chart without a server (tooltips, zoom, pan); Part 2 holds the linked views and everything that needs a server or a running Python (all interaction in Matplotlib and Seaborn).
 
 ## Conventions
@@ -86,13 +127,14 @@ docs/                        background notes, not on the website
 * **Introduction:** every page starts with one or two sentences on what it shows, before the first card, table or figure.
 * **Titles:** a labelled text cell must not start with its own title; put the title in a separate cell above, without a label. Exception: the texts of the preview cards start with the name of the interaction and its step.
 * **Embedding:** ```` ```{embed} #label ````; `:remove-input: true` (chart only), `:remove-output: true` (code only).
-* **Live code box:** a `{code-cell}` with `:tags: [remove-input]` that calls `live_code(notebook, [labels], setup=[labels], title=..., packages=[...])`. With `before=[labels]`, these cells run again before every run (needed when the box changes their figure or variables, as in Part 2). `expected_result(...)` takes the same arguments without `title` and draws the result during the build, for cells tagged `skip-execution`; `crop=(left, top, right, bottom)` shows a part of the picture, as in the preview cards. The first one on a page starts with `import sys; sys.path.append("../tools")`, and the page needs `kernelspec` in its header.
+* **Live code box:** a `{code-cell}` with `:tags: [remove-input]` that calls `live_code(notebook, [labels], setup=[labels], title=..., packages=[...])`. With `before=[labels]`, these cells run again before every run (needed when the box changes their figure or variables, as in Part 2). `expected_result(...)` takes the same arguments without `title` and draws the result during the build, for cells tagged `skip-execution`; `crop=(left, top, right, bottom)` shows a part of the picture, as in the preview cards. Other libraries than Matplotlib need `packages=[...]`; interactive Plotly, Altair and Bokeh charts stay interactive. The first one on a page starts with `import sys; sys.path.append("../tools")`, and the page needs `kernelspec` in its header.
 * **Width:** text always has the normal width. `:class: wide` goes around content that does not fit (long code, live dashboards, the five cards); `style.css` keeps notes and closed fold-outs inside it at text width. Do not use the theme's `col-page-right`: it folds up the "Contents" list.
 * **Tables with equal columns:** `:class: equal-columns`.
 * **Colour markers in the code:** `# [by hand]` (yellow: another library does this by itself), `# [built in]` (green: the library provides it), `# [example]` (blue: lines to change and run). `# [example]` colours everything up to the end of the box, so the example comes last.
 * **Cards:** `attention` marks placeholders only; `error` (red) marks the main weakness of a library; `note` (blue) gives instructions.
 * **Videos:** `show_video` in `site/tools/embed_dashboard.py`. A `{figure}` would play the video in an endless loop without a pause button.
 * **Wording:** as few technical terms as possible in the text for readers; function names belong in the coding tips.
+* **Terms for linked views** (defined on the general overview page): *linked highlighting* = the same data points are marked in several charts; *cross-filtering* = the other charts are recalculated for the selection. "Not possible" is only for what needs JavaScript or a server; what an additional package can do in a running notebook is "extra package needed" (dashboard table) or "Suggested workaround" (summary tables).
 * **Page titles with a colon** need quotation marks.
 * **Tabs inside tabs do not work.**
 * **Writing:** precise, neutral, academic English; concise bullets. Ask before making changes when a request is ambiguous.
@@ -103,20 +145,21 @@ docs/                        background notes, not on the website
 * The built-in browser cannot load images and chart data from port 3100. To see complete pages, copy the repository and `_build/templates` to the cloud workspace and run `jupyter-book start --execute` there.
 * In the cloud workspace, jsDelivr is blocked, so the live boxes cannot run Python there. Their code can be tested with `expected_result`, which uses the same functions.
 * The live boxes use Pyodide 314.0.8 from jsDelivr. Altair (6.0.0), Bokeh (3.9.0) and Matplotlib (3.10.8) are slightly older there than in `requirements.txt`; Seaborn and Plotly have the course version.
-* The slides are Google Slides (`…/data visualization/*.gslides`). The Matplotlib and Seaborn slides are finished; the Seaborn deck is a copy of the Matplotlib deck with its own text and charts, which is also the way to make the next ones. The Altair slides still contain Matplotlib's text, and probably also those of Plotly and Bokeh; their text has to be written.
+* The slides are Google Slides (`…/data visualization/*.gslides`). All slides are finished; each deck is a copy of the previous one with its own text and charts. The decks for Altair and Bokeh are `04_altair (new)` and `05_bokeh (new)`; the old `04_altair` and `05_bokeh` are outdated.
+* **Pictures in the slides:** Google Slides accepts only pictures with a web address. Put them into a PowerPoint file, upload it to Drive as Google Slides, use the `contentUrl` of its pictures, and delete the file afterwards.
 
 ## Open items
 
-1. **Chapters** for Plotly, Altair and Bokeh. With each chapter, move the long "Sharing" text from the notebook to the page and shorten the notebook, as done for Matplotlib and Seaborn. The home page already links to `3-plotly/1-overview.md` and so on; these links are broken until the pages exist.
+1. **Chapters:** all five are drafted; they still have to be read and corrected.
 2. **Screen recordings** for the Part 2 pages of the other chapters, where needed. The Seaborn page shows the Matplotlib recording; replace it if a recording of its own is wanted. As for Matplotlib: save the original in `site/demo-videos/`, make an `.mp4` copy (cropped, 1600 px wide) and show it with `show_video` from `site/tools/embed_dashboard.py`.
 3. **Pictures of the dashboards** (`site/images/dashboard-matplotlib.svg`, `dashboard-seaborn.svg`) are exported by hand: `fig.savefig("../site/images/dashboard-….svg")` after the Part 1 cell.
-4. **Slides for Plotly, Altair and Bokeh:** still to be written. Save each PDF as `site/downloads/<library>-slides.pdf` and add it to `downloads:` in the header of the chapter's pages. The linked charts of Bokeh need about 150 lines; the Matplotlib and general comparison slides still say 155.
-5. **"Part 1: Static dashboard"** is no longer static in the Plotly, Altair and Bokeh notebooks; possible new name: "Part 1: Separate views".
+4. **Slides:** after changing a deck, save its PDF as `site/downloads/<library>-slides.pdf`. Line counts used on the website and in the decks: Plotly notebook about 175, Altair notebook about 235 (without comments, examples and the cells that only show one chart), linked charts of Bokeh about 150.
+5. **"Part 1: Static dashboard"** is no longer static in the Plotly, Altair and Bokeh notebooks; possible new name: "Part 1: Separate views". The Plotly and Altair pages keep the common title and explain it in their introduction.
 6. **Numbering:** "0 · General comparison", "1 · Matplotlib" and "1. / 2. / 3." for the pages.
-7. **Bokeh quote on Home** does not match docs.bokeh.org any more.
+7. **Bokeh:** open Part 2 of `05_bokeh.ipynb` once in JupyterLab or VS Code. The dashboard was tested on a Bokeh server in Chrome, but not inside a notebook.
 8. **Publishing:** GitHub Pages planned (`jupyter book init --gh-pages`); the workflow must install `requirements.txt`, use Python 3.15, build with `--execute`, and set `BASE_URL`.
 9. **`common/occupations.py`** is not used at present (texts for possible tooltips in the bar chart).
-10. **Still to be tested by hand:** press Run in the Part 2 code boxes in a browser, and run Part 2 and the section "Selections in code" of `01_matplotlib.ipynb` and `02_seaborn.ipynb` with the dashboard window open.
+10. **Still to be tested by hand:** press Run in the code boxes of the Plotly, Altair and Bokeh pages and in the Part 2 code boxes in a browser, and run Part 2 and the section "Selections in code" of `01_matplotlib.ipynb` and `02_seaborn.ipynb` with the dashboard window open.
 11. **`site/demo-videos/matplotlib-demo.mov`** (18 MB) is not needed by the website; consider keeping it outside the repository.
 12. **Link to the GitHub repository:** add it to the website once the repository is public.
 13. **Optional:** simpler wording for the coding tips of Part 2 (Step 1 first).

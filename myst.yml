@@ -34,12 +34,39 @@ project:
         - file: site/2-seaborn/3-part2-linked-views.md
         - file: site/2-seaborn/4-sharing-data-and-download.md
         - file: site/2-seaborn/5-summary.md
+    - title: 3 · Plotly
+      children:
+        - file: site/3-plotly/1-overview.md
+        - file: site/3-plotly/2-part1-static-dashboard.md
+        - file: site/3-plotly/3-part2-linked-views.md
+        - file: site/3-plotly/4-sharing-data-and-download.md
+        - file: site/3-plotly/5-summary.md
+    - title: 4 · Altair
+      children:
+        - file: site/4-altair/1-overview.md
+        - file: site/4-altair/2-part1-static-dashboard.md
+        - file: site/4-altair/3-part2-linked-views.md
+        - file: site/4-altair/4-sharing-data-and-download.md
+        - file: site/4-altair/5-summary.md
+    - title: 5 · Bokeh
+      children:
+        - file: site/5-bokeh/1-overview.md
+        - file: site/5-bokeh/2-part1-static-dashboard.md
+        - file: site/5-bokeh/3-part2-linked-views.md
+        - file: site/5-bokeh/4-sharing-data-and-download.md
+        - file: site/5-bokeh/5-summary.md
     # Built but not shown in the menu: the pages take their text, code and charts from these notebooks
     - file: notebooks/00_scatterplot.ipynb
       hidden: true
     - file: notebooks/01_matplotlib.ipynb
       hidden: true
     - file: notebooks/02_seaborn.ipynb
+      hidden: true
+    - file: notebooks/03_plotly.ipynb
+      hidden: true
+    - file: notebooks/04_altair.ipynb
+      hidden: true
+    - file: notebooks/05_bokeh.ipynb
       hidden: true
 site:
   template: book-theme

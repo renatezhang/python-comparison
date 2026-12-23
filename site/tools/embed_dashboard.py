@@ -15,25 +15,45 @@ def show_dashboard(filename, title, width, height):
 
     width and height: size of the dashboard in pixels, before scaling.
     """
-    page = (APPS / filename).read_text(encoding="utf-8")
+    return show_page((APPS / filename).read_text(encoding="utf-8"), title, width, height)
+
+
+def show_page(page, title, width, height):
+    """A web page (as text) in a frame, for example an interactive chart; the arguments are those of show_dashboard.
+
+    width=None: the size is measured in the browser, for Altair charts, whose size Python does not know.
+    """
     # The dashboard is loaded when its tab is opened: Plotly cannot measure its labels in a hidden tab.
     # The scale is updated whenever the width of the tab changes.
     script = (
         "if (this.dataset.ready) return;"
         "this.dataset.ready = 'yes';"
         "const frame = this, box = frame.parentElement;"
-        "new ResizeObserver(() => {"
+        f"let width = {width or 1200}, height = {height or 480};"
+        "const fit = () => {"
         "if (!box.clientWidth) return;"
-        f"const scale = Math.min(1, box.clientWidth / {width});"
+        "const scale = Math.min(1, box.clientWidth / width);"
         "frame.style.transform = `scale(${scale})`;"
-        f"box.style.height = `${{{height} * scale}}px`;"
-        "if (!frame.srcdoc) frame.srcdoc = frame.dataset.page;"
-        "}).observe(box);"
+        "box.style.height = `${height * scale}px`;"
+        "if (!frame.srcdoc) { frame.srcdoc = frame.dataset.page; measure(); }"
+        "};"
+        "const measure = () => {"
+        f"if ({'false' if width else 'true'}) {{"
+        "const chart = frame.contentDocument?.querySelector('#vis svg.marks, #vis canvas.marks');"
+        "if (!chart) { setTimeout(measure, 200); return; }"
+        "const size = chart.getBoundingClientRect();"
+        "width = Math.ceil(size.width) + 54;"  # with the margin of the page and the menu "…"
+        "height = Math.ceil(size.height) + 24;"
+        "frame.style.width = `${width}px`; frame.style.height = `${height}px`;"
+        "fit();"
+        "}"
+        "};"
+        "new ResizeObserver(fit).observe(box);"
     )
     return HTML(
         '<div style="overflow: hidden; background: white;">'
         f'<iframe scrolling="no" title="{escape(title)}" data-page="{escape(page)}" onload="{escape(script)}" '
-        f'style="width: {width}px; height: {height}px; max-width: none; border: 0; transform-origin: 0 0;">'
+        f'style="width: {width or 1200}px; height: {height or 480}px; max-width: none; border: 0; transform-origin: 0 0;">'
         "</iframe></div>"
     )
 

@@ -36,15 +36,15 @@ The comparison is based on the same dashboard built in every library (`notebooks
 | :---- | :---- | :---- | :---- | :---- | :---- |
 | **In one sentence** | The classic: draws pictures, everything else by hand | Matplotlib with shortcuts for statistical charts | Interactive web charts out of the box | Charts are described, not drawn | A toolbox for interactive web charts |
 | **Linking written in** | Python, shown in a separate window (needs Python running) | Python (from Matplotlib) | Not included: only a selection within one chart, and legend entries that hide a group in all charts | Python, as part of the chart description | Python (needs a Bokeh server) |
-| **Single HTML file** | no (image only) | no (image only) | yes, but without linked charts | yes, including linked charts | yes, but without linked charts |
+| **Single HTML file** | no (image only) | no (image only) | yes, but only legend clicks are linked | yes, including linked charts | yes, with linked highlighting only |
 | **Strength** | Full control; publication-quality images | Short code for statistical charts | Tooltips, zoom and download without extra code | Linked charts without a server | Most interactive building blocks |
-| **Weakness** | No interaction on the web without Python running | Adds no interaction | Charts cannot filter each other without an extra package or a server (Dash) | Only the interactions its grammar provides; slow with large data | Linked charts need a Bokeh server |
+| **Weakness** | No interaction on the web without Python running | Adds no interaction | Charts cannot filter each other without an extra package or a server (Dash) | Only the interactions its grammar provides; slow with large data | Recalculating the other charts after a selection needs a Bokeh server |
 
 
 ### Features
 | | Matplotlib | Seaborn | Plotly | Altair | Bokeh |
 |---|---|---|---|---|---|
-| **Put online** | As an image; interactive only with a Python server | Same as Matplotlib | Single charts: upload the HTML file, or a Jupyter Book website; linked charts: only with a Python server (Dash) | Upload the HTML file, or a Jupyter Book website, also with linked charts | Single charts: as Plotly; linked charts: only with a Bokeh server |
+| **Put online** | As an image; interactive only with a Python server | Same as Matplotlib | Single charts: upload the HTML file, or a Jupyter Book website; linked charts: only with a Python server (Dash) | Upload the HTML file, or a Jupyter Book website, also with linked charts | Single charts and linked highlighting: as Plotly; recalculated charts: only with a Bokeh server |
 | **Phones and small screens** | Fixed image, shrinks with the page | Same as Matplotlib | Can resize with the page | Single charts can resize | Can resize with the page |
 | **Where the data is** | Not in the image, only pixels | Same as Matplotlib | Inside the HTML file, readable | Inside the HTML file, readable | Inside the HTML file, readable |
 | **Large data (1 million points)** | Fast; the image stays small | Slow to create (about 7 s) | Fast (graphics card); file 37 MB | Slow (12 s to draw); file 72 MB | Fast with WebGL; file 28 MB |
@@ -335,7 +335,8 @@ save(p)                                            # in a notebook: output_noteb
 * **One HTML file:** `save(p)`; upload it anywhere, no server and no Python needed (about 0.05 MB for the example, because the Bokeh library is loaded from the internet).
 * **Embedding:** Bokeh can produce the pieces to insert a chart into an existing web page.
 * **On a Jupyter Book website:** tested; the chart stays fully interactive, including tooltips.
-* **Linked charts:** cannot be saved as a file; they need a Bokeh server (`bokeh serve`) that runs Python all the time, which needs hosting.
+* **Linked highlighting** (the same points marked in several charts): works in the HTML file, if the charts share one data source.
+* **Charts recalculated after a selection**, as in the dashboard: cannot be saved as a file; they need a Bokeh server (`bokeh serve`) that runs Python all the time, which needs hosting.
 
 **5. Large data, and where the data is**
 

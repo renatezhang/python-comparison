@@ -15,6 +15,8 @@ Each prototype contains Parts 1 and 2 of the base dashboard, uses the shared cod
 
 **Versions of 2026-12-02:** the notebooks were executed with `nbconvert` (Bokeh: the app was also served once by a Bokeh server). Bokeh: every selection was checked by sending the browser's messages to the Python callbacks (changes of the rectangle and `Tap` events). Matplotlib and Seaborn in the Tk window: simulated Matplotlib mouse events on the Tk backend and on Agg. Plotly: the figure options were checked in Python. **Not yet driven with a real mouse in a browser**, because headless Firefox did not start in the test environment.
 
+**Bokeh, 2026-12-23:** the notebook was restructured for the website (one drawing function per view, labels, examples in code); the behaviour is the same. The linked dashboard was driven with real mouse events in headless Chrome on a Bokeh server: drawing and moving the rectangle, clicks in every chart and in the legend, Reset. Not tested inside JupyterLab or VS Code. If the mouse button is held down for a moment before dragging, Bokeh takes it for a long press and draws no rectangle.
+
 **Notation in the tables:** **N** = native (the library provides it); **W** = workaround (own code, invisible helper marks, or calculations by hand); **✗** = not possible.
 
 ## Overview: strengths and weaknesses of each library
@@ -138,7 +140,7 @@ Plotly 7.1 (plotly.js 4.1.1), **library only** since 2026-12-02 (no `FigureWidge
 | Legend strip | N | Two legends fed by legend-only traces; position of the "Sex:" legend estimated. |
 | Brushing in the scatter plot | N | `dragmode="select"`; `unselected` marker colour `DEFAULT`; `activeselection` in `HIGHLIGHT`. |
 | Moving the rectangle | N | Plotly's default (`editSelection`); the selected points follow. |
-| Click without dragging removes the rectangle | N | Plotly's default in select mode. |
+| Click without dragging removes the rectangle | ✗ | Only a double-click removes it (tested with a mouse in Chromium, 2026-12-23). |
 | Selected points on top | ✗ | Plotly keeps the trace order; a grey point can cover a selected point at the same position. |
 | Recomputing line chart, bar chart and histogram from the rectangle; AND combination | ✗ | Needs code that runs on every selection (an additional package or JavaScript). |
 | Median cross | ✗ | Same reason. |
@@ -146,7 +148,7 @@ Plotly 7.1 (plotly.js 4.1.1), **library only** since 2026-12-02 (no `FigureWidge
 | Sex selection in the legend | N (line chart only) | `legendgroup` of the front line. Filtering the other views: ✗ (their traces are split by nationality; a trace has only one legend group). |
 | Click selections on lines, bars, histogram bars | ✗ | Plotly emits `plotly_click`, but nothing in the figure reacts to it. |
 | "selected / total" labels | ✗ | The labels always show the total. |
-| Select mode in other charts | — | Dragging in the bar chart or histogram draws a rectangle there, which replaces the scatter rectangle; `unselected` keeps the bars in their colours. |
+| Select mode in other charts | — | Dragging in the bar chart or histogram draws a second rectangle there; the one in the scatter plot stays. `unselected` keeps the bars and their numbers unchanged. |
 | Tooltips | N outside, ✗ inside the rectangle | `hovertemplate` (with age). The rectangle receives the mouse events. |
 | Hand cursor | N over legend and Reset, ✗ over traces | Plotly sets the pointer cursor on legend items and buttons; it has no cursor setting for traces. |
 | Reset | N | `updatemenus` button at `x=1` in the strip, `method="update"` with `{"visible": True, "selectedpoints": None}` and `{"selections": []}`. |
@@ -161,7 +163,7 @@ Plotly 7.1 (plotly.js 4.1.1), **library only** since 2026-12-02 (no `FigureWidge
 
 ## Altair
 
-Altair 6.3 (Vega-Lite 6.4.1, vega-embed 7). **Both parts are plain Altair charts**: no custom JavaScript, no HTML wrapper; Part 2 is `build_dashboard(interactive=True)`, and `chart.save("….html")` gives the standalone file. The chart code has about 170 lines, including about 40 for the hand-made legend strip and Reset.
+Altair 6.3 (Vega-Lite 6.4.1, vega-embed 7). **Both parts are plain Altair charts**: no custom JavaScript, no HTML wrapper; Part 2 is `build_dashboard(make_selections())`, and `chart.save("….html")` gives the standalone file. The chart code has about 170 lines, including about 40 for the hand-made legend strip and Reset.
 
 | Feature | Result | How |
 |---|---|---|

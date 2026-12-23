@@ -168,6 +168,33 @@ function run() {
   worker.postMessage({ id, group: DATA.group, files: DATA.files, setup: DATA.setup, packages: DATA.packages, before: DATA.before, code: code() });
 }
 
+// Puts a frame of a fixed size into a box and keeps it as wide as the box, or smaller.
+// measure: the size is not known beforehand (Altair); it is measured once the chart is drawn
+function scaled(frame, width, height, measure = false) {
+  const box = document.createElement("div");
+  box.style.overflow = "hidden";
+  box.append(frame);
+  const fit = () => {
+    if (!box.clientWidth) return;
+    const scale = Math.min(1, box.clientWidth / width);
+    Object.assign(frame.style, { width: width + "px", height: height + "px", margin: 0, transformOrigin: "0 0",
+                                 transform: `scale(${scale})` });
+    box.style.height = height * scale + "px";
+  };
+  new ResizeObserver(fit).observe(box);
+  const find = () => {
+    if (!frame.isConnected) return;  // another run has replaced this chart
+    const chart = frame.contentDocument?.querySelector("#vis svg.marks, #vis canvas.marks");
+    if (!chart) { setTimeout(find, 200); return; }
+    const size = chart.getBoundingClientRect();
+    width = Math.ceil(size.width) + 54;  // with the margin of the page and the menu "…"
+    height = Math.ceil(size.height) + 24;
+    fit();
+  };
+  if (measure) setTimeout(find, 200);
+  return box;
+}
+
 function show({ images, pages, text, error }) {
   const out = $("out");
   out.replaceChildren();
@@ -187,10 +214,18 @@ function show({ images, pages, text, error }) {
     img.src = "data:image/png;base64," + image;
     out.append(img);
   }
-  for (const page of pages) {  // an interactive chart is a small web page of its own
+  for (const { page, width, height, measure } of pages) {  // an interactive chart is a small web page of its own
     const frame = document.createElement("iframe");
     frame.title = "Interactive chart drawn by the code above";
     frame.srcdoc = page + "<style>html, body { height: auto !important; }</style>";  // as high as the chart
+    if (measure) {
+      out.append(scaled(frame, 1200, 480, true));
+      continue;
+    }
+    if (width) {  // a chart with a fixed size (a dashboard) is scaled down to the width of the box
+      out.append(scaled(frame, width, height));
+      continue;
+    }
     frame.onload = () => {
       const body = frame.contentDocument.body;
       const fit = () => { frame.style.height = Math.max(body.getBoundingClientRect().height, 100) + 24 + "px"; };

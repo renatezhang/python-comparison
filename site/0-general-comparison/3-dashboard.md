@@ -43,7 +43,7 @@ The same dashboard was built in all five libraries: four linked views of the ast
 :align: center
 ```
 
-{span .best .big-number}`~160 lines`
+{span .best .big-number}`~175 lines`
 ::::
 
 ::::{card}
@@ -53,7 +53,7 @@ The same dashboard was built in all five libraries: four linked views of the ast
 :align: center
 ```
 
-{span .big-number}`~215 lines`
+{span .big-number}`~235 lines`
 ::::
 
 ::::{card}
@@ -120,10 +120,10 @@ show_dashboard("03_plotly_dashboard.html", title="Interactive dashboard built wi
 
 :::{hint} Conclusion
 :class: dropdown
-* **Code:** about 160 lines, the fewest of the five; the interactions need only about 25 lines of options.
+* **Code:** about 175 lines, the fewest of the five; the interactions need only about 25 lines of options.
 * **Linked views:** limited.
     * A click on a nationality in the legend hides this group in the scatter plot, the bar chart and the histogram.
-    * The selection rectangle changes only the scatter plot; updating the other charts needs an additional package or JavaScript.
+    * The selection rectangle changes only the scatter plot; updating the other charts needs an additional package and running Python, or JavaScript.
 * **Built in:** tooltips, zoom, the selection rectangle, legend clicks and the Reset button.
 * **Sharing:** one HTML file with all interactions shown here; no Python needed.
 :::
@@ -137,7 +137,7 @@ show_dashboard("04_altair_dashboard.html", title="Interactive dashboard built wi
 
 :::{hint} Conclusion
 :class: dropdown
-* **Code:** about 215 lines. The linked views are described as part of the charts and need no separate code for updating them.
+* **Code:** about 235 lines. The linked views are described as part of the charts and need no separate code for updating them.
 * **Linked views:** complete; all charts update while the rectangle is being drawn.
 * **Workarounds:** the legend and the Reset button are drawn as marks, because Altair's own legend does not fit these selections. The layout offers less control than Matplotlib.
 * **Sharing:** one HTML file with the complete dashboard, as shown here; no Python needed. Altair is the only one of the five libraries for which this is possible.
@@ -154,6 +154,7 @@ show_dashboard("05_bokeh_dashboard.html", title="Interactive dashboard built wit
 :class: dropdown
 * **Code:** about 310 lines; about 150 of them are for the linked views.
 * **Linked views:** complete, but Python recalculates the other charts after every change, which needs a running Bokeh server.
+    * Bokeh can highlight the same data points in several charts without a server. This dashboard needs one because its counts are recalculated after every selection.
 * **Built in:** tooltips, zoom, a movable selection rectangle and a Reset button.
 * **Sharing:** one HTML file with tooltips and zoom, as shown here. The selection rectangle, the linked views and the Reset button need a server that runs Python continuously.
 :::
@@ -170,11 +171,11 @@ show_dashboard("05_bokeh_dashboard.html", title="Interactive dashboard built wit
 
 | | Matplotlib | Seaborn | Plotly | Altair | Bokeh |
 |---|---|---|---|---|---|
-| **Lines of code (whole notebook)** | {span .worst}`~400` | ~395 | {span .best}`~160` | ~215 | ~310 |
-| **Code for the linked charts** | {span .worst}`~250` | as Matplotlib | {span .worst}`~25 options; most linking not possible` | {span .best}`none extra` | ~150 |
+| **Lines of code (whole notebook)** | {span .worst}`~400` | ~395 | {span .best}`~175` | ~235 | ~310 |
+| **Code for the linked charts** | {span .worst}`~250` | as Matplotlib | {span .worst}`~25 options; full linking needs an extra package` | {span .best}`none extra` | ~150 |
 | **Stacked bars** | {span .by-hand}`by hand` | {span .built-in}`built in` | {span .built-in}`built in` | {span .built-in}`built in` | {span .built-in}`built in` |
 | **Selection rectangle** | {span .built-in}`built in` | {span .built-in}`built in` | {span .built-in}`built in` | {span .built-in}`built in` | {span .built-in}`built in` |
-| **Other charts follow the selection** | {span .by-hand}`by hand` | {span .by-hand}`by hand` | {span .no}`not possible` | {span .built-in}`built in` | {span .by-hand}`by hand` |
+| **Other charts follow the selection** | {span .by-hand}`by hand` | {span .by-hand}`by hand` | {span .no}`extra package needed` | {span .built-in}`built in` | {span .by-hand}`by hand` |
 | **Tooltips** | {span .by-hand}`by hand` | {span .by-hand}`by hand` | {span .built-in}`built in` | {span .built-in}`built in` | {span .built-in}`built in` |
 | **Reset button** | {span .built-in}`built in` | {span .built-in}`built in` | {span .built-in}`built in` | {span .by-hand}`drawn by hand` | {span .built-in}`built in` |
 

@@ -13,6 +13,8 @@ from pathlib import Path
 
 from IPython.display import HTML, Image, display
 
+from embed_dashboard import show_page
+
 TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parent.parent
 PYODIDE = "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/"
@@ -52,20 +54,30 @@ def live_import(library):
         for module in [bokeh.io, bokeh.plotting]:
             module.show = show
             module.output_notebook = lambda *args, **kwargs: None
+        # A dashboard shown without its server reacts only in part; the page says so, not a warning
+        import logging
+        logging.getLogger("bokeh.embed.util").setLevel(logging.ERROR)
 
 
 def display(value):
     """Collects an interactive chart; returns False for everything else."""
     library = type(value).__module__.partition(".")[0]
     if library == "plotly":
-        height = f"{value.layout.height or 450}px"
-        PAGES.append(value.to_html(include_plotlyjs="cdn", config={"displaylogo": False}, default_height=height))
+        width, height = value.layout.width, value.layout.height or 450
+        page = value.to_html(include_plotlyjs="cdn", config={"displaylogo": False}, default_height=f"{height}px")
+        # Size with the margin of a web page. A chart without a width is as wide as the code box
+        PAGES.append({"page": page, "width": width and width + 16, "height": height + 16})
     elif library == "altair" and hasattr(value, "to_html"):
-        PAGES.append(value.to_html())
+        PAGES.append({"page": value.to_html(), "measure": True})  # the browser finds out the size
     elif library == "bokeh":
         from bokeh.embed import file_html
         from bokeh.resources import CDN
-        PAGES.append(file_html(value, CDN, "Chart"))
+        # Size of a dashboard (from its settings) or of a chart with a fixed frame (with room for its axis and toolbar)
+        width, height = getattr(value, "width", None), getattr(value, "height", None)
+        if getattr(value, "frame_width", None):
+            width = value.min_border_left + value.frame_width + value.min_border_right + 10
+            height = value.frame_height + (70 if any(axis.visible for axis in value.axis) else 10)
+        PAGES.append({"page": file_html(value, CDN, "Chart"), "width": width, "height": height})
     else:
         return False
     return True
@@ -182,10 +194,11 @@ def live_code(notebook, labels, setup, title, packages=("matplotlib",), before=(
 BUILD = {}  # the functions of RUNNER, for running cells while the website is built
 
 
-def expected_result(notebook, labels, setup, before=(), crop=None):
+def expected_result(notebook, labels, setup, before=(), crop=None, packages=("matplotlib",)):
     """The result of a code box with the same arguments, drawn while the website is built.
 
     For cells that the build skips ("skip-execution"), such as those that open a window.
+    An interactive chart (Plotly, Altair, Bokeh) stays interactive; it is scaled down to the width of the page.
     crop: shows only this part of the picture, without the printed text: (left, top, right, bottom),
     each from 0 to 1.
     """
@@ -196,7 +209,8 @@ def expected_result(notebook, labels, setup, before=(), crop=None):
     try:
         if not BUILD:
             exec(RUNNER, BUILD)
-            BUILD["live_import"]("matplotlib")
+        for library in packages:
+            BUILD["live_import"](library)
         if group not in BUILD["NAMESPACES"]:
             BUILD["live_setup"](group, "\n\n".join(cells[label] for label in setup))
         result = json.loads(BUILD["live_run"](
@@ -217,3 +231,6 @@ def expected_result(notebook, labels, setup, before=(), crop=None):
             whole.crop((int(left * width), int(top * height), int(right * width), int(bottom * height))).save(part, "PNG")
             picture = part.getvalue()
         display(Image(picture))
+    for chart in result["pages"]:
+        size = (None, None) if chart.get("measure") else (chart.get("width") or 760, chart.get("height") or 480)
+        display(show_page(chart["page"], "Interactive chart", *size))
