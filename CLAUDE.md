@@ -16,14 +16,15 @@ The order moves from static to interactive and from low-level to declarative. Bo
 
 Four views, arranged in a 2 × 2 grid (scatter and line on top, bar and histogram below):
 
-1. **Scatter plot:** `year_of_mission` against `mission_days` (log scale), coloured by `nationality_group`
+1. **Scatter plot:** `year_of_mission` against `mission_days` (log scale), coloured by `nationality_group`; a black cross marks the median of a selection
 2. **Line chart:** missions per year, one line per `sex`, fixed y-axis maximum
-3. **Bar chart:** missions per `occupation`, horizontal, most frequent at the top
-4. **Histogram:** `age_at_mission`, bins `np.arange(20, 83, 3)`
+3. **Bar chart:** missions per `occupation`, horizontal, most frequent at the top, stacked by `nationality_group`
+4. **Histogram:** `age_at_mission`, bins `np.arange(20, 83, 3)`, stacked by `nationality_group`
 
 Interactions:
 
 - **Brushing:** selecting a region in the scatter plot updates the other three views
+- **Click selections:** nationality (legend), sex (line or legend), occupation (bars) and age (histogram bars); all selections are combined with AND
 - **Tooltips** on scatter points: name, mission title and year, occupation, age, duration in days
 - **Reset** to the full dataset
 - Planned, not yet in the Matplotlib notebook: dropdown to change the colour encoding, year range slider, highlighting all missions of one astronaut, animation over time
@@ -34,8 +35,8 @@ Interactions:
 2. Data preparation: load via `common.load_data.load_astronauts()`, remove the six missions with `mission_days == 0` (log scale), fixed category order and bins
 3. Drawing functions, one per view
 4. Part 1: static dashboard, then observations and limits
-5. Part 2: linked views inside the notebook
-6. Things to try (questions for students)
+5. Part 2: linked views in six steps, the same steps in every notebook. In the Matplotlib and Seaborn notebooks, the dashboard opens in a separate window (`%matplotlib tk`)
+6. Selections in code: short example cells, which the website also uses (so far only in `01_matplotlib.ipynb`)
 7. Sharing outside the notebook: short version only (how to save the chart or web page, the main limit, a pointer to the website)
 8. Summary table for the comparison: each feature marked as native, workaround, or not possible
 
@@ -46,15 +47,18 @@ Notebooks import shared code with `sys.path.append("..")`.
 ## Shared code: always use it, never duplicate it
 
 - `common/load_data.py`: loads `data/astronauts.csv` and renames the CORGIS-style columns (`Profile.Name` etc.) to short snake_case names. Column names with dots break Altair, so never use the original names in notebooks.
-- `common/colors.py`: the only place colours are defined, using Paul Tol's "bright" scheme. Each colour has exactly one meaning:
-  - `DEFAULT` (grey): default colour of all charts, and data outside the current selection
-  - `HIGHLIGHT` (yellow): data inside the current selection, and the selection rectangle
-  - `SEX_COLORS`: cyan (male), purple (female)
-  - `NATIONALITY_COLORS`: blue (U.S.), red (U.S.S.R/Russia), green (Other)
+- `common/colors.py`: the only place colours are defined, using Paul Tol's "light" scheme (pastel tones; the grey `DEFAULT` is from his "bright" scheme). Each colour has exactly one meaning:
+  - `DEFAULT` (grey): data outside the current selection, and all data drawn behind a selection
+  - `HIGHLIGHT` (yellow): the selection rectangle only
+  - `MEDIAN_COLOR` (black): the median cross
+  - `SEX_COLORS`: light blue (male), orange (female)
+  - `SEX_BACKGROUND_COLORS`: light tints of `SEX_COLORS`, for the lines of all missions behind a selection. Mix them again if `SEX_COLORS` changes
+  - `NATIONALITY_COLORS`: blue (U.S.), pink (U.S.S.R/Russia), green (Other)
   - `GRID_COLOR`: light grid behind the data in every chart
-- Bars and histogram always show the full data in `DEFAULT`; during a selection, the selected part is drawn in `HIGHLIGHT` on top. Unselected scatter points fade to `DEFAULT`.
+- Bars and histogram are stacked in the nationality colours. During a selection, the full data is drawn in `DEFAULT` behind, and the selected part in the nationality colours in front. Unselected scatter points, lines and legend entries fade to `DEFAULT`.
+- **After changing a colour:** save the dashboards in `apps/` and the pictures `site/images/dashboard-*.svg` again.
 - The palette was chosen for colour vision deficiencies. Do not replace it with a library's default palette.
-- Scatter points: fully opaque, white outline (`linewidths=0.5`), no transparency, because mixed colours look like extra categories.
+- Scatter points: transparency 0.5 (`POINT_ALPHA`), white outline (`linewidths=0.5`).
 - Every chart has a light grid behind the data; horizontal bar charts have vertical grid lines only.
 
 ## Data
