@@ -5,7 +5,7 @@ Teaching materials for a university course. Students download this repository an
 ## Notebooks and order
 
 1. `01_matplotlib.ipynb` (done)
-2. `02_seaborn.ipynb`
+2. `02_seaborn.ipynb` (done)
 3. `03_plotly.ipynb`
 4. `04_altair.ipynb`
 5. `05_bokeh.ipynb`
@@ -36,13 +36,13 @@ Interactions:
 3. Drawing functions, one per view
 4. Part 1: static dashboard, then observations and limits
 5. Part 2: linked views in six steps, the same steps in every notebook. In the Matplotlib and Seaborn notebooks, the dashboard opens in a separate window (`%matplotlib tk`)
-6. Selections in code: short example cells, which the website also uses (so far only in `01_matplotlib.ipynb`)
+6. Selections in code: short example cells, which the website also uses (so far only in `01_matplotlib.ipynb` and `02_seaborn.ipynb`)
 7. Sharing outside the notebook: short version only (how to save the chart or web page, the main limit, a pointer to the website)
 8. Summary table for the comparison: each feature marked as native, workaround, or not possible
 
 Notebooks import shared code with `sys.path.append("..")`.
 
-**Where the closing sections live:** text about the code (summary table, conclusion) is written in the notebook and embedded on the website. Text about using the finished chart (sharing, where the data is, large data, rendering, download) is written in full on the website; the notebook has only the short version. The slides are a download that summarises the website. `01_matplotlib.ipynb` follows this; the other four notebooks still have the long version until their chapters are written.
+**Where the closing sections live:** text about the code (summary table, conclusion) is written in the notebook and embedded on the website. Text about using the finished chart (sharing, where the data is, large data, rendering, download) is written in full on the website; the notebook has only the short version. The slides are a download that summarises the website. `01_matplotlib.ipynb` and `02_seaborn.ipynb` follow this; the other three notebooks still have the long version until their chapters are written.
 
 ## Shared code: always use it, never duplicate it
 
@@ -70,6 +70,7 @@ Notebooks import shared code with `sys.path.append("..")`.
 
 - `apps/*.html`: the dashboards that notebooks 03, 04 and 05 save in their "Sharing" section; the website shows them.
 - `site/`, `myst.yml`: the course website, see `HANDOVER.md`.
+- `site/downloads/*-notebook.zip`: the notebooks for readers, with `common/` and `data/`. After changing a notebook, `common/` or `data/`, run `python site/tools/make_downloads.py`.
 - `docs/`: background notes (`COMPARISON.md`, `PROTOTYPE_NOTES.md`), not part of the website.
 
 ## Part 1 and Part 2

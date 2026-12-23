@@ -6,8 +6,8 @@ kernelspec:
 downloads:
   - file: ../downloads/matplotlib-slides.pdf
     title: Slides (PDF)
-  - file: ../../notebooks/01_matplotlib.ipynb
-    title: Full notebook with the code
+  - file: ../downloads/matplotlib-notebook.zip
+    title: Notebook with all files (ZIP)
 ---
 
 % The code on this page, and most of the text about it, comes from notebooks/01_matplotlib.ipynb.
@@ -20,8 +20,8 @@ This page connects the four views: a selection in one of them updates the others
 :::
 
 :::{dropdown} How to open the interactive dashboard
-1. Download the course repository and open `notebooks/01_matplotlib.ipynb` in Jupyter on your own computer (not in Google Colab).
-2. Run all cells from the top to Step 6 of Part 2.
+1. Download the [notebook with all files (ZIP)](../downloads/matplotlib-notebook.zip) and unzip it. Keep the folders together, because the notebook needs the folders `common` and `data`. `README.txt` explains how to install the packages.
+2. Open `notebooks/01_matplotlib.ipynb` in Jupyter on your own computer (not in Google Colab) and run all cells from the top to Step 6 of Part 2.
 3. The dashboard opens in a **separate window**. If you do not see it, look behind the browser, in the taskbar (Windows) or in the Dock (Mac).
 :::
 
@@ -43,13 +43,17 @@ show_video("matplotlib-demo.mp4", title="Screen recording of the linked dashboar
 
 ## What you can do in the linked dashboard
 
+% Every picture is drawn from the example cells of the notebook; crop shows only a part of it.
+
+:::::::{div}
+:class: wide
+
+::::::{dropdown} Preview: six cards, one per step
+:open:
 ```{embed} #matplotlib-linked-interactions
 ```
 
-% Every picture is drawn from the example cells of the notebook; crop shows only a part of it.
-
 :::::{grid} 1 2 3 3
-:class: wide
 
 ::::{card}
 | Selection | Remembered |
@@ -123,6 +127,10 @@ expected_result("01_matplotlib.ipynb", ["matplotlib-step6-example"], setup=PART_
 ::::
 
 :::::
+
+::::::
+
+:::::::
 
 ## The code in six steps
 

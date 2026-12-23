@@ -3,8 +3,8 @@ title: 5. Summary
 downloads:
   - file: ../downloads/matplotlib-slides.pdf
     title: Slides (PDF)
-  - file: ../../notebooks/01_matplotlib.ipynb
-    title: Full notebook with the code
+  - file: ../downloads/matplotlib-notebook.zip
+    title: Notebook with all files (ZIP)
 ---
 
 % Everything on this page comes from notebooks/01_matplotlib.ipynb.

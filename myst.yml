@@ -10,7 +10,7 @@ project:
   plugins:
     - site/tools/code_markers.mjs
   # Cells tagged "skip-execution" are not run during the build: Part 2 of the Matplotlib
-  # notebook opens a separate window, which cannot run on a build server.
+  # and Seaborn notebooks opens a separate window, which cannot run on a build server.
   toc:
     # The first entry (the home page) cannot have pages under it, so the three
     # comparison pages form their own group in the menu.
@@ -27,10 +27,19 @@ project:
         - file: site/1-matplotlib/3-part2-linked-views.md
         - file: site/1-matplotlib/4-sharing-data-and-download.md
         - file: site/1-matplotlib/5-summary.md
+    - title: 2 · Seaborn
+      children:
+        - file: site/2-seaborn/1-overview.md
+        - file: site/2-seaborn/2-part1-static-dashboard.md
+        - file: site/2-seaborn/3-part2-linked-views.md
+        - file: site/2-seaborn/4-sharing-data-and-download.md
+        - file: site/2-seaborn/5-summary.md
     # Built but not shown in the menu: the pages take their text, code and charts from these notebooks
     - file: notebooks/00_scatterplot.ipynb
       hidden: true
     - file: notebooks/01_matplotlib.ipynb
+      hidden: true
+    - file: notebooks/02_seaborn.ipynb
       hidden: true
 site:
   template: book-theme

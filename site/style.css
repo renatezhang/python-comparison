@@ -124,6 +124,11 @@ td:has(.no) {
   max-width: calc(var(--text-width) - 3rem);
 }
 
+/* The preview cards on the Part 2 pages: as wide as the section while the fold-out is open */
+.wide > details[open]:has(.myst-card) {
+  max-width: none;
+}
+
 /* The same distance to the neighbours as outside a wide section */
 .wide > details:first-child { margin-top: 0; }
 .wide > details:last-child { margin-bottom: 0; }

@@ -6,8 +6,8 @@ kernelspec:
 downloads:
   - file: ../downloads/general-comparison-slides.pdf
     title: Slides (PDF)
-  - file: ../../notebooks/00_scatterplot.ipynb
-    title: Notebook (scatterplot and histogram)
+  - file: ../downloads/general-comparison-notebook.zip
+    title: Notebook with all files (ZIP)
 ---
 
 % All text, code and charts on this page come from notebooks/00_scatterplot.ipynb.

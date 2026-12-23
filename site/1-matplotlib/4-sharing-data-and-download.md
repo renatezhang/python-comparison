@@ -3,8 +3,8 @@ title: 4. Sharing, data and download
 downloads:
   - file: ../downloads/matplotlib-slides.pdf
     title: Slides (PDF)
-  - file: ../../notebooks/01_matplotlib.ipynb
-    title: Full notebook with the code
+  - file: ../downloads/matplotlib-notebook.zip
+    title: Notebook with all files (ZIP)
 ---
 
 % Everything about using the finished chart is written on this page; notebooks/01_matplotlib.ipynb has only

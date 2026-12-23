@@ -4,8 +4,8 @@ short_title: 1. Overview
 downloads:
   - file: ../downloads/general-comparison-slides.pdf
     title: Slides (PDF)
-  - file: ../../notebooks/00_scatterplot.ipynb
-    title: Notebook (scatterplot and histogram)
+  - file: ../downloads/general-comparison-notebook.zip
+    title: Notebook with all files (ZIP)
 ---
 
 This page compares the five libraries in two tables: what each one is suited for, and how it handles data, sharing and export. The sections below the tables explain two of these points, sharing and exporting, in more detail.
